@@ -2,20 +2,23 @@
 @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Lato:wght@300;400;700&display=swap');
 
 :root {
-    --color-cinna: #8D6E63;
-    /* Leather */
-    --color-creme: #F8F5F2;
-    /* Warm White */
-    --color-latte: #5D4037;
-    /* Dark Wood */
-    --color-chai: #D7CCC8;
-    /* Light Wood */
-    --color-dark: #3E2723;
-    /* Very Dark Brown */
+    --color-cinna: #400000;
+    /* Marrón rojizo profundo */
+    --color-creme: #E0E0E0;
+    /* Gris claro / fondo principal */
+    --color-latte: #402000;
+    /* Marrón oscuro principal */
+    --color-chai: #E0E0C0;
+    /* Beige claro */
+    --color-dark: #200000;
+    /* Marrón muy oscuro casi negro */
     --color-white: #FFFFFF;
-    --color-rosa: #EFEBE9;
-    /* Light Beige */
-    --color-froth: #F8F5F2;
+    --color-rosa: #E0E0C0;
+    /* Beige claro (Hero bg) */
+    --color-froth: #E0E0E0;
+
+    --color-olive: #202000;
+    /* Marrón oliva muy oscuro */
 
     --font-serif: 'Cinzel', serif;
     --font-sans: 'Lato', sans-serif;
@@ -188,7 +191,7 @@ body {
    HEADER
    ============================================ */
 .boutique-header {
-    background-color: rgba(245, 245, 240, 0.85);
+    background-color: rgba(224, 224, 224, 0.85);
     /* Semi-transparent Creme */
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);

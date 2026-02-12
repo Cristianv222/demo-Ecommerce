@@ -45,15 +45,15 @@ const BoutiqueLanding = () => {
     useEffect(() => {
         const fetchData = async () => {
             try {
-                const catResponse = await api.get('api/menu/categories/', { baseURL: '/api/luxe' });
+                const catResponse = await api.get('api/menu/categories/', { baseURL: process.env.REACT_APP_ECOMMERCE_API });
                 const cats = catResponse.data.results || catResponse.data || [];
                 const activeCats = cats.filter(c => c.is_active);
                 setCategories(activeCats);
                 if (activeCats.length > 0) setActiveCategory(activeCats[0].id);
 
-                const prodResponse = await api.get('api/menu/products/', { baseURL: '/api/luxe' });
-                const prods = prodResponse.data.results || prodResponse.data || [];
-                setProducts(prods.filter(p => p.is_active && p.is_featured));
+                const prodResponse = await api.get('api/menu/products/featured/', { baseURL: process.env.REACT_APP_ECOMMERCE_API });
+                const prods = prodResponse.data || [];
+                setProducts(prods);
             } catch (err) {
                 console.error("Error loading data:", err);
             }
@@ -250,7 +250,7 @@ const BoutiqueLanding = () => {
             {alertModal.show && (
                 <div className="alert-modal-overlay" onClick={closeAlert} style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(0,0,0,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 10000, animation: 'fadeIn 0.2s ease-out' }}>
                     <div onClick={e => e.stopPropagation()} style={{ backgroundColor: 'white', borderRadius: '16px', padding: '0', maxWidth: '400px', width: '90%', boxShadow: '0 25px 50px rgba(0,0,0,0.25)', animation: 'slideUp 0.3s ease-out', overflow: 'hidden' }}>
-                        <div style={{ padding: '25px 25px 20px', background: alertModal.type === 'success' ? 'linear-gradient(135deg, #CFB3A9 0%, #e8d4cf 100%)' : alertModal.type === 'error' ? 'linear-gradient(135deg, #ef4444 0%, #f87171 100%)' : alertModal.type === 'warning' ? 'linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%)' : 'linear-gradient(135deg, #2C2C2C 0%, #4a4a4a 100%)', textAlign: 'center' }}>
+                        <div style={{ padding: '25px 25px 20px', background: alertModal.type === 'success' ? 'linear-gradient(135deg, #400000 0%, #402000 100%)' : alertModal.type === 'error' ? 'linear-gradient(135deg, #ef4444 0%, #f87171 100%)' : alertModal.type === 'warning' ? 'linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%)' : 'linear-gradient(135deg, #2C2C2C 0%, #4a4a4a 100%)', textAlign: 'center' }}>
                             <div style={{ width: '60px', height: '60px', borderRadius: '50%', backgroundColor: 'rgba(255,255,255,0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 15px', fontSize: '28px', color: 'white' }}>
                                 {alertModal.type === 'success' && '✓'}
                                 {alertModal.type === 'error' && '✕'}
