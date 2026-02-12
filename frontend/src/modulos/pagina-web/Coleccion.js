@@ -162,7 +162,7 @@ const Coleccion = () => {
             <section style={{
                 width: '100%',
                 minHeight: '40vh',
-                background: 'linear-gradient(135deg, #E0E0E0 0%, #E0E0C0 100%)',
+                background: 'linear-gradient(135deg, #E8F5E9 0%, #C8E6C9 100%)', // Verde muy claro para colección
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -216,11 +216,11 @@ const Coleccion = () => {
                                     padding: '12px 20px',
                                     paddingRight: '40px',
                                     borderRadius: '30px',
-                                    border: '1px solid #E4D8CB',
+                                    border: '1px solid #E0D1C5',
                                     fontSize: '16px',
                                     outline: 'none',
-                                    backgroundColor: '#fff',
-                                    boxShadow: '0 2px 5px rgba(0,0,0,0.05)',
+                                    backgroundColor: '#FFFFFF',
+                                    boxShadow: '0 2px 5px rgba(47,42,37,0.06)',
                                     transition: 'all 0.3s'
                                 }}
                             />
@@ -239,11 +239,11 @@ const Coleccion = () => {
                         <div className="tabs-container">
                             <div className="tabs-scroll">
                                 {categoriesData.map(cat => (
-                                    <button
-                                        key={cat.id}
-                                        className={`tab-btn ${activeCategory === cat.id ? 'active' : ''}`}
-                                        onClick={() => handleCategoryChange(cat.id)}
-                                    >
+                                <button
+                                    key={cat.id}
+                                    className={`tab-btn ${activeCategory === cat.id ? 'active' : ''}`}
+                                    onClick={() => handleCategoryChange(cat.id)}
+                                >
                                         {cat.name}
                                     </button>
                                 ))}
@@ -267,9 +267,9 @@ const Coleccion = () => {
                                 style={{
                                     padding: '8px 16px',
                                     borderRadius: '20px',
-                                    border: '1px solid #E4D8CB',
-                                    background: activeSubCategory === null ? '#E4D8CB' : 'transparent',
-                                    color: activeSubCategory === null ? 'white' : '#666',
+                                    border: '1px solid #D7C5B4',
+                                    background: activeSubCategory === null ? '#C4A78A' : 'transparent',
+                                    color: activeSubCategory === null ? '#FFFFFF' : '#666',
                                     cursor: 'pointer',
                                     fontSize: '0.9rem',
                                     transition: 'all 0.2s'
@@ -284,9 +284,9 @@ const Coleccion = () => {
                                     style={{
                                         padding: '8px 16px',
                                         borderRadius: '20px',
-                                        border: '1px solid #E4D8CB',
-                                        background: activeSubCategory === sub.id ? '#E4D8CB' : 'transparent',
-                                        color: activeSubCategory === sub.id ? 'white' : '#666',
+                                        border: '1px solid #D7C5B4',
+                                        background: activeSubCategory === sub.id ? '#C4A78A' : 'transparent',
+                                        color: activeSubCategory === sub.id ? '#FFFFFF' : '#666',
                                         cursor: 'pointer',
                                         fontSize: '0.9rem',
                                         transition: 'all 0.2s'
@@ -540,7 +540,7 @@ const Coleccion = () => {
             {alertModal.show && (
                 <div className="alert-modal-overlay" onClick={closeAlert} style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(0,0,0,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 10000, animation: 'fadeIn 0.2s ease-out' }}>
                     <div onClick={e => e.stopPropagation()} style={{ backgroundColor: 'white', borderRadius: '16px', padding: '0', maxWidth: '400px', width: '90%', boxShadow: '0 25px 50px rgba(0,0,0,0.25)', animation: 'slideUp 0.3s ease-out', overflow: 'hidden' }}>
-                        <div style={{ padding: '25px 25px 20px', background: alertModal.type === 'success' ? 'linear-gradient(135deg, #400000 0%, #402000 100%)' : alertModal.type === 'error' ? 'linear-gradient(135deg, #ef4444 0%, #f87171 100%)' : alertModal.type === 'warning' ? 'linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%)' : 'linear-gradient(135deg, #2C2C2C 0%, #4a4a4a 100%)', textAlign: 'center' }}>
+                        <div style={{ padding: '25px 25px 20px', background: alertModal.type === 'success' ? 'linear-gradient(135deg, #1565C0 0%, #0D47A1 100%)' : alertModal.type === 'error' ? 'linear-gradient(135deg, #ef4444 0%, #f87171 100%)' : alertModal.type === 'warning' ? 'linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%)' : 'linear-gradient(135deg, #2C2C2C 0%, #4a4a4a 100%)', textAlign: 'center' }}>
                             <div style={{ width: '60px', height: '60px', borderRadius: '50%', backgroundColor: 'rgba(255,255,255,0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 15px', fontSize: '28px', color: 'white' }}>
                                 {alertModal.type === 'success' && '✓'}
                                 {alertModal.type === 'error' && '✕'}

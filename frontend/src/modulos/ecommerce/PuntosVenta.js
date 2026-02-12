@@ -249,7 +249,7 @@ const PuntosVenta = () => {
             }
 
             if (e.key === 'Enter') {
-                const scannedCode = barcodeBufferRef.current.trim();
+                const scannedCode = barcodeBufferRef.current ? barcodeBufferRef.current.trim() : '';
 
                 if (scannedCode.length >= MIN_BARCODE_LENGTH) {
                     const product = products.find(p => p.code === scannedCode);
@@ -266,7 +266,7 @@ const PuntosVenta = () => {
                 }
                 barcodeBufferRef.current = '';
                 lastKeyTimeRef.current = 0;
-            } else if (e.key.length === 1 && /[a-zA-Z0-9]/.test(e.key)) {
+            } else if (e.key && e.key.length === 1 && /[a-zA-Z0-9]/.test(e.key)) {
                 if (timeSinceLastKey > 200) {
                     barcodeBufferRef.current = e.key;
                 } else if (timeSinceLastKey <= SCANNER_SPEED_THRESHOLD) {
@@ -441,7 +441,7 @@ const PuntosVenta = () => {
                 discount_code: discountCode,
                 customer_id: selectedCustomer?.id || null,
                 order_amount: calculateSubtotal
-            }, { baseURL: '/api/ecommerce' });
+            }, { baseURL: process.env.REACT_APP_ECOMMERCE_API });
 
             if (res.data.valid) {
                 setAppliedDiscount(res.data.discount);
@@ -468,7 +468,7 @@ const PuntosVenta = () => {
         try {
             const res = await api.get(`/api/customers/`, {
                 params: { search: query },
-                baseURL: '/api/ecommerce'
+                baseURL: process.env.REACT_APP_ECOMMERCE_API
             });
             const results = (res.data.results || res.data || []);
             setCustomers(results.slice(0, 10));
@@ -499,7 +499,7 @@ const PuntosVenta = () => {
                 city: newCustomer.city
             };
 
-            const res = await api.post('/api/customers/pos_register/', payload, { baseURL: '/api/ecommerce' });
+            const res = await api.post('/api/customers/pos_register/', payload, { baseURL: process.env.REACT_APP_ECOMMERCE_API });
             const createdCustomer = res.data;
 
             showAlert('success', 'Cliente Registrado', '¡Cliente registrado exitosamente!');

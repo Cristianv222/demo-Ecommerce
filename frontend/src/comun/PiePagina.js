@@ -10,7 +10,7 @@ const PiePagina = () => {
         <footer className="boutique-footer">
             <div className="footer-content">
                 <div className="footer-column">
-                    <h4>LUXURY BOUTIQUE</h4>
+                    <h4>GAMOS</h4>
                     <p>Redefiniendo el lujo y la exclusividad desde 2025.</p>
                 </div>
 
@@ -24,9 +24,9 @@ const PiePagina = () => {
                 <div className="footer-column">
                     <h4>Contacto</h4>
                     <p style={{ fontSize: '0.9rem', marginBottom: '8px' }}>
-                        <a href="mailto:luxury.cuenca@gmail.com" style={{ color: '#666', textDecoration: 'none' }}>luxury.cuenca@gmail.com</a>
+                        <a href="mailto:gamos@gmail.com" style={{ color: '#666', textDecoration: 'none' }}>gamos@gmail.com</a>
                     </p>
-                    <p>098 612 3920</p>
+                    <p>099 471 2899</p>
                     <p>Cuenca, Ecuador</p>
                     <div style={{ marginTop: '15px', display: 'flex', gap: '15px' }}>
                         <a href="https://www.instagram.com/luxury_boutique_ec/" target="_blank" rel="noopener noreferrer" style={{ color: '#2C2C2C', fontSize: '20px' }}>
@@ -42,13 +42,13 @@ const PiePagina = () => {
                 </div>
             </div>
             <div className="footer-bottom">
-                <p>&copy; 2026 Luxury Boutique. Todos los derechos reservados.</p>
+                <p>&copy; 2026 Gamos. Todos los derechos reservados.</p>
             </div>
 
             {/* FLOATING WHATSAPP BUTTON (GLOBAL EXCEPT LOGIN) */}
             {!isLoginPage && (
                 <a
-                    href="https://wa.me/593986123920?text=Hola%20Luxury%20Boutique,%20quisiera%20m%C3%A1s%20informaci%C3%B3n."
+                    href="https://wa.me/593994712899?text=Hola%20Gamos,%20quisiera%20m%C3%A1s%20informaci%C3%B3n."
                     target="_blank"
                     rel="noopener noreferrer"
                     className="whatsapp-float hover-float"
@@ -58,7 +58,7 @@ const PiePagina = () => {
                         height: '60px',
                         bottom: '40px',
                         left: '40px',
-                        backgroundColor: '#CFB3A9', // "Cinna" theme color
+                        backgroundColor: '#25D366', // Verde oficial de WhatsApp
                         border: '2px solid #FFF',
                         color: '#FFF',
                         borderRadius: '50px',

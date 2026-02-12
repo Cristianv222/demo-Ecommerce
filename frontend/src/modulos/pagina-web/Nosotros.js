@@ -13,7 +13,7 @@ const Nosotros = () => {
             <section style={{
                 width: '100%',
                 minHeight: '50vh',
-                background: 'linear-gradient(135deg, #E8C4C4 0%, #CFB3A9 100%)',
+                background: 'linear-gradient(135deg, #E8F5E9 0%, #C8E6C9 100%)', // Verde claro notorio
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -55,7 +55,7 @@ const Nosotros = () => {
             <section style={{
                 width: '100%',
                 padding: '80px 20px',
-                backgroundColor: '#FFFFFF'
+                backgroundColor: '#F1F8E9'
             }}>
                 <div style={{
                     maxWidth: '1200px',
@@ -81,7 +81,7 @@ const Nosotros = () => {
                                 lineHeight: '1.8',
                                 marginBottom: '20px'
                             }}>
-                                <strong style={{ color: '#CFB3A9' }}>Luxury Boutique</strong> nació de la pasión por ofrecer una experiencia
+                                <strong style={{ color: '#C4A78A' }}>Gamos</strong> nació de la pasión por ofrecer una experiencia
                                 de compra excepcional, donde cada detalle cuenta y cada producto cuenta una historia única.
                             </p>
                             <p style={{
@@ -95,10 +95,10 @@ const Nosotros = () => {
                         </div>
 
                         <div className="hover-float" style={{
-                            backgroundColor: '#F9F7F5',
+                            backgroundColor: '#F9F5F0',
                             padding: '40px',
                             borderRadius: '4px',
-                            borderTop: '4px solid #CFB3A9'
+                            borderTop: '4px solid #C4A78A'
                         }}>
                             <h3 style={{
                                 fontFamily: "'Cinzel', serif",
@@ -139,14 +139,14 @@ const Nosotros = () => {
                                 padding: '40px 30px',
                                 borderRadius: '4px',
                                 backgroundColor: '#FFFFFF',
-                                boxShadow: '0 10px 30px rgba(160, 144, 134, 0.1)',
-                                border: '1px solid #F1EEEB'
+                                boxShadow: '0 10px 30px rgba(47, 42, 37, 0.08)',
+                                border: '1px solid #E0D1C5'
                             }}>
                                 <div style={{
                                     width: '80px',
                                     height: '80px',
                                     margin: '0 auto 30px',
-                                    backgroundColor: '#E8C4C4',
+                                    backgroundColor: '#E0D1C5',
                                     borderRadius: '50%',
                                     display: 'flex',
                                     alignItems: 'center',
@@ -176,14 +176,14 @@ const Nosotros = () => {
                                 padding: '40px 30px',
                                 borderRadius: '4px',
                                 backgroundColor: '#FFFFFF',
-                                boxShadow: '0 10px 30px rgba(160, 144, 134, 0.1)',
-                                border: '1px solid #F1EEEB'
+                                boxShadow: '0 10px 30px rgba(47, 42, 37, 0.08)',
+                                border: '1px solid #E0D1C5'
                             }}>
                                 <div style={{
                                     width: '80px',
                                     height: '80px',
                                     margin: '0 auto 30px',
-                                    backgroundColor: '#CFB3A9',
+                                    backgroundColor: '#C4A78A',
                                     borderRadius: '50%',
                                     display: 'flex',
                                     alignItems: 'center',
@@ -213,14 +213,14 @@ const Nosotros = () => {
                                 padding: '40px 30px',
                                 borderRadius: '4px',
                                 backgroundColor: '#FFFFFF',
-                                boxShadow: '0 10px 30px rgba(160, 144, 134, 0.1)',
-                                border: '1px solid #F1EEEB'
+                                boxShadow: '0 10px 30px rgba(47, 42, 37, 0.08)',
+                                border: '1px solid #E0D1C5'
                             }}>
                                 <div style={{
                                     width: '80px',
                                     height: '80px',
                                     margin: '0 auto 30px',
-                                    backgroundColor: '#A09086',
+                                backgroundColor: '#796B5F',
                                     borderRadius: '50%',
                                     display: 'flex',
                                     alignItems: 'center',
@@ -251,7 +251,7 @@ const Nosotros = () => {
                     <div style={{
                         textAlign: 'center',
                         padding: '60px 20px',
-                        backgroundColor: '#F9F7F5',
+                        backgroundColor: '#F9F5F0',
                         borderRadius: '4px',
                         marginTop: '60px'
                     }}>
@@ -270,10 +270,10 @@ const Nosotros = () => {
                         }}>
                             Explora nuestros productos cuidadosamente seleccionados
                         </p>
-                        <Link to="/" style={{ // Should this be /coleccion or /? User said collection button.
+                        <Link to="/" style={{ // Botón hacia la colección con paleta Gamos
                             display: 'inline-block',
                             padding: '15px 40px',
-                            backgroundColor: '#CFB3A9',
+                            backgroundColor: '#C4A78A',
                             color: '#FFFFFF',
                             textDecoration: 'none',
                             borderRadius: '2px',

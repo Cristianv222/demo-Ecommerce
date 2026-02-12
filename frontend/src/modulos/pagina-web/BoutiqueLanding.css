@@ -2,23 +2,24 @@
 @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Lato:wght@300;400;700&display=swap');
 
 :root {
-    --color-cinna: #400000;
-    /* Marrón rojizo profundo */
-    --color-creme: #E0E0E0;
-    /* Gris claro / fondo principal */
-    --color-latte: #402000;
-    /* Marrón oscuro principal */
-    --color-chai: #E0E0C0;
-    /* Beige claro */
-    --color-dark: #200000;
-    /* Marrón muy oscuro casi negro */
+    /* Paleta sistema actualizada - Gamos */
+    --color-cinna: #8D6E63;
+    /* Leather Brown - Primary */
+    --color-creme: #F8F5F2;
+    /* Warm White - Background */
+    --color-latte: #5D4037;
+    /* Dark Wood - Secondary */
+    --color-chai: #D7CCC8;
+    /* Light Wood - Accents */
+    --color-dark: #3E2723;
+    /* Very Dark Brown - System Footer/Text */
     --color-white: #FFFFFF;
-    --color-rosa: #E0E0C0;
-    /* Beige claro (Hero bg) */
-    --color-froth: #E0E0E0;
+    --color-rosa: #EFEBE9;
+    /* Light Beige */
+    --color-froth: #F8F5F2;
 
-    --color-olive: #202000;
-    /* Marrón oliva muy oscuro */
+    --color-olive: #3E2723;
+    /* Alias for dark consistency */
 
     --font-serif: 'Cinzel', serif;
     --font-sans: 'Lato', sans-serif;
@@ -191,18 +192,18 @@ body {
    HEADER
    ============================================ */
 .boutique-header {
-    background-color: rgba(224, 224, 224, 0.85);
-    /* Semi-transparent Creme */
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    /* Header con fondo blur suave tipo Gamos */
+    background-color: rgba(250, 247, 242, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     padding: 1rem 3rem;
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     z-index: 1000;
-    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
-    border-bottom: 2px solid var(--color-cinna);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+    border-bottom: 1px solid rgba(196, 167, 138, 0.3);
 }
 
 .header-content {
@@ -713,10 +714,11 @@ body {
    FOOTER
    ============================================ */
 .boutique-footer {
-    background-color: var(--color-chai);
+    /* Footer Beige "Bashe" */
+    background-color: #F0E5D8;
     padding: 1.5rem 2rem 1rem;
     margin-top: auto;
-    border-top: 1px solid rgba(160, 144, 134, 0.2);
+    border-top: 1px solid rgba(62, 39, 35, 0.1);
 }
 
 .footer-content {
@@ -739,7 +741,7 @@ body {
 }
 
 .footer-column p {
-    color: var(--color-latte);
+    color: #5D4037;
     line-height: 1.8;
     font-size: 1rem;
     margin: 0.5rem 0;
@@ -756,8 +758,8 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    background-color: var(--color-white);
-    color: var(--color-latte);
+    background-color: rgba(250, 247, 242, 0.08);
+    color: #F5EDE7;
     border-radius: 50%;
     cursor: pointer;
     transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
@@ -775,10 +777,10 @@ body {
 
 .footer-bottom {
     text-align: center;
-    border-top: 1px solid rgba(160, 144, 134, 0.3);
+    border-top: 1px solid rgba(62, 39, 35, 0.1);
     padding-top: 1rem;
     font-size: 0.9rem;
-    color: var(--color-latte);
+    color: #5D4037;
     max-width: 1400px;
     width: 90%;
     margin: 0 auto;

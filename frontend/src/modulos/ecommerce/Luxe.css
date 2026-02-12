@@ -43,29 +43,31 @@
 /* Sidebar Styling - Elegant Boutique Redesign */
 .sidebar {
     width: 280px;
-    background-color: var(--color-creme);
-    /* Matching body bg */
-    border-right: 1px solid rgba(160, 144, 134, 0.2);
-    /* Subtle separation */
+    background-color: #023E73;
+    /* Palette Deep Blue */
+    border-right: 1px solid #024059;
     display: flex;
     flex-direction: column;
-    box-shadow: 2px 0 20px rgba(0, 0, 0, 0.02);
-    z-index: 10;
+    box-shadow: 4px 0 24px rgba(0, 0, 0, 0.25);
+    z-index: 100;
+    /* Higher z-index for importance */
 }
 
 .sidebar-header {
-    background-color: transparent;
+    background-color: #024059;
+    /* Palette Dark Teal */
     padding: 3rem 2rem;
     font-family: var(--font-serif);
     font-size: 1.6rem;
-    font-weight: 600;
-    color: var(--color-dark);
+    font-weight: 700;
+    /* Bolder */
+    color: #BF6415;
+    /* Palette Burnt Orange/Gold */
+    /* Gold/Luxury contrast */
     text-align: center;
     letter-spacing: 4px;
-    /* Wide spacing like Landing */
     text-transform: uppercase;
-    border-bottom: 1px solid rgba(160, 144, 134, 0.1);
-    /* Very subtle divider */
+    border-bottom: 1px solid #024059;
 }
 
 .sidebar-nav {
@@ -89,17 +91,17 @@
     display: flex;
     align-items: center;
     padding: 1.2rem 2.5rem;
-    /* Spacious padding */
     text-decoration: none;
-    color: var(--color-latte);
-    /* Inactive color */
-    font-size: 0.9rem;
+    color: #D9CCC1;
+    /* Palette Light Beige */
+    /* Gray text for inactive */
+    font-size: 0.85rem;
     transition: all 0.3s ease;
     text-transform: uppercase;
     letter-spacing: 2px;
     font-weight: 500;
-    border-bottom: 1px solid rgba(160, 144, 134, 0.1);
-    /* "Elegant separator" for vertical list */
+    border-bottom: 1px solid rgba(217, 204, 193, 0.1);
+    /* Dark separator */
     position: relative;
     background: transparent;
 }
@@ -110,35 +112,40 @@
 
 .sidebar-nav li.active a,
 .sidebar-nav a:hover {
-    color: var(--color-dark);
-    /* Darker on active/hover */
-    background-color: rgba(255, 255, 255, 0.5);
-    /* Very subtle highlight */
-    padding-left: 2.8rem;
-    /* Slight movement */
+    color: #FFFFFF;
+    background-color: #024059;
+    /* Palette Dark Teal */
+    padding-left: 3rem;
+    border-left: 4px solid #BF6415;
+    /* Palette Burnt Orange */
+    /* Luxury accent */
 }
 
 .sidebar-nav li.active a {
-    color: var(--color-cinna);
-    /* Cinna for active state */
+    color: #FFFFFF;
     font-weight: 700;
+    background-color: rgba(191, 100, 21, 0.2);
+    /* Tint of Burnt Orange */
+    /* Tint of Cinna */
 }
 
 /* Sidebar Footer */
 .sidebar-footer {
     padding: 2rem;
-    border-top: 1px solid rgba(160, 144, 134, 0.1);
+    border-top: 1px solid #024059;
     margin-top: auto;
-    background-color: transparent;
+    background-color: #024059;
+    /* Palette Dark Teal */
 }
 
 .sidebar-footer button {
-    background: none;
-    border: none;
+    background: #023E73;
+    /* Palette Deep Blue */
+    border: 1px solid #D9CCC1;
+    /* Palette Beige Border */
     width: 100%;
     text-align: center;
-    /* Centered like Landing nav */
-    padding: 10px;
+    padding: 12px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -147,15 +154,19 @@
     font-family: var(--font-sans);
     text-transform: uppercase;
     letter-spacing: 2px;
-    /* Matching Landing */
-    font-size: 0.85rem;
-    color: var(--color-dark);
-    font-weight: 500;
+    font-size: 0.8rem;
+    color: #D9CCC1;
+    /* Palette Beige */
+    font-weight: 600;
     transition: all 0.3s ease;
+    border-radius: 4px;
 }
 
 .sidebar-footer button:hover {
-    color: var(--color-cinna);
+    background-color: #BF6415;
+    /* Palette Burnt Orange */
+    border-color: #BF6415;
+    color: #FFFFFF;
     transform: translateY(-2px);
 }
 

@@ -80,7 +80,7 @@ const BarraNavegacion = () => {
                 <div className="header-content">
                     <div className="logo-container">
                         <Link to="/">
-                            <img src={logo} alt="Luxe" className="boutique-logo" />
+                            <img src={logo} alt="Gamos" className="boutique-logo" />
                         </Link>
                     </div>
 
@@ -180,7 +180,7 @@ const BarraNavegacion = () => {
                                 color: '#2C2C2C',
                                 letterSpacing: '1px'
                             }}>
-                                Luxury Club
+                                Gamos Club
                             </h2>
                             <p style={{ color: '#888', marginTop: '10px', fontSize: '15px' }}>
                                 Programa de Fidelidad Exclusivo

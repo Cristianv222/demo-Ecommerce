@@ -12,7 +12,7 @@ export const AuthProvider = ({ children }) => {
             const token = localStorage.getItem('token');
             if (token) {
                 try {
-                    const response = await api.get('/api/authentication/me/');
+                    const response = await api.get('/auth/api/authentication/me/');
                     setUser(response.data);
                 } catch (error) {
                     console.error("Error cargando usuario", error);
@@ -28,7 +28,7 @@ export const AuthProvider = ({ children }) => {
 
     const login = async (email, password) => {
         try {
-            const response = await api.post('/api/authentication/login/', {
+            const response = await api.post('/auth/api/authentication/login/', {
                 email,
                 password,
             });
@@ -39,7 +39,7 @@ export const AuthProvider = ({ children }) => {
             localStorage.setItem('refresh_token', refresh);
 
             // Obtener datos del usuario inmediatamente después del login
-            const userResponse = await api.get('/api/authentication/me/');
+            const userResponse = await api.get('/auth/api/authentication/me/');
             setUser(userResponse.data);
 
             return { success: true, user: userResponse.data };

@@ -1,13 +1,16 @@
+version: '3.8'
+
 services:
+  # Base de Datos PostgreSQL
   postgres:
     image: postgres:15
     container_name: ecommerce_postgres
     environment:
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres_secure_2025}
+      POSTGRES_PASSWORD: postgres_secure_2025
       POSTGRES_DB: ecommerce_db
     volumes:
-      - ecommerce_postgres_data:/var/lib/postgresql/data
+      - postgres-data:/var/lib/postgresql/data
     networks:
       - ecommerce-network
     healthcheck:
@@ -16,111 +19,80 @@ services:
       timeout: 5s
       retries: 5
     restart: unless-stopped
+    ports:
+      - "5432:5432"
 
+  # Cache Redis
   redis:
     image: redis:7-alpine
     container_name: ecommerce_redis
-    command: redis-server --requirepass ${REDIS_PASSWORD:-redis_secure_2025}
+    command: redis-server --requirepass redis_secure_2025
     networks:
       - ecommerce-network
-    healthcheck:
-      test: ["CMD", "redis-cli", "ping"]
-      interval: 10s
-      timeout: 3s
-      retries: 5
+    ports:
+      - "6379:6379"
     restart: unless-stopped
 
+  # Backend (Django) - Configurado para desarrollo con hot-reloading
   ecommerce-backend:
     build: 
       context: ./ecommerce-backend
       dockerfile: Dockerfile
     container_name: ecommerce_backend
-    entrypoint: /bin/sh
-    command:
-      - -c
-      - |
-        echo "Waiting for PostgreSQL..."
-        until python -c 'import socket; socket.create_connection(("postgres", 5432), timeout=1)' 2>/dev/null; do
-          sleep 1
-        done
-        echo "PostgreSQL is ready"
-        
-        echo "Running migrations..."
-        python manage.py migrate --noinput
-        echo "Collecting static files..."
-        python manage.py collectstatic --noinput --clear
-        echo "Starting Gunicorn..."
-        exec gunicorn ecommerce_service.wsgi:application \
-          --bind 0.0.0.0:8000 \
-          --workers 3 \
-          --threads 2 \
-          --worker-class gthread \
-          --timeout 120 \
-          --access-logfile - \
-          --error-logfile - \
-          --log-level info
+    # Comando para servidor de desarrollo (hot-reload)
+    command: python manage.py runserver 0.0.0.0:8000
     volumes:
+      - ./ecommerce-backend:/app
       - ./ecommerce-backend/media:/app/media
-      - ecommerce-static:/app/staticfiles
     environment:
-      - SECRET_KEY=${SECRET_KEY:-change-this-in-production-please}
-      - DATABASE_URL=postgresql://postgres:${POSTGRES_PASSWORD:-postgres_secure_2025}@postgres:5432/ecommerce_db
-      - REDIS_URL=redis://:${REDIS_PASSWORD:-redis_secure_2025}@redis:6379/0
-      - ALLOWED_HOSTS=ecommerce.local,ecommerce-backend
-      - CORS_ALLOWED_ORIGINS=https://ecommerce.local
-      - CSRF_TRUSTED_ORIGINS=https://ecommerce.local
-      - DEBUG=False
-      - PYTHONUNBUFFERED=1
-      - TZ=America/Guayaquil
-    expose:
-      - "8000"
+      - SECRET_KEY=dev-secret-key
+      - DATABASE_URL=postgresql://postgres:postgres_secure_2025@postgres:5432/ecommerce_db
+      - REDIS_URL=redis://:redis_secure_2025@redis:6379/0
+      - ALLOWED_HOSTS=*
+      - CORS_ALLOWED_ORIGINS=http://localhost:3000,http://localhost:8080
+      - DEBUG=True
+    ports:
+      - "8000:8000"
     depends_on:
       postgres:
         condition: service_healthy
       redis:
-        condition: service_healthy
+        condition: service_started
     networks:
       - ecommerce-network
-      - proxy-network
-    restart: unless-stopped
-    logging:
-      driver: "json-file"
-      options:
-        max-size: "10m"
-        max-file: "3"
 
+  # Frontend (React) - Configurado para desarrollo con hot-reloading
   frontend:
     build: 
       context: ./frontend
-      dockerfile: Dockerfile.prod
+      dockerfile: Dockerfile
+      # Nota: Usamos el Dockerfile normal (no .prod) que ejecuta 'npm start'
     container_name: ecommerce_frontend
+    command: npm start
+    ports:
+      - "3000:3000"
     environment:
-      - NODE_ENV=production
-      - REACT_APP_API_BASE_URL=https://ecommerce.local
-      - REACT_APP_AUTH_SERVICE=https://ecommerce.local
-      - REACT_APP_ECOMMERCE_API=https://ecommerce.local/api/ecommerce
-    expose:
-      - "80"
+      - NODE_ENV=development
+      # Nota: Para acceso desde el navegador del usuario, localhost es correcto
+      - REACT_APP_API_BASE_URL=http://localhost:8000
+      - REACT_APP_ECOMMERCE_API=http://localhost:8000/ecommerce
+      # Variables para hot-reloading en Windows
+      - WATCHPACK_POLLING=true
+      - WDS_SOCKET_PORT=0
+    volumes:
+      - ./frontend:/app
+      # Importante: Mantener node_modules del contenedor para evitar problemas de compatibilidad
+      - /app/node_modules
+    stdin_open: true
+    tty: true
     networks:
       - ecommerce-network
-      - proxy-network
-    restart: unless-stopped
-    logging:
-      driver: "json-file"
-      options:
-        max-size: "10m"
-        max-file: "3"
+    depends_on:
+      - ecommerce-backend
 
 networks:
   ecommerce-network:
     driver: bridge
-    name: ecommerce_network
-  proxy-network:
-    external: true
-    name: proxy-network
 
 volumes:
-  ecommerce_postgres_data:
-    name: ecommerce_postgres_data
-  ecommerce-static:
-    name: ecommerce_service_static
+  postgres-data:

@@ -8,14 +8,15 @@
     top: 15px;
     right: -8px;
     padding: 8px 20px;
-    background: linear-gradient(135deg, #d32f2f 0%, #c62828 100%);
+    /* Naranja fuerte para AGOTADO (bien contrastado con el nuevo tema verde) */
+    background: linear-gradient(135deg, #FF7043 0%, #E64A19 100%);
     color: #FFFFFF;
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 1.5px;
     text-transform: uppercase;
     transform: rotate(3deg);
-    box-shadow: 0 4px 12px rgba(211, 47, 47, 0.4);
+    box-shadow: 0 4px 12px rgba(230, 74, 25, 0.5);
     z-index: 10;
     font-family: 'Roboto', sans-serif;
 }
@@ -29,7 +30,7 @@
     height: 0;
     border-left: 8px solid transparent;
     border-right: 0px solid transparent;
-    border-top: 6px solid #b71c1c;
+    border-top: 6px solid #F97373;
 }
 
 /* Badge DESTACADO - Ribbon elegante en esquina superior izquierda */
@@ -38,7 +39,8 @@
     top: 15px;
     left: -8px;
     padding: 8px 20px;
-    background: linear-gradient(135deg, #CFB3A9 0%, #A09086 100%);
+    /* Verde intenso para DESTACADO (coincide con marca Gamos) */
+    background: linear-gradient(135deg, #43A047 0%, #1B5E20 100%);
     color: #FFFFFF;
     font-size: 10px;
     font-weight: 700;
@@ -59,7 +61,7 @@
     height: 0;
     border-right: 8px solid transparent;
     border-left: 0px solid transparent;
-    border-top: 6px solid #8B7355;
+    border-top: 6px solid #1B5E20;
 }
 
 /* Estrella decorativa en badge destacado */

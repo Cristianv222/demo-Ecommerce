@@ -76,7 +76,7 @@ const CheckoutFlow = ({ isOpen, onClose }) => {
         if (!cedula || cedula.length < 10) return;
         setLoadingCustomerSearch(true);
         try {
-            const response = await api.get(`api/customers/search_by_cedula/?cedula=${cedula}`, { baseURL: '/api/luxe' });
+            const response = await api.get(`api/customers/search_by_cedula/?cedula=${cedula}`, { baseURL: process.env.REACT_APP_ECOMMERCE_API });
             if (response.data && response.data.found) {
                 const customer = response.data.customer;
                 setBillingDetails(prev => ({
@@ -111,7 +111,7 @@ const CheckoutFlow = ({ isOpen, onClose }) => {
         try {
             const response = await api.post('api/pos/discounts/validate/',
                 { discount_code: discountCode.trim(), order_amount: getCartTotal() },
-                { baseURL: '/api/luxe' }
+                { baseURL: process.env.REACT_APP_ECOMMERCE_API }
             );
             if (response.data.valid) {
                 const disc = response.data.discount;
@@ -186,7 +186,7 @@ const CheckoutFlow = ({ isOpen, onClose }) => {
                 address: billingDetails.address,
                 city: billingDetails.city
             };
-            const syncRes = await api.post('api/customers/sync/', syncPayload, { baseURL: '/api/luxe' });
+            const syncRes = await api.post('api/customers/sync/', syncPayload, { baseURL: process.env.REACT_APP_ECOMMERCE_API });
             const customerId = syncRes.data.data.id;
 
             // Crear Orden
@@ -210,7 +210,7 @@ const CheckoutFlow = ({ isOpen, onClose }) => {
                 }
             };
 
-            const orderResponse = await api.post('api/orders/orders/', orderPayload, { baseURL: '/api/luxe' });
+            const orderResponse = await api.post('api/orders/orders/', orderPayload, { baseURL: process.env.REACT_APP_ECOMMERCE_API });
             setCreatedOrder(orderResponse.data);
             clearCart();
             setShowTransferModal(true); // Pasar a modal de transferencia
@@ -285,7 +285,7 @@ const CheckoutFlow = ({ isOpen, onClose }) => {
         msg += `Adjunto el comprobante de pago.`;
 
         const encodedMsg = encodeURIComponent(msg);
-        const phone = "593986123920"; // Updated phone
+        const phone = "593994712899"; // Updated phone
 
         window.open(`https://wa.me/${phone}?text=${encodedMsg}`, '_blank');
     };

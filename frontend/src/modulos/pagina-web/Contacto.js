@@ -27,10 +27,10 @@ const Contacto = () => {
         setSending(true);
 
         // Número de teléfono de la boutique (Formato internacional sin +)
-        const phoneNumber = "593986123920";
+        const phoneNumber = "593994712899";
 
         // Construir el mensaje
-        const message = `Hola Luxury Boutique,\n\nSoy ${formData.name}.\nEmail: ${formData.email}\nTeléfono: ${formData.phone || 'No especificado'}\n\nAsunto: ${formData.subject}\n\nMensaje:\n${formData.message}`;
+        const message = `Hola Gamos,\n\nSoy ${formData.name}.\nEmail: ${formData.email}\nTeléfono: ${formData.phone || 'No especificado'}\n\nAsunto: ${formData.subject}\n\nMensaje:\n${formData.message}`;
 
         // Codificar el mensaje para URL
         const encodedMessage = encodeURIComponent(message);
@@ -61,7 +61,7 @@ const Contacto = () => {
             <section style={{
                 width: '100%',
                 minHeight: '50vh',
-                background: 'linear-gradient(135deg, #CFB3A9 0%, #E8C4C4 100%)',
+                background: 'linear-gradient(135deg, #E8F5E9 0%, #C8E6C9 100%)', // Verde claro, cambio visible
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -103,7 +103,7 @@ const Contacto = () => {
             <section style={{
                 width: '100%',
                 padding: '80px 20px',
-                backgroundColor: '#FFFFFF'
+                backgroundColor: '#F1F8E9'
             }}>
                 <div style={{
                     maxWidth: '1200px',
@@ -124,10 +124,10 @@ const Contacto = () => {
                             }}>Información de Contacto</h2>
 
                             <div style={{
-                                backgroundColor: '#F9F7F5',
+                                backgroundColor: '#F9F5F0',
                                 padding: '40px',
                                 borderRadius: '4px',
-                                boxShadow: '0 10px 30px rgba(160, 144, 134, 0.1)'
+                                boxShadow: '0 10px 30px rgba(47, 42, 37, 0.08)'
                             }}>
                                 {/* Email */}
                                 <div style={{
@@ -145,7 +145,7 @@ const Contacto = () => {
                                             width: '45px',
                                             height: '45px',
                                             borderRadius: '50%',
-                                            backgroundColor: '#CFB3A9',
+                                            backgroundColor: '#C4A78A',
                                             display: 'flex',
                                             alignItems: 'center',
                                             justifyContent: 'center'
@@ -168,7 +168,7 @@ const Contacto = () => {
                                         fontSize: '0.95rem'
                                     }}>
                                         <a href="mailto:luxury.cuenca@gmail.com" style={{
-                                            color: '#CFB3A9',
+                                            color: '#C4A78A',
                                             textDecoration: 'none'
                                         }}>luxury.cuenca@gmail.com</a>
                                     </p>
@@ -190,7 +190,7 @@ const Contacto = () => {
                                             width: '45px',
                                             height: '45px',
                                             borderRadius: '50%',
-                                            backgroundColor: '#A09086',
+                                            backgroundColor: '#796B5F',
                                             display: 'flex',
                                             alignItems: 'center',
                                             justifyContent: 'center'
@@ -211,10 +211,10 @@ const Contacto = () => {
                                         color: '#666',
                                         fontSize: '0.95rem'
                                     }}>
-                                        <a href="tel:+593986123920" style={{
+                                        <a href="tel:+593994712899" style={{
                                             color: '#A09086',
                                             textDecoration: 'none'
-                                        }}>098 612 3920</a>
+                                        }}>099 471 2899</a>
                                     </p>
                                 </div>
 
@@ -234,7 +234,7 @@ const Contacto = () => {
                                             width: '45px',
                                             height: '45px',
                                             borderRadius: '50%',
-                                            backgroundColor: '#E8C4C4',
+                                            backgroundColor: '#E0D1C5',
                                             display: 'flex',
                                             alignItems: 'center',
                                             justifyContent: 'center'
@@ -257,7 +257,7 @@ const Contacto = () => {
                                         fontSize: '0.95rem',
                                         lineHeight: '1.6'
                                     }}>
-                                        Luxe Boutique<br />
+                                        Gamos<br />
                                         Cuenca, Ecuador
                                     </p>
                                 </div>
@@ -274,7 +274,7 @@ const Contacto = () => {
                                             width: '45px',
                                             height: '45px',
                                             borderRadius: '50%',
-                                            backgroundColor: '#D8C3B9',
+                                            backgroundColor: '#D7C5B4',
                                             display: 'flex',
                                             alignItems: 'center',
                                             justifyContent: 'center'
@@ -327,10 +327,10 @@ const Contacto = () => {
                             )}
 
                             <form onSubmit={handleSubmit} style={{
-                                backgroundColor: '#F9F7F5',
+                                backgroundColor: '#F9F5F0',
                                 padding: '40px',
                                 borderRadius: '4px',
-                                boxShadow: '0 10px 30px rgba(160, 144, 134, 0.1)'
+                                boxShadow: '0 10px 30px rgba(47, 42, 37, 0.08)'
                             }}>
                                 {/* Name */}
                                 <div style={{ marginBottom: '25px' }}>
@@ -486,7 +486,7 @@ const Contacto = () => {
                                     style={{
                                         width: '100%',
                                         padding: '18px',
-                                        backgroundColor: sending ? '#A09086' : '#CFB3A9',
+                                        backgroundColor: sending ? '#796B5F' : '#C4A78A',
                                         color: '#FFFFFF',
                                         border: 'none',
                                         borderRadius: '2px',
@@ -516,7 +516,7 @@ const Contacto = () => {
                         overflow: 'hidden'
                     }}>
                         <iframe
-                            title="Ubicación Luxe"
+                            title="Ubicación Gamos"
                             src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d249.04456396755182!2d-79.0046849466266!3d-2.8987975850757297!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x91cd190035dde331%3A0x381e10e747cbd16e!2sLuxury%20Boutique!5e0!3m2!1ses!2sec!4v1769018295740!5m2!1ses!2sec"
                             width="100%"
                             height="100%"

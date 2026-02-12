@@ -109,9 +109,9 @@ const BoutiqueLanding = () => {
                     position: 'relative', border: '1px solid rgba(255,255,255,0.3)'
                 }}>
                     <p style={{
-                        fontSize: '14px', letterSpacing: '5px', color: '#2C2C2C',
+                        fontSize: '14px', letterSpacing: '5px', color: '#2F2A25',
                         marginBottom: '20px', textTransform: 'uppercase', fontWeight: '700'
-                    }}>Luxury Boutique</p>
+                    }}>Gamos</p>
                     <h2 style={{
                         fontFamily: 'serif', fontSize: '56px', color: '#1a1a1a',
                         margin: '0 0 30px 0', fontWeight: 600, letterSpacing: '2px', lineHeight: '1.2'
@@ -183,10 +183,18 @@ const BoutiqueLanding = () => {
                     <Link
                         to="/coleccion"
                         style={{
-                            display: 'inline-block', padding: '16px 45px', backgroundColor: '#CFB3A9',
-                            color: '#FFFFFF', textDecoration: 'none', textTransform: 'uppercase',
-                            letterSpacing: '2px', fontSize: '13px', fontWeight: 600,
-                            transition: 'all 0.3s ease', border: '1px solid #CFB3A9', borderRadius: '2px'
+                            display: 'inline-block',
+                            padding: '16px 45px',
+                            backgroundColor: '#C4A78A',
+                            color: '#FFFFFF',
+                            textDecoration: 'none',
+                            textTransform: 'uppercase',
+                            letterSpacing: '2px',
+                            fontSize: '13px',
+                            fontWeight: 600,
+                            transition: 'all 0.3s ease',
+                            border: '1px solid #C4A78A',
+                            borderRadius: '2px'
                         }}
                         className="hover-float"
                     >
@@ -250,7 +258,7 @@ const BoutiqueLanding = () => {
             {alertModal.show && (
                 <div className="alert-modal-overlay" onClick={closeAlert} style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(0,0,0,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 10000, animation: 'fadeIn 0.2s ease-out' }}>
                     <div onClick={e => e.stopPropagation()} style={{ backgroundColor: 'white', borderRadius: '16px', padding: '0', maxWidth: '400px', width: '90%', boxShadow: '0 25px 50px rgba(0,0,0,0.25)', animation: 'slideUp 0.3s ease-out', overflow: 'hidden' }}>
-                        <div style={{ padding: '25px 25px 20px', background: alertModal.type === 'success' ? 'linear-gradient(135deg, #400000 0%, #402000 100%)' : alertModal.type === 'error' ? 'linear-gradient(135deg, #ef4444 0%, #f87171 100%)' : alertModal.type === 'warning' ? 'linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%)' : 'linear-gradient(135deg, #2C2C2C 0%, #4a4a4a 100%)', textAlign: 'center' }}>
+                        <div style={{ padding: '25px 25px 20px', background: alertModal.type === 'success' ? 'linear-gradient(135deg, #1565C0 0%, #0D47A1 100%)' : alertModal.type === 'error' ? 'linear-gradient(135deg, #ef4444 0%, #f87171 100%)' : alertModal.type === 'warning' ? 'linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%)' : 'linear-gradient(135deg, #2C2C2C 0%, #4a4a4a 100%)', textAlign: 'center' }}>
                             <div style={{ width: '60px', height: '60px', borderRadius: '50%', backgroundColor: 'rgba(255,255,255,0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 15px', fontSize: '28px', color: 'white' }}>
                                 {alertModal.type === 'success' && '✓'}
                                 {alertModal.type === 'error' && '✕'}
