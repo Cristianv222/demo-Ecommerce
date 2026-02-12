@@ -5,20 +5,20 @@ import Login from './modulos/login/Login';
 import Diseno from './comun/Diseno';
 import ListaUsuarios from './modulos/usuarios/ListaUsuarios';
 import ServicePlaceholder from './components/ServicePlaceholder';
-import PanelLuxe from './modulos/luxe/PanelLuxe';
-import Inventario from './modulos/luxe/Inventario';
-import Ordenes from './modulos/luxe/Ordenes';
-import Clientes from './modulos/luxe/Clientes';
-import Reportes from './modulos/luxe/Reportes';
-import PuntosVenta from './modulos/luxe/PuntosVenta';
-import ShiftManager from './modulos/luxe/ShiftManager';
-import Etiquetas from './modulos/luxe/Etiquetas';
-import SistemaMaquinas from './modulos/luxe/SistemaMaquinas';
-import LoyaltyConfig from './modulos/luxe/LoyaltyConfig';
-import GestionPuntos from './modulos/luxe/GestionPuntos';
-import WhatsAppConfig from './modulos/luxe/WhatsAppConfig';
-import DisenoLuxe from './modulos/luxe/DisenoLuxe';
-import ConfiguracionSRI from './modulos/luxe/ConfiguracionSRI';
+import PanelLuxe from './modulos/ecommerce/PanelLuxe';
+import Inventario from './modulos/ecommerce/Inventario';
+import Ordenes from './modulos/ecommerce/Ordenes';
+import Clientes from './modulos/ecommerce/Clientes';
+import Reportes from './modulos/ecommerce/Reportes';
+import PuntosVenta from './modulos/ecommerce/PuntosVenta';
+import ShiftManager from './modulos/ecommerce/ShiftManager';
+import Etiquetas from './modulos/ecommerce/Etiquetas';
+import SistemaMaquinas from './modulos/ecommerce/SistemaMaquinas';
+import LoyaltyConfig from './modulos/ecommerce/LoyaltyConfig';
+import GestionPuntos from './modulos/ecommerce/GestionPuntos';
+import WhatsAppConfig from './modulos/ecommerce/WhatsAppConfig';
+import DisenoLuxe from './modulos/ecommerce/DisenoLuxe';
+import ConfiguracionSRI from './modulos/ecommerce/ConfiguracionSRI';
 import { CartProvider } from './context/CartContext';
 import BoutiqueLanding from './modulos/pagina-web/BoutiqueLanding';
 import Registro from './modulos/pagina-web/Registro';
@@ -49,7 +49,7 @@ const PrivateRoute = ({ children }) => {
 };
 
 // Componente para proteger rutas de Luxe con su propio diseño
-const LuxeRoute = ({ children }) => {
+const EcommerceRoute = ({ children }) => {
   const { user, loading } = useContext(AuthContext);
 
   if (loading) return <div>Cargando...</div>;
@@ -115,71 +115,71 @@ function App() {
 
             {/* Rutas de creación/edición eliminadas porque ahora son Modales */}
 
-            <Route path="/luxe" element={
-              <LuxeRoute>
+            <Route path="/ecommerce" element={
+              <EcommerceRoute>
                 <PanelLuxe />
-              </LuxeRoute>
+              </EcommerceRoute>
             } />
-            <Route path="/luxe/inventory" element={
-              <LuxeRoute>
+            <Route path="/ecommerce/inventory" element={
+              <EcommerceRoute>
                 <Inventario />
-              </LuxeRoute>
+              </EcommerceRoute>
             } />
-            <Route path="/luxe/orders" element={
-              <LuxeRoute>
+            <Route path="/ecommerce/orders" element={
+              <EcommerceRoute>
                 <Ordenes />
-              </LuxeRoute>
+              </EcommerceRoute>
             } />
-            <Route path="/luxe/customers" element={
-              <LuxeRoute>
+            <Route path="/ecommerce/customers" element={
+              <EcommerceRoute>
                 <Clientes />
-              </LuxeRoute>
+              </EcommerceRoute>
             } />
-            <Route path="/luxe/reports" element={
-              <LuxeRoute>
+            <Route path="/ecommerce/reports" element={
+              <EcommerceRoute>
                 <Reportes />
-              </LuxeRoute>
+              </EcommerceRoute>
             } />
-            <Route path="/luxe/pos" element={
-              <LuxeRoute>
+            <Route path="/ecommerce/pos" element={
+              <EcommerceRoute>
                 <PuntosVenta />
-              </LuxeRoute>
+              </EcommerceRoute>
             } />
-            <Route path="/luxe/shift" element={
-              <LuxeRoute>
+            <Route path="/ecommerce/shift" element={
+              <EcommerceRoute>
                 <ShiftManager onShiftActive={() => { }} />
-              </LuxeRoute>
+              </EcommerceRoute>
             } />
-            <Route path="/luxe/labels" element={
-              <LuxeRoute>
+            <Route path="/ecommerce/labels" element={
+              <EcommerceRoute>
                 <Etiquetas />
-              </LuxeRoute>
+              </EcommerceRoute>
             } />
-            <Route path="/luxe/machines" element={
-              <LuxeRoute>
+            <Route path="/ecommerce/machines" element={
+              <EcommerceRoute>
                 <SistemaMaquinas />
-              </LuxeRoute>
+              </EcommerceRoute>
             } />
-            <Route path="/luxe/loyalty-config" element={
-              <LuxeRoute>
+            <Route path="/ecommerce/loyalty-config" element={
+              <EcommerceRoute>
                 <LoyaltyConfig />
-              </LuxeRoute>
+              </EcommerceRoute>
             } />
-            <Route path="/luxe/loyalty-management" element={
-              <LuxeRoute>
+            <Route path="/ecommerce/loyalty-management" element={
+              <EcommerceRoute>
                 <GestionPuntos />
-              </LuxeRoute>
+              </EcommerceRoute>
             } />
 
-            <Route path="/luxe/whatsapp-config" element={
-              <LuxeRoute>
+            <Route path="/ecommerce/whatsapp-config" element={
+              <EcommerceRoute>
                 <WhatsAppConfig />
-              </LuxeRoute>
+              </EcommerceRoute>
             } />
-            <Route path="/luxe/sri-config" element={
-              <LuxeRoute>
+            <Route path="/ecommerce/sri-config" element={
+              <EcommerceRoute>
                 <ConfiguracionSRI />
-              </LuxeRoute>
+              </EcommerceRoute>
             } />
 
             <Route path="/hotel" element={

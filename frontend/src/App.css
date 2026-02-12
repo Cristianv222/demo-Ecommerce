@@ -1,32 +1,36 @@
-/* Global Styles - Updated to Boutique Theme */
 :root {
-  /* Boutique Palette Mapped to App Variables */
-  --primary-color: #CFB3A9;
-  /* Cinna */
-  --secondary-color: #A09086;
-  /* Latte */
+  /* Gamo's Palette Mapped to App Variables */
+  --primary-color: #8D6E63;
+  /* Leather Brown */
+  --secondary-color: #5D4037;
+  /* Dark Wood */
   --danger-color: #dc3545;
   --success-color: #28a745;
-  --background-color: #F1EEEB;
-  /* Froth */
-  --sidebar-bg: #F5F5F0;
-  /* Creme */
-  --sidebar-text: #2C2C2C;
-  /* Dark */
-  --navbar-bg: #F5F5F0;
-  --text-color: #2C2C2C;
-  --border-color: #E4D8CB;
-  /* Chai */
+  --background-color: #F8F5F2;
+  /* Warm White */
+  --sidebar-bg: #FFFFFF;
+  --sidebar-text: #3E2723;
+  /* Very Dark Brown */
+  --navbar-bg: #FFFFFF;
+  --text-color: #3E2723;
+  --border-color: #D7CCC8;
+  /* Light Wood */
 
-  /* Original Boutique Variables for reference/usage */
-  --color-cinna: #CFB3A9;
-  --color-creme: #F5F5F0;
-  --color-latte: #A09086;
-  --color-chai: #E4D8CB;
-  --color-dark: #2C2C2C;
+  /* Original Boutique Variables for reference/usage - Updated for Gamo's */
+  --color-cinna: #8D6E63;
+  /* Leather */
+  --color-creme: #F8F5F2;
+  /* Warm White */
+  --color-latte: #5D4037;
+  /* Dark Wood */
+  --color-chai: #D7CCC8;
+  /* Light Wood */
+  --color-dark: #3E2723;
+  /* Very Dark Brown */
   --color-white: #FFFFFF;
-  --color-rosa: #E8C4C4;
-  --color-froth: #F1EEEB;
+  --color-rosa: #EFEBE9;
+  /* Light Beige (replaced Pink) */
+  --color-froth: #F8F5F2;
 }
 
 * {

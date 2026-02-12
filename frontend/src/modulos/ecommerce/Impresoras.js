@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import api from '../../services/api';
 
-const LUXE_URL = process.env.REACT_APP_LUXE_SERVICE;
+const LUXE_URL = process.env.REACT_APP_ECOMMERCE_API;
 
 const Impresoras = () => {
     const [printers, setPrinters] = useState([]);

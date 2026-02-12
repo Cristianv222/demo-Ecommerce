@@ -147,7 +147,7 @@ const PuntosVenta = () => {
             params.in_stock = 'true'; // Siempre filtrar stock > 0 para POS
 
             const productsRes = await api.get('api/menu/products/', {
-                baseURL: process.env.REACT_APP_LUXE_SERVICE || '/api/luxe',
+                baseURL: process.env.REACT_APP_ECOMMERCE_API || '/api/ecommerce',
                 params
             });
 
@@ -173,7 +173,7 @@ const PuntosVenta = () => {
     useEffect(() => {
         const loadCategories = async () => {
             try {
-                const categoriesRes = await api.get('api/menu/categories/', { baseURL: process.env.REACT_APP_LUXE_SERVICE || '/api/luxe' });
+                const categoriesRes = await api.get('api/menu/categories/', { baseURL: process.env.REACT_APP_ECOMMERCE_API || '/api/ecommerce' });
                 setCategories(categoriesRes.data.results || categoriesRes.data || []);
             } catch (err) {
                 console.error('Error cargando categorías:', err);
@@ -181,7 +181,7 @@ const PuntosVenta = () => {
         };
         const loadPaymentMethods = async () => {
             try {
-                const res = await api.get('api/payments/payment-methods/', { baseURL: process.env.REACT_APP_LUXE_SERVICE || '/api/luxe' });
+                const res = await api.get('api/payments/payment-methods/', { baseURL: process.env.REACT_APP_ECOMMERCE_API || '/api/ecommerce' });
                 const methods = res.data.results || res.data || [];
                 setPaymentMethods(methods);
                 // Pre-seleccionar efectivo o el primero
@@ -441,7 +441,7 @@ const PuntosVenta = () => {
                 discount_code: discountCode,
                 customer_id: selectedCustomer?.id || null,
                 order_amount: calculateSubtotal
-            }, { baseURL: '/api/luxe' });
+            }, { baseURL: '/api/ecommerce' });
 
             if (res.data.valid) {
                 setAppliedDiscount(res.data.discount);
@@ -468,7 +468,7 @@ const PuntosVenta = () => {
         try {
             const res = await api.get(`/api/customers/`, {
                 params: { search: query },
-                baseURL: '/api/luxe'
+                baseURL: '/api/ecommerce'
             });
             const results = (res.data.results || res.data || []);
             setCustomers(results.slice(0, 10));
@@ -499,7 +499,7 @@ const PuntosVenta = () => {
                 city: newCustomer.city
             };
 
-            const res = await api.post('/api/customers/pos_register/', payload, { baseURL: '/api/luxe' });
+            const res = await api.post('/api/customers/pos_register/', payload, { baseURL: '/api/ecommerce' });
             const createdCustomer = res.data;
 
             showAlert('success', 'Cliente Registrado', '¡Cliente registrado exitosamente!');
@@ -551,7 +551,7 @@ const PuntosVenta = () => {
         };
 
         try {
-            const res = await api.post('/api/orders/orders/', payload, { baseURL: process.env.REACT_APP_LUXE_SERVICE });
+            const res = await api.post('/api/orders/orders/', payload, { baseURL: process.env.REACT_APP_ECOMMERCE_API });
 
             // Orden exitosa, intentar imprimir
             try {
@@ -784,7 +784,7 @@ const PuntosVenta = () => {
                                     <div style={{ width: '60px', height: '60px', borderRadius: '4px', overflow: 'hidden', backgroundColor: '#f1f5f9', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                                         {product.image ? (
                                             <img
-                                                src={product.image.startsWith('http') ? product.image : `${process.env.REACT_APP_LUXE_SERVICE}${product.image}`}
+                                                src={product.image.startsWith('http') ? product.image : `${process.env.REACT_APP_ECOMMERCE_API}${product.image}`}
                                                 alt={product.name}
                                                 style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                                             />

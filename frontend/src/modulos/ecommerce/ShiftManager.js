@@ -15,7 +15,7 @@ const ShiftManager = ({ onShiftActive }) => {
     const checkCurrentShift = useCallback(async () => {
         try {
             const response = await api.get('/api/pos/shifts/current/', {
-                baseURL: process.env.REACT_APP_LUXE_SERVICE
+                baseURL: process.env.REACT_APP_ECOMMERCE_API
             });
             if (response.data && response.data.status === 'open') {
                 setCurrentShift(response.data);
@@ -50,7 +50,7 @@ const ShiftManager = ({ onShiftActive }) => {
             // Idealmente el usuario selecciona la caja o se asigna por configuración
             // Vamos a intentar obtener las cajas disponibles primero
             const registersRes = await api.get('/api/payments/cash-registers/', {
-                baseURL: process.env.REACT_APP_LUXE_SERVICE
+                baseURL: process.env.REACT_APP_ECOMMERCE_API
             });
 
             const register = registersRes.data.results ? registersRes.data.results[0] : registersRes.data[0];
@@ -65,7 +65,7 @@ const ShiftManager = ({ onShiftActive }) => {
                 opening_cash: parseFloat(openingCash),
                 opening_notes: notes
             }, {
-                baseURL: process.env.REACT_APP_LUXE_SERVICE
+                baseURL: process.env.REACT_APP_ECOMMERCE_API
             });
 
             setCurrentShift(response.data);
@@ -90,13 +90,13 @@ const ShiftManager = ({ onShiftActive }) => {
                 closing_cash: parseFloat(closingCash),
                 closing_notes: notes
             }, {
-                baseURL: process.env.REACT_APP_LUXE_SERVICE
+                baseURL: process.env.REACT_APP_ECOMMERCE_API
             });
 
             // Luego obtener el reporte para imprimir
             try {
                 const reportResponse = await api.get(`/api/pos/shifts/${currentShift.id}/report/`, {
-                    baseURL: process.env.REACT_APP_LUXE_SERVICE
+                    baseURL: process.env.REACT_APP_ECOMMERCE_API
                 });
 
                 const shiftData = reportResponse.data;

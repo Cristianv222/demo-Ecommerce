@@ -15,7 +15,7 @@ COPY . .
 # REACT_APP_AUTH_SERVICE debe ser raiz porque el codigo ya incluye /api/authentication
 ENV REACT_APP_API_BASE_URL=/api
 ENV REACT_APP_AUTH_SERVICE=/
-ENV REACT_APP_LUXE_SERVICE=/api/luxe
+ENV REACT_APP_ECOMMERCE_API=/api/ecommerce
 ENV NODE_ENV=production
 
 # Ejecutamos el build. Esto crea la carpeta /app/build con HTML/JS/CSS optimizados

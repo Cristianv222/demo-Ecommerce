@@ -23,7 +23,7 @@ const Login = () => {
             if (roleName === 'CLIENTE') {
                 navigate('/');
             } else if (roleName === 'ADMIN_LUXE') {
-                navigate('/luxe');
+                navigate('/ecommerce');
             } else {
                 navigate('/dashboard');
             }

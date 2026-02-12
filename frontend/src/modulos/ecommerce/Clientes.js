@@ -41,7 +41,7 @@ const Clientes = () => {
         setError('');
         try {
             const response = await api.get('/api/customers/admin/list/', {
-                baseURL: process.env.REACT_APP_LUXE_SERVICE,
+                baseURL: process.env.REACT_APP_ECOMMERCE_API,
                 params: { page, search, page_size: 15 }
             });
 
@@ -111,7 +111,7 @@ const Clientes = () => {
     const openDetailModal = async (customerId) => {
         try {
             const res = await api.get(`/api/customers/admin/${customerId}/`, {
-                baseURL: process.env.REACT_APP_LUXE_SERVICE
+                baseURL: process.env.REACT_APP_ECOMMERCE_API
             });
             setViewingCustomer(res.data.data);
             setIsDetailModalOpen(true);
@@ -127,7 +127,7 @@ const Clientes = () => {
             if (editingCustomer) {
                 // Update
                 await api.patch(`/api/customers/admin/${editingCustomer.id}/`, formData, {
-                    baseURL: process.env.REACT_APP_LUXE_SERVICE
+                    baseURL: process.env.REACT_APP_ECOMMERCE_API
                 });
                 alert('Cliente actualizado exitosamente');
             } else {
@@ -145,7 +145,7 @@ const Clientes = () => {
 
                 // 1. Luxe Service
                 await api.post('/api/customers/register/', luxePayload, {
-                    baseURL: process.env.REACT_APP_LUXE_SERVICE
+                    baseURL: process.env.REACT_APP_ECOMMERCE_API
                 });
 
                 // Auth service removed for simplicity/robustness
@@ -188,7 +188,7 @@ const Clientes = () => {
         if (window.confirm(`¿Estás seguro de que deseas eliminar permanentemente a ${name}? Esta acción no se puede deshacer.`)) {
             try {
                 await api.delete(`/api/customers/admin/${id}/`, {
-                    baseURL: process.env.REACT_APP_LUXE_SERVICE
+                    baseURL: process.env.REACT_APP_ECOMMERCE_API
                 });
                 alert('Cliente eliminado correctamente');
                 fetchCustomers(pagination.page, searchTerm);

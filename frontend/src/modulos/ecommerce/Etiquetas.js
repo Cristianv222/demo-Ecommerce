@@ -26,7 +26,7 @@ const Etiquetas = () => {
             if (query) params.search = query;
 
             const response = await api.get('/api/menu/products/', {
-                baseURL: process.env.REACT_APP_LUXE_SERVICE,
+                baseURL: process.env.REACT_APP_ECOMMERCE_API,
                 params
             });
 
@@ -147,7 +147,7 @@ const Etiquetas = () => {
         try {
             // Fetch all products (high limit)
             const response = await api.get('/api/menu/products/', {
-                baseURL: process.env.REACT_APP_LUXE_SERVICE,
+                baseURL: process.env.REACT_APP_ECOMMERCE_API,
                 params: {
                     search: searchTerm,
                     page_size: 1000 // Request a large number to get all

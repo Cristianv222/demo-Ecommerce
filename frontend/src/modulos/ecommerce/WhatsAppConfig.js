@@ -35,7 +35,7 @@ const WhatsAppConfig = () => {
     const fetchHistory = useCallback(async () => {
         try {
             const response = await api.get('/api/integrations/whatsapp/history/', {
-                baseURL: process.env.REACT_APP_LUXE_SERVICE
+                baseURL: process.env.REACT_APP_ECOMMERCE_API
             });
             if (Array.isArray(response.data)) {
                 setHistory(response.data);
@@ -54,7 +54,7 @@ const WhatsAppConfig = () => {
         try {
             // Se usa el endpoint de config (singular porque solo hay una)
             const response = await api.get('/api/integrations/maytapi/config/', {
-                baseURL: process.env.REACT_APP_LUXE_SERVICE
+                baseURL: process.env.REACT_APP_ECOMMERCE_API
             });
             if (response.data) {
                 setSettings(prev => ({
@@ -80,7 +80,7 @@ const WhatsAppConfig = () => {
         setLoading(true);
         try {
             await api.put('/api/integrations/maytapi/config/', settings, {
-                baseURL: process.env.REACT_APP_LUXE_SERVICE
+                baseURL: process.env.REACT_APP_ECOMMERCE_API
             });
             setShowSuccessModal(true);
             setMessage({ type: 'success', text: '✅ Configuración guardada correctamente' });
@@ -109,7 +109,7 @@ const WhatsAppConfig = () => {
                 phone: testPhone,
                 message: testMessage
             }, {
-                baseURL: process.env.REACT_APP_LUXE_SERVICE
+                baseURL: process.env.REACT_APP_ECOMMERCE_API
             });
             setMessage({ type: 'success', text: `✅ ¡Mensaje enviado a ${testPhone}!` });
             setTestMessage('');
@@ -386,7 +386,7 @@ const WhatsAppConfig = () => {
                                                             setLoading(true); // Mostrar loading visual si se desea, o usar modal de progreso
                                                             try {
                                                                 const response = await api.post('/api/integrations/maytapi/run-birthdays/', {}, {
-                                                                    baseURL: process.env.REACT_APP_LUXE_SERVICE
+                                                                    baseURL: process.env.REACT_APP_ECOMMERCE_API
                                                                 });
 
                                                                 fetchHistory();

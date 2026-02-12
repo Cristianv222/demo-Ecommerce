@@ -55,7 +55,7 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
-ROOT_URLCONF = 'luxe_service.urls'
+ROOT_URLCONF = 'ecommerce_service.urls'
 
 TEMPLATES = [
     {
@@ -73,7 +73,7 @@ TEMPLATES = [
     },
 ]
 
-WSGI_APPLICATION = 'luxe_service.wsgi.application'
+WSGI_APPLICATION = 'ecommerce_service.wsgi.application'
 
 # Database
 DATABASES = {
@@ -103,7 +103,7 @@ USE_TZ = True
 # ============================================
 # STATIC FILES
 # ============================================
-STATIC_URL = '/luxe/static/'
+STATIC_URL = '/ecommerce/static/'
 STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
 STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
 STATICFILES_DIRS = []
@@ -121,7 +121,7 @@ if USE_SPACES:
     AWS_S3_REGION_NAME = os.getenv('AWS_S3_REGION_NAME', 'nyc3')
     AWS_S3_ENDPOINT_URL = os.getenv('AWS_S3_ENDPOINT_URL', f'https://{AWS_S3_REGION_NAME}.digitaloceanspaces.com')
     AWS_S3_CUSTOM_DOMAIN = os.getenv('AWS_S3_CUSTOM_DOMAIN', f'{AWS_STORAGE_BUCKET_NAME}.{AWS_S3_REGION_NAME}.digitaloceanspaces.com')
-    AWS_LOCATION = os.getenv('AWS_LOCATION', 'media-luxury')
+    AWS_LOCATION = os.getenv('AWS_LOCATION', 'media-ecommerce')
     AWS_DEFAULT_ACL = 'public-read'
     AWS_S3_OBJECT_PARAMETERS = {
         'CacheControl': 'max-age=86400',  # Cache por 1 día
@@ -167,7 +167,7 @@ if cors_origins:
     CORS_ALLOWED_ORIGINS = [origin.strip() for origin in cors_origins.split(',')]
 else:
     CORS_ALLOWED_ORIGINS = [
-        "http://luxe.local",
+        "http://ecommerce.local",
         "http://localhost:3000",
     ]
 
@@ -190,7 +190,7 @@ if csrf_origins:
     CSRF_TRUSTED_ORIGINS = [origin.strip() for origin in csrf_origins.split(',')]
 else:
     CSRF_TRUSTED_ORIGINS = [
-        "http://luxe.local",
+        "http://ecommerce.local",
         "http://localhost:3000",
     ]
 

@@ -1,7 +1,7 @@
 // src/services/printerService.js
 import api from './api';
 
-const PRINTER_API_URL = `${process.env.REACT_APP_LUXE_SERVICE}/api/hardware`;
+const PRINTER_API_URL = `${process.env.REACT_APP_ECOMMERCE_API}/api/hardware`;
 
 class PrinterService {
   async printReceipt(orderData, printerId = null) {

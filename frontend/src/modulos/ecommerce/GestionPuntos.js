@@ -17,8 +17,8 @@ const GestionPuntos = () => {
         try {
             setLoading(true);
             const [accountsRes, rewardsRes] = await Promise.all([
-                api.get('/api/loyalty/accounts/', { baseURL: '/api/luxe' }),
-                api.get('/api/loyalty/config/reward-rules/', { baseURL: '/api/luxe' })
+                api.get('/api/loyalty/accounts/', { baseURL: process.env.REACT_APP_ECOMMERCE_API }),
+                api.get('/api/loyalty/config/reward-rules/', { baseURL: process.env.REACT_APP_ECOMMERCE_API })
             ]);
             setLoyaltyAccounts(accountsRes.data.results || accountsRes.data);
             setRewardRules(rewardsRes.data.results || rewardsRes.data);
@@ -31,7 +31,7 @@ const GestionPuntos = () => {
 
     const handleViewDetail = async (id) => {
         try {
-            const res = await api.get(`/api/loyalty/accounts/${id}/`, { baseURL: '/api/luxe' });
+            const res = await api.get(`/api/loyalty/accounts/${id}/`, { baseURL: process.env.REACT_APP_ECOMMERCE_API });
             setSelectedAccount(res.data);
         } catch (error) {
             alert("Error cargando detalles del cliente");
@@ -50,12 +50,12 @@ const GestionPuntos = () => {
             await api.post('/api/loyalty/accounts/redeem_reward/', {
                 reward_rule_id: rewardId,
                 customer_id: selectedAccount.customer
-            }, { baseURL: '/api/luxe' });
+            }, { baseURL: process.env.REACT_APP_ECOMMERCE_API });
 
             alert("¡Recompensa canjeada con éxito!");
 
             // Recargar detalles de la cuenta y la lista general
-            const res = await api.get(`/api/loyalty/accounts/${selectedAccount.id}/`, { baseURL: '/api/luxe' });
+            const res = await api.get(`/api/loyalty/accounts/${selectedAccount.id}/`, { baseURL: process.env.REACT_APP_ECOMMERCE_API });
             setSelectedAccount(res.data);
             loadData();
         } catch (error) {
@@ -71,7 +71,7 @@ const GestionPuntos = () => {
         if (!window.confirm("¡ATENCIÓN! Esto ELIMINARÁ todos los puntos actuales y los RECALCULARÁ. ¿Deseas continuar?")) return;
         try {
             setLoading(true);
-            const res = await api.post('/api/loyalty/config/earning-rules/reprocess_past_orders/', {}, { baseURL: '/api/luxe' });
+            const res = await api.post('/api/loyalty/config/earning-rules/reprocess_past_orders/', {}, { baseURL: process.env.REACT_APP_ECOMMERCE_API });
             alert(`Sincronización Exitosa:\n- Órdenes procesadas: ${res.data.orders_processed}\n- Cuentas actualizadas: ${res.data.accounts_updated}`);
             loadData();
         } catch (error) {

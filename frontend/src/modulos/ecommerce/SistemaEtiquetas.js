@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import api from '../../services/api';
 
-const LUXE_URL = process.env.REACT_APP_LUXE_SERVICE;
+const LUXE_URL = process.env.REACT_APP_ECOMMERCE_API;
 
 const SistemaEtiquetas = () => {
     const [activeTab, setActiveTab] = useState('printers');
@@ -205,8 +205,8 @@ const SistemaEtiquetas = () => {
                     <button
                         onClick={() => setActiveTab('printers')}
                         className={`px-6 py-4 font-medium flex items-center gap-2 border-b-2 transition-colors ${activeTab === 'printers'
-                                ? 'border-purple-600 text-purple-600'
-                                : 'border-transparent text-gray-500 hover:text-gray-700'
+                            ? 'border-purple-600 text-purple-600'
+                            : 'border-transparent text-gray-500 hover:text-gray-700'
                             }`}
                     >
                         <i className="bi bi-printer"></i> Etiquetadoras
@@ -214,8 +214,8 @@ const SistemaEtiquetas = () => {
                     <button
                         onClick={() => setActiveTab('jobs')}
                         className={`px-6 py-4 font-medium flex items-center gap-2 border-b-2 transition-colors ${activeTab === 'jobs'
-                                ? 'border-purple-600 text-purple-600'
-                                : 'border-transparent text-gray-500 hover:text-gray-700'
+                            ? 'border-purple-600 text-purple-600'
+                            : 'border-transparent text-gray-500 hover:text-gray-700'
                             }`}
                     >
                         <i className="bi bi-list-check"></i> Trabajos de Etiquetas
@@ -450,8 +450,8 @@ const SistemaEtiquetas = () => {
                                             type="button"
                                             onClick={() => setFormData({ ...formData, connection_type: conn.value })}
                                             className={`p-3 rounded-lg border-2 flex flex-col items-center gap-1 ${formData.connection_type === conn.value
-                                                    ? 'border-purple-500 bg-purple-50'
-                                                    : 'border-gray-200 hover:border-gray-300'
+                                                ? 'border-purple-500 bg-purple-50'
+                                                : 'border-gray-200 hover:border-gray-300'
                                                 }`}
                                         >
                                             <i className={`bi ${conn.icon} text-xl`}></i>

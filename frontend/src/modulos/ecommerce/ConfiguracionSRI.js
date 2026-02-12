@@ -18,7 +18,7 @@ const ConfiguracionSRI = () => {
     const loadConfig = async () => {
         setLoading(true);
         try {
-            const response = await api.get('/api/sri/config/', { baseURL: process.env.REACT_APP_LUXE_SERVICE });
+            const response = await api.get('/api/sri/config/', { baseURL: process.env.REACT_APP_ECOMMERCE_API });
             // Since it's a list (ModelViewSet), we expect first one.
             // Wait, we defined list() in backend to return the object directly.
             setConfig(response.data);
@@ -49,7 +49,7 @@ const ConfiguracionSRI = () => {
             // Si el objeto no existe, list() lo puede crear en get_object? No, nuestro list lo toma de get_settings() que hace get_or_create.
             // Entonces para actualizar, debemos hacer PUT/PATCH a /api/sri/config/1/
 
-            await api.patch('/api/sri/config/1/', config, { baseURL: process.env.REACT_APP_LUXE_SERVICE });
+            await api.patch('/api/sri/config/1/', config, { baseURL: process.env.REACT_APP_ECOMMERCE_API });
             alert('Configuración guardada exitosamente.');
         } catch (error) {
             console.error(error);
@@ -64,7 +64,7 @@ const ConfiguracionSRI = () => {
         setTesting(true);
         setEmitResult(null);
         try {
-            const res = await api.post(`/api/sri/documents/emit/${testOrderNumber}/`, {}, { baseURL: process.env.REACT_APP_LUXE_SERVICE });
+            const res = await api.post(`/api/sri/documents/emit/${testOrderNumber}/`, {}, { baseURL: process.env.REACT_APP_ECOMMERCE_API });
             setEmitResult({ success: true, data: res.data });
         } catch (error) {
             setEmitResult({

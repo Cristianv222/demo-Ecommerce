@@ -19,7 +19,7 @@ const Extras = () => {
     const fetchExtras = async () => {
         try {
             const response = await api.get('/api/menu/extras/', {
-                baseURL: process.env.REACT_APP_LUXE_SERVICE
+                baseURL: process.env.REACT_APP_ECOMMERCE_API
             });
             setExtras(response.data.results || response.data || []);
         } catch (err) {
@@ -58,7 +58,7 @@ const Extras = () => {
         if (window.confirm('¿Estás seguro de eliminar este extra?')) {
             try {
                 await api.delete(`/api/menu/extras/${id}/`, {
-                    baseURL: process.env.REACT_APP_LUXE_SERVICE
+                    baseURL: process.env.REACT_APP_ECOMMERCE_API
                 });
                 fetchExtras();
             } catch (err) {
@@ -82,12 +82,12 @@ const Extras = () => {
         try {
             if (editingExtra) {
                 await api.patch(`/api/menu/extras/${editingExtra.id}/`, formData, {
-                    baseURL: process.env.REACT_APP_LUXE_SERVICE,
+                    baseURL: process.env.REACT_APP_ECOMMERCE_API,
                     headers: { 'Content-Type': 'multipart/form-data' },
                 });
             } else {
                 await api.post('/api/menu/extras/', formData, {
-                    baseURL: process.env.REACT_APP_LUXE_SERVICE,
+                    baseURL: process.env.REACT_APP_ECOMMERCE_API,
                     headers: { 'Content-Type': 'multipart/form-data' },
                 });
             }

@@ -21,4 +21,4 @@ EXPOSE 8000
 RUN python manage.py collectstatic --noinput
 
 # Comando por defecto
-CMD ["gunicorn", "luxe_service.wsgi:application", "--bind", "0.0.0.0:8000", "--workers", "3"]
+CMD ["gunicorn", "ecommerce_service.wsgi:application", "--bind", "0.0.0.0:8000", "--workers", "3"]

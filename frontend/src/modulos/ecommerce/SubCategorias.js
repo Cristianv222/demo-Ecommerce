@@ -20,7 +20,7 @@ const SubCategorias = () => {
     const fetchCategories = async () => {
         try {
             const response = await api.get('/api/menu/categories/', {
-                baseURL: process.env.REACT_APP_LUXE_SERVICE
+                baseURL: process.env.REACT_APP_ECOMMERCE_API
             });
             setCategories(response.data.results || response.data || []);
         } catch (err) {
@@ -31,7 +31,7 @@ const SubCategorias = () => {
     const fetchSubCategories = async () => {
         try {
             const response = await api.get('/api/menu/subcategories/', {
-                baseURL: process.env.REACT_APP_LUXE_SERVICE
+                baseURL: process.env.REACT_APP_ECOMMERCE_API
             });
             setSubCategories(response.data.results || response.data || []);
         } catch (err) {
@@ -66,7 +66,7 @@ const SubCategorias = () => {
         if (window.confirm('¿Estás seguro de eliminar esta subcategoría?')) {
             try {
                 await api.delete(`/api/menu/subcategories/${id}/`, {
-                    baseURL: process.env.REACT_APP_LUXE_SERVICE
+                    baseURL: process.env.REACT_APP_ECOMMERCE_API
                 });
                 fetchSubCategories();
             } catch (err) {
@@ -101,11 +101,11 @@ const SubCategorias = () => {
         try {
             if (editingSubCategory) {
                 await api.patch(`/api/menu/subcategories/${editingSubCategory.id}/`, data, {
-                    baseURL: process.env.REACT_APP_LUXE_SERVICE
+                    baseURL: process.env.REACT_APP_ECOMMERCE_API
                 });
             } else {
                 await api.post('/api/menu/subcategories/', data, {
-                    baseURL: process.env.REACT_APP_LUXE_SERVICE
+                    baseURL: process.env.REACT_APP_ECOMMERCE_API
                 });
             }
             setIsModalOpen(false);

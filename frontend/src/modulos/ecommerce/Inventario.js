@@ -72,7 +72,7 @@ const Inventario = () => {
             if (query) params.search = query;
 
             const response = await api.get('/api/menu/products/', {
-                baseURL: process.env.REACT_APP_LUXE_SERVICE,
+                baseURL: process.env.REACT_APP_ECOMMERCE_API,
                 params
             });
 
@@ -106,7 +106,7 @@ const Inventario = () => {
     const fetchCategories = async () => {
         try {
             const response = await api.get('/api/menu/menu/summary/', {
-                baseURL: process.env.REACT_APP_LUXE_SERVICE
+                baseURL: process.env.REACT_APP_ECOMMERCE_API
             });
             setCategories(response.data || []);
         } catch (err) {
@@ -117,7 +117,7 @@ const Inventario = () => {
     const fetchSubCategories = async () => {
         try {
             const response = await api.get('/api/menu/subcategories/', {
-                baseURL: process.env.REACT_APP_LUXE_SERVICE
+                baseURL: process.env.REACT_APP_ECOMMERCE_API
             });
             setSubCategories(response.data.results || response.data || []);
         } catch (err) {
@@ -182,7 +182,7 @@ const Inventario = () => {
         try {
             await api.delete(`/api/menu/products/${editingProduct.id}/delete_image/`, {
                 data: { image_id: imageId },
-                baseURL: process.env.REACT_APP_LUXE_SERVICE
+                baseURL: process.env.REACT_APP_ECOMMERCE_API
             });
             // Update local state
             setExistingImages(prev => prev.filter(img => img.id !== imageId));
@@ -231,7 +231,7 @@ const Inventario = () => {
             const formData = new FormData();
             formData.append('is_featured', !product.is_featured);
             await api.patch(`/api/menu/products/${product.id}/`, formData, {
-                baseURL: process.env.REACT_APP_LUXE_SERVICE,
+                baseURL: process.env.REACT_APP_ECOMMERCE_API,
                 headers: { 'Content-Type': 'multipart/form-data' },
             });
             fetchProducts(searchQuery, pagination.page, false);
@@ -255,7 +255,7 @@ const Inventario = () => {
             formData.append('is_active', !product.is_active);
 
             await api.patch(`/api/menu/products/${product.id}/`, formData, {
-                baseURL: process.env.REACT_APP_LUXE_SERVICE,
+                baseURL: process.env.REACT_APP_ECOMMERCE_API,
                 headers: { 'Content-Type': 'multipart/form-data' },
             });
             fetchProducts(searchQuery, pagination.page, false);
@@ -322,12 +322,12 @@ const Inventario = () => {
         try {
             if (editingProduct) {
                 await api.patch(`/api/menu/products/${editingProduct.id}/`, formData, {
-                    baseURL: process.env.REACT_APP_LUXE_SERVICE,
+                    baseURL: process.env.REACT_APP_ECOMMERCE_API,
                     headers: { 'Content-Type': 'multipart/form-data' },
                 });
             } else {
                 await api.post('/api/menu/products/', formData, {
-                    baseURL: process.env.REACT_APP_LUXE_SERVICE,
+                    baseURL: process.env.REACT_APP_ECOMMERCE_API,
                     headers: { 'Content-Type': 'multipart/form-data' },
                 });
             }
@@ -360,7 +360,7 @@ const Inventario = () => {
 
         try {
             await api.post('/api/menu/config/accounts/bulk-update/', configAccounts, {
-                baseURL: process.env.REACT_APP_LUXE_SERVICE
+                baseURL: process.env.REACT_APP_ECOMMERCE_API
             });
             alert('Configuración aplicada exitosamente a todos los productos.');
             fetchProducts(searchQuery, 1); // Refrescar tabla
@@ -487,7 +487,7 @@ const Inventario = () => {
                             try {
                                 const res = await api.get('/api/menu/inventory/export/excel/', {
                                     responseType: 'blob',
-                                    baseURL: process.env.REACT_APP_LUXE_SERVICE
+                                    baseURL: process.env.REACT_APP_ECOMMERCE_API
                                 });
                                 const url = window.URL.createObjectURL(new Blob([res.data]));
                                 const link = document.createElement('a');
@@ -519,7 +519,7 @@ const Inventario = () => {
                             try {
                                 const res = await api.post('/api/menu/inventory/import/excel/', formData, {
                                     headers: { 'Content-Type': 'multipart/form-data' },
-                                    baseURL: process.env.REACT_APP_LUXE_SERVICE
+                                    baseURL: process.env.REACT_APP_ECOMMERCE_API
                                 });
                                 let msg = res.data.message;
                                 if (res.data.errors && res.data.errors.length > 0) {
@@ -624,7 +624,7 @@ const Inventario = () => {
 
                                     try {
                                         const res = await api.post('/api/menu/config/inventory/clear/', {}, {
-                                            baseURL: process.env.REACT_APP_LUXE_SERVICE
+                                            baseURL: process.env.REACT_APP_ECOMMERCE_API
                                         });
                                         alert(res.data.message);
                                         fetchProducts(searchQuery, 1);
@@ -760,7 +760,7 @@ const Inventario = () => {
                                                         }}>
                                                             {product.image ? (
                                                                 <img
-                                                                    src={product.image.startsWith('http') ? product.image : `${process.env.REACT_APP_LUXE_SERVICE}${product.image}`}
+                                                                    src={product.image.startsWith('http') ? product.image : `${process.env.REACT_APP_ECOMMERCE_API}${product.image}`}
                                                                     alt={product.name}
                                                                     style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                                                                 />

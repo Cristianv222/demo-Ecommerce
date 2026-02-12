@@ -2,14 +2,20 @@
 @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Lato:wght@300;400;700&display=swap');
 
 :root {
-    --color-cinna: #CFB3A9;
-    --color-creme: #F5F5F0;
-    --color-latte: #A09086;
-    --color-chai: #E4D8CB;
-    --color-dark: #2C2C2C;
+    --color-cinna: #8D6E63;
+    /* Leather */
+    --color-creme: #F8F5F2;
+    /* Warm White */
+    --color-latte: #5D4037;
+    /* Dark Wood */
+    --color-chai: #D7CCC8;
+    /* Light Wood */
+    --color-dark: #3E2723;
+    /* Very Dark Brown */
     --color-white: #FFFFFF;
-    --color-rosa: #E8C4C4;
-    --color-froth: #F1EEEB;
+    --color-rosa: #EFEBE9;
+    /* Light Beige */
+    --color-froth: #F8F5F2;
 
     --font-serif: 'Cinzel', serif;
     --font-sans: 'Lato', sans-serif;

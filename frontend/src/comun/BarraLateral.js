@@ -1,7 +1,7 @@
 import React, { useState, useContext } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { AuthContext } from '../context/AuthContext';
-import '../modulos/luxe/Luxe.css'; // Import global boutique styles
+import '../modulos/ecommerce/Luxe.css'; // Import global boutique styles
 
 const BarraLateral = () => {
     const location = useLocation();
@@ -22,19 +22,19 @@ const BarraLateral = () => {
     };
 
     const menuItems = [
-        { path: '/luxe', icon: 'bi-grid', label: 'Inicio' },
-        { path: '/luxe/pos', icon: 'bi-shop', label: 'Punto de Venta' },
-        { path: '/luxe/orders', icon: 'bi-receipt', label: 'Órdenes' },
-        { path: '/luxe/inventory', icon: 'bi-box-seam', label: 'Inventario' },
-        { path: '/luxe/customers', icon: 'bi-people-fill', label: 'Clientes' },
-        { path: '/luxe/labels', icon: 'bi-tags', label: 'Etiquetas' },
-        { path: '/luxe/machines', icon: 'bi-gear-wide-connected', label: 'Sistema Máquinas' },
-        { path: '/luxe/reports', icon: 'bi-graph-up', label: 'Reportes' },
-        { path: '/luxe/loyalty-config', icon: 'bi-gift', label: 'Config. Puntos' },
-        { path: '/luxe/loyalty-management', icon: 'bi-star', label: 'Gestión Puntos' },
-        { path: '/luxe/whatsapp-config', icon: 'bi-whatsapp', label: 'WhatsApp' },
+        { path: '/ecommerce', icon: 'bi-grid', label: 'Inicio' },
+        { path: '/ecommerce/pos', icon: 'bi-shop', label: 'Punto de Venta' },
+        { path: '/ecommerce/orders', icon: 'bi-receipt', label: 'Órdenes' },
+        { path: '/ecommerce/inventory', icon: 'bi-box-seam', label: 'Inventario' },
+        { path: '/ecommerce/customers', icon: 'bi-people-fill', label: 'Clientes' },
+        { path: '/ecommerce/labels', icon: 'bi-tags', label: 'Etiquetas' },
+        { path: '/ecommerce/machines', icon: 'bi-gear-wide-connected', label: 'Sistema Máquinas' },
+        { path: '/ecommerce/reports', icon: 'bi-graph-up', label: 'Reportes' },
+        { path: '/ecommerce/loyalty-config', icon: 'bi-gift', label: 'Config. Puntos' },
+        { path: '/ecommerce/loyalty-management', icon: 'bi-star', label: 'Gestión Puntos' },
+        { path: '/ecommerce/whatsapp-config', icon: 'bi-whatsapp', label: 'WhatsApp' },
 
-        { path: '/luxe/sri-config', icon: 'bi-file-earmark-text', label: 'Facturación SRI' },
+        { path: '/ecommerce/sri-config', icon: 'bi-file-earmark-text', label: 'Facturación SRI' },
         { path: '/users', icon: 'bi-people', label: 'Usuarios del Sistema' },
     ];
 
@@ -49,7 +49,7 @@ const BarraLateral = () => {
             <aside className="sidebar">
                 {/* Header */}
                 <div className="sidebar-header">
-                    LUXURY BOUTIQUE
+                    ECOMMERCE SYSTEM
                 </div>
 
                 {/* Navigation */}

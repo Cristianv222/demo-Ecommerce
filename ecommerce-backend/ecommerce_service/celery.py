@@ -4,9 +4,9 @@ from celery import Celery
 from celery.schedules import crontab
 
 # Set the default Django settings module for the 'celery' program.
-os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'luxe_service.settings')
+os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'ecommerce_service.settings')
 
-app = Celery('luxe_service')
+app = Celery('ecommerce_service')
 
 # Using a string here means the worker doesn't have to serialize
 # the configuration object to child processes.

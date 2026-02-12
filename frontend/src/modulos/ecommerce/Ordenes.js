@@ -17,7 +17,7 @@ const Ordenes = () => {
         const fetchOrders = async () => {
             try {
                 const response = await api.get('/api/orders/orders/', {
-                    baseURL: process.env.REACT_APP_LUXE_SERVICE
+                    baseURL: process.env.REACT_APP_ECOMMERCE_API
                 });
                 setOrders(response.data.results || response.data || []);
             } catch (err) {
@@ -56,7 +56,7 @@ const Ordenes = () => {
             const response = await api.post(
                 `/api/orders/orders/${orderNumber}/update_status/`,
                 { status: newStatus },
-                { baseURL: process.env.REACT_APP_LUXE_SERVICE }
+                { baseURL: process.env.REACT_APP_ECOMMERCE_API }
             );
 
             setOrders(prevOrders =>
@@ -81,7 +81,7 @@ const Ordenes = () => {
         try {
             const response = await api.get(
                 `/api/orders/orders/${order.order_number}/`,
-                { baseURL: process.env.REACT_APP_LUXE_SERVICE }
+                { baseURL: process.env.REACT_APP_ECOMMERCE_API }
             );
             const orderData = response.data;
             setSelectedOrder({
@@ -107,7 +107,7 @@ const Ordenes = () => {
 
         try {
             await api.delete(`/api/orders/orders/${selectedOrder.order_number}/`, {
-                baseURL: process.env.REACT_APP_LUXE_SERVICE
+                baseURL: process.env.REACT_APP_ECOMMERCE_API
             });
             setOrders(prev => prev.filter(o => o.id !== selectedOrder.id));
             setShowDeleteConfirm(false); // Cierra confirmación
@@ -158,7 +158,7 @@ const Ordenes = () => {
         setSriLoading(true);
         try {
             const res = await api.post(`/api/orders/orders/${selectedOrder.order_number}/retry_sri/`, {}, {
-                baseURL: process.env.REACT_APP_LUXE_SERVICE
+                baseURL: process.env.REACT_APP_ECOMMERCE_API
             });
 
             // Mostrar resultado

@@ -21,7 +21,7 @@ import { formatCurrency, formatDate, getValidDate, generateDetailedPDF, getEcuad
 const COLORS = ['#CFB3A9', '#A09086', '#D8C3B9', '#2C2C2C', '#E8C4C4', '#8B7355', '#D2B48C', '#B0C4DE']; // Boutique Palette
 
 const getLuxeBaseURL = () => {
-    return process.env.REACT_APP_LUXE_SERVICE || 'http://localhost/api/luxe';
+    return process.env.REACT_APP_ECOMMERCE_API || 'http://localhost/api/ecommerce';
 };
 
 // Reemplaza la función isSameLocalDate con esta versión corregida:

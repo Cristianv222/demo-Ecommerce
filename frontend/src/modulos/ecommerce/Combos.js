@@ -19,7 +19,7 @@ const Combos = () => {
     const fetchCombos = async () => {
         try {
             const response = await api.get('/api/menu/combos/', {
-                baseURL: process.env.REACT_APP_LUXE_SERVICE
+                baseURL: process.env.REACT_APP_ECOMMERCE_API
             });
             setCombos(response.data.results || response.data || []);
         } catch (err) {
@@ -58,7 +58,7 @@ const Combos = () => {
         if (window.confirm('¿Estás seguro de eliminar este combo?')) {
             try {
                 await api.delete(`/api/menu/combos/${id}/`, {
-                    baseURL: process.env.REACT_APP_LUXE_SERVICE
+                    baseURL: process.env.REACT_APP_ECOMMERCE_API
                 });
                 fetchCombos();
             } catch (err) {
@@ -87,12 +87,12 @@ const Combos = () => {
         try {
             if (editingCombo) {
                 await api.patch(`/api/menu/combos/${editingCombo.id}/`, formData, {
-                    baseURL: process.env.REACT_APP_LUXE_SERVICE,
+                    baseURL: process.env.REACT_APP_ECOMMERCE_API,
                     headers: { 'Content-Type': 'multipart/form-data' },
                 });
             } else {
                 await api.post('/api/menu/combos/', formData, {
-                    baseURL: process.env.REACT_APP_LUXE_SERVICE,
+                    baseURL: process.env.REACT_APP_ECOMMERCE_API,
                     headers: { 'Content-Type': 'multipart/form-data' },
                 });
             }
@@ -143,7 +143,7 @@ const Combos = () => {
                                     <td>
                                         {combo.image ? (
                                             <img
-                                                src={combo.image.startsWith('http') ? combo.image : `${process.env.REACT_APP_LUXE_SERVICE}${combo.image}`}
+                                                src={combo.image.startsWith('http') ? combo.image : `${process.env.REACT_APP_ECOMMERCE_API}${combo.image}`}
                                                 alt={combo.name}
                                                 style={{ width: '50px', height: '50px', objectFit: 'cover', borderRadius: '5px' }}
                                             />

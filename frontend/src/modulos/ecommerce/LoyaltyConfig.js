@@ -45,9 +45,9 @@ const LoyaltyConfig = () => {
         try {
             setLoading(true);
             const [typesRes, earningRes, rewardRes] = await Promise.all([
-                api.get('/api/loyalty/config/earning-rule-types/', { baseURL: '/api/luxe' }),
-                api.get('/api/loyalty/config/earning-rules/', { baseURL: '/api/luxe' }),
-                api.get('/api/loyalty/config/reward-rules/', { baseURL: '/api/luxe' })
+                api.get('/api/loyalty/config/earning-rule-types/', { baseURL: process.env.REACT_APP_ECOMMERCE_API }),
+                api.get('/api/loyalty/config/earning-rules/', { baseURL: process.env.REACT_APP_ECOMMERCE_API }),
+                api.get('/api/loyalty/config/reward-rules/', { baseURL: process.env.REACT_APP_ECOMMERCE_API })
             ]);
 
             setEarningRuleTypes(typesRes.data.results || typesRes.data);
@@ -63,7 +63,7 @@ const LoyaltyConfig = () => {
     const handleSaveType = async (e) => {
         e.preventDefault();
         try {
-            await api.post('/api/loyalty/config/earning-rule-types/', typeForm, { baseURL: '/api/luxe' });
+            await api.post('/api/loyalty/config/earning-rule-types/', typeForm, { baseURL: process.env.REACT_APP_ECOMMERCE_API });
             setShowTypeModal(false);
             setTypeForm({ name: '', code: '', description: '', is_active: true });
             loadData();
@@ -75,7 +75,7 @@ const LoyaltyConfig = () => {
     const handleDeleteType = async (id) => {
         if (!window.confirm("¿Seguro de eliminar este tipo?")) return;
         try {
-            await api.delete(`/api/loyalty/config/earning-rule-types/${id}/`, { baseURL: '/api/luxe' });
+            await api.delete(`/api/loyalty/config/earning-rule-types/${id}/`, { baseURL: process.env.REACT_APP_ECOMMERCE_API });
             loadData();
         } catch (error) {
             alert("Error eliminando tipo");
@@ -86,9 +86,9 @@ const LoyaltyConfig = () => {
         e.preventDefault();
         try {
             if (editingEarning) {
-                await api.put(`/api/loyalty/config/earning-rules/${editingEarning.id}/`, earningForm, { baseURL: '/api/luxe' });
+                await api.put(`/api/loyalty/config/earning-rules/${editingEarning.id}/`, earningForm, { baseURL: process.env.REACT_APP_ECOMMERCE_API });
             } else {
-                await api.post('/api/loyalty/config/earning-rules/', earningForm, { baseURL: '/api/luxe' });
+                await api.post('/api/loyalty/config/earning-rules/', earningForm, { baseURL: process.env.REACT_APP_ECOMMERCE_API });
             }
             setShowEarningModal(false);
             setEditingEarning(null);
@@ -120,7 +120,7 @@ const LoyaltyConfig = () => {
     const handleDeleteEarning = async (id) => {
         if (!window.confirm("¿Seguro de eliminar esta regla?")) return;
         try {
-            await api.delete(`/api/loyalty/config/earning-rules/${id}/`, { baseURL: '/api/luxe' });
+            await api.delete(`/api/loyalty/config/earning-rules/${id}/`, { baseURL: process.env.REACT_APP_ECOMMERCE_API });
             loadData();
         } catch (error) {
             alert("Error eliminando");
@@ -131,9 +131,9 @@ const LoyaltyConfig = () => {
         e.preventDefault();
         try {
             if (editingReward) {
-                await api.put(`/api/loyalty/config/reward-rules/${editingReward.id}/`, rewardForm, { baseURL: '/api/luxe' });
+                await api.put(`/api/loyalty/config/reward-rules/${editingReward.id}/`, rewardForm, { baseURL: process.env.REACT_APP_ECOMMERCE_API });
             } else {
-                await api.post('/api/loyalty/config/reward-rules/', rewardForm, { baseURL: '/api/luxe' });
+                await api.post('/api/loyalty/config/reward-rules/', rewardForm, { baseURL: process.env.REACT_APP_ECOMMERCE_API });
             }
             setShowRewardModal(false);
             setEditingReward(null);
@@ -166,7 +166,7 @@ const LoyaltyConfig = () => {
     const handleDeleteReward = async (id) => {
         if (!window.confirm("¿Seguro de eliminar esta recompensa?")) return;
         try {
-            await api.delete(`/api/loyalty/config/reward-rules/${id}/`, { baseURL: '/api/luxe' });
+            await api.delete(`/api/loyalty/config/reward-rules/${id}/`, { baseURL: process.env.REACT_APP_ECOMMERCE_API });
             loadData();
         } catch (error) {
             alert("Error eliminando");
@@ -177,7 +177,7 @@ const LoyaltyConfig = () => {
         if (!window.confirm("¡ATENCIÓN! Esto ELIMINARÁ todos los puntos actuales y los RECALCULARÁ desde cero. ¿Deseas continuar?")) return;
         try {
             setLoading(true);
-            const res = await api.post('/api/loyalty/config/earning-rules/reprocess_past_orders/', {}, { baseURL: '/api/luxe' });
+            const res = await api.post('/api/loyalty/config/earning-rules/reprocess_past_orders/', {}, { baseURL: process.env.REACT_APP_ECOMMERCE_API });
             alert(`Sincronización Exitosa:\n- Órdenes procesadas: ${res.data.orders_processed}\n- Cuentas actualizadas: ${res.data.accounts_updated}`);
             loadData();
         } catch (error) {

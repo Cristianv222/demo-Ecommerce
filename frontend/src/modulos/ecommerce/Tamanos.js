@@ -20,7 +20,7 @@ const Tamanos = () => {
     const fetchSizes = async () => {
         try {
             const response = await api.get('/api/menu/sizes/', {
-                baseURL: process.env.REACT_APP_LUXE_SERVICE
+                baseURL: process.env.REACT_APP_ECOMMERCE_API
             });
             setSizes(response.data.results || response.data || []);
         } catch (err) {
@@ -34,7 +34,7 @@ const Tamanos = () => {
     const fetchProducts = async () => {
         try {
             const response = await api.get('/api/menu/products/', {
-                baseURL: process.env.REACT_APP_LUXE_SERVICE
+                baseURL: process.env.REACT_APP_ECOMMERCE_API
             });
             setProducts(response.data.results || response.data || []);
         } catch (err) {
@@ -70,7 +70,7 @@ const Tamanos = () => {
         if (window.confirm('¿Estás seguro de eliminar este tamaño?')) {
             try {
                 await api.delete(`/api/menu/sizes/${id}/`, {
-                    baseURL: process.env.REACT_APP_LUXE_SERVICE
+                    baseURL: process.env.REACT_APP_ECOMMERCE_API
                 });
                 fetchSizes();
             } catch (err) {
@@ -86,11 +86,11 @@ const Tamanos = () => {
         try {
             if (editingSize) {
                 await api.patch(`/api/menu/sizes/${editingSize.id}/`, newSize, {
-                    baseURL: process.env.REACT_APP_LUXE_SERVICE
+                    baseURL: process.env.REACT_APP_ECOMMERCE_API
                 });
             } else {
                 await api.post('/api/menu/sizes/', newSize, {
-                    baseURL: process.env.REACT_APP_LUXE_SERVICE
+                    baseURL: process.env.REACT_APP_ECOMMERCE_API
                 });
             }
             setIsModalOpen(false);

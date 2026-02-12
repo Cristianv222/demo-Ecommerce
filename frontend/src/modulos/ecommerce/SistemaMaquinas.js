@@ -3,7 +3,7 @@ import api from '../../services/api';
 import Modal from '../../comun/Modal';
 import './Luxe.css';
 
-const LUXE_URL = process.env.REACT_APP_LUXE_SERVICE;
+const LUXE_URL = process.env.REACT_APP_ECOMMERCE_API;
 
 const SistemaMaquinas = () => {
     const [activeTab, setActiveTab] = useState('label'); // 'label' o 'thermal'

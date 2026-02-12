@@ -20,7 +20,7 @@ const Categorias = () => {
     const fetchCategories = async () => {
         try {
             const response = await api.get('/api/menu/categories/', {
-                baseURL: process.env.REACT_APP_LUXE_SERVICE
+                baseURL: process.env.REACT_APP_ECOMMERCE_API
             });
             setCategories(response.data.results || response.data || []);
         } catch (err) {
@@ -59,7 +59,7 @@ const Categorias = () => {
         if (window.confirm('¿Estás seguro de eliminar esta categoría?')) {
             try {
                 await api.delete(`/api/menu/categories/${id}/`, {
-                    baseURL: process.env.REACT_APP_LUXE_SERVICE
+                    baseURL: process.env.REACT_APP_ECOMMERCE_API
                 });
                 fetchCategories();
             } catch (err) {
@@ -88,12 +88,12 @@ const Categorias = () => {
         try {
             if (editingCategory) {
                 await api.patch(`/api/menu/categories/${editingCategory.id}/`, formData, {
-                    baseURL: process.env.REACT_APP_LUXE_SERVICE,
+                    baseURL: process.env.REACT_APP_ECOMMERCE_API,
                     headers: { 'Content-Type': 'multipart/form-data' },
                 });
             } else {
                 await api.post('/api/menu/categories/', formData, {
-                    baseURL: process.env.REACT_APP_LUXE_SERVICE,
+                    baseURL: process.env.REACT_APP_ECOMMERCE_API,
                     headers: { 'Content-Type': 'multipart/form-data' },
                 });
             }
@@ -144,7 +144,7 @@ const Categorias = () => {
                                     <td>
                                         {cat.image ? (
                                             <img
-                                                src={cat.image.startsWith('http') ? cat.image : `${process.env.REACT_APP_LUXE_SERVICE}${cat.image}`}
+                                                src={cat.image.startsWith('http') ? cat.image : `${process.env.REACT_APP_ECOMMERCE_API}${cat.image}`}
                                                 alt={cat.name}
                                                 style={{ width: '50px', height: '50px', objectFit: 'cover', borderRadius: '4px' }}
                                             />
