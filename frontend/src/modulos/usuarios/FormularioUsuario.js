@@ -22,7 +22,7 @@ const FormularioUsuario = ({ userToEdit, onSave, onCancel }) => {
     useEffect(() => {
         const fetchRoles = async () => {
             try {
-                const response = await api.get('/api/roles/choices/');
+                const response = await api.get('/auth/api/roles/choices/');
                 setRoles(response.data);
             } catch (err) {
                 console.error('Error cargando roles', err);
@@ -69,9 +69,9 @@ const FormularioUsuario = ({ userToEdit, onSave, onCancel }) => {
             if (userToEdit) {
                 const dataToSend = { ...formData };
                 if (!dataToSend.password) delete dataToSend.password;
-                response = await api.patch(`/api/users/${userToEdit.id}/`, dataToSend);
+                response = await api.patch(`/auth/api/users/${userToEdit.id}/`, dataToSend);
             } else {
-                response = await api.post('/api/users/', formData);
+                response = await api.post('/auth/api/users/', formData);
             }
 
             // SINCRONIZACIÓN SILENCIOSA CON LUXE SERVICE

@@ -219,9 +219,9 @@ const Ordenes = () => {
 
     return (
         <div>
-            <div className="ff-welcome-header" style={{ padding: '2rem', marginBottom: '2rem' }}>
-                <h1 style={{ marginBottom: '0.5rem' }}>Órdenes</h1>
-                <p>Gestiona y visualiza todas las órdenes de la tienda</p>
+            <div className="ff-welcome-header" style={{ padding: '2rem', marginBottom: '2rem', backgroundColor: '#ffffff', borderTop: '4px solid #404040' }}>
+                <h1 style={{ marginBottom: '0.5rem', color: '#404040' }}>Órdenes</h1>
+                <p style={{ color: '#595956' }}>Gestiona y visualiza todas las órdenes de la tienda</p>
             </div>
 
             {/* Search Bar */}
@@ -239,7 +239,7 @@ const Ordenes = () => {
             <div className="ff-table-container">
                 <table className="ff-table">
                     <thead>
-                        <tr>
+                        <tr style={{ backgroundColor: '#E5E5E5', color: '#404040' }}>
                             <th>N° Orden</th>
                             <th>Cliente</th>
                             <th>Tipo</th>
@@ -257,16 +257,16 @@ const Ordenes = () => {
                                 </td>
                             </tr>
                         ) : (
-                            sortedAndFilteredOrders.map(order => (
-                                <tr key={order.id} onClick={() => handleRowClick(order)} style={{ cursor: 'pointer' }}>
+                            sortedAndFilteredOrders.map((order, index) => (
+                                <tr key={order.id} onClick={() => handleRowClick(order)} style={{ cursor: 'pointer', backgroundColor: index % 2 === 0 ? '#ffffff' : '#f9fafb', transition: 'background-color 0.2s', borderBottom: '1px solid #e5e7eb' }}>
                                     <td>
-                                        <span style={{ fontWeight: '700', color: 'var(--color-latte)' }}>#{order.order_number}</span>
+                                        <span style={{ fontWeight: '700', color: '#404040' }}>#{order.order_number}</span>
                                     </td>
-                                    <td>{(order.customer_name === 'Cliente Casual' || !order.customer_name) ? 'Consumidor Final' : order.customer_name}</td>
-                                    <td>{order.order_type_display}</td>
-                                    <td><strong>${order.total}</strong></td>
+                                    <td style={{ color: '#404040' }}>{(order.customer_name === 'Cliente Casual' || !order.customer_name) ? 'Consumidor Final' : order.customer_name}</td>
+                                    <td style={{ color: '#595956' }}>{order.order_type_display}</td>
+                                    <td style={{ color: '#404040' }}><strong>${order.total}</strong></td>
                                     <td>
-                                        <span style={{ fontSize: '0.9rem', color: '#64748b' }}>
+                                        <span style={{ fontSize: '0.9rem', color: '#595956' }}>
                                             {order.payment_method_display || '-'}
                                         </span>
                                     </td>
@@ -287,7 +287,7 @@ const Ordenes = () => {
                                             </select>
                                         </div>
                                     </td>
-                                    <td>
+                                    <td style={{ color: '#595956' }}>
                                         {new Date(order.created_at).toLocaleString('es-ES', {
                                             day: '2-digit', month: '2-digit', year: 'numeric',
                                             hour: '2-digit', minute: '2-digit'
@@ -304,45 +304,45 @@ const Ordenes = () => {
             {showModal && selectedOrder && (
                 <div className="ff-modal-overlay" onClick={closeModal} style={{
                     position: 'fixed', top: 0, left: 0, right: 0, bottom: 0,
-                    zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center'
+                    zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(0,0,0,0.5)'
                 }}>
-                    <div className="ff-modal-content" onClick={(e) => e.stopPropagation()} style={{ width: '90%', maxWidth: '700px', maxHeight: '90vh', overflowY: 'auto' }}>
+                    <div className="ff-modal-content" onClick={(e) => e.stopPropagation()} style={{ width: '90%', maxWidth: '700px', maxHeight: '90vh', overflowY: 'auto', backgroundColor: '#ffffff', borderRadius: '8px', boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)' }}>
 
-                        <div className="ff-modal-header">
+                        <div className="ff-modal-header" style={{ borderBottom: '1px solid #e5e7eb', padding: '1.5rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                             <div>
-                                <h2 className="ff-modal-title">Orden #{selectedOrder.order_number}</h2>
-                                <span style={{ fontFamily: 'var(--font-sans)', color: 'var(--color-latte)', fontSize: '0.9rem' }}>
+                                <h2 className="ff-modal-title" style={{ margin: 0, color: '#404040', fontSize: '1.5rem', fontWeight: '800' }}>Orden #{selectedOrder.order_number}</h2>
+                                <span style={{ fontFamily: 'var(--font-sans)', color: '#595956', fontSize: '0.9rem' }}>
                                     {new Date(selectedOrder.created_at).toLocaleString()}
                                 </span>
                             </div>
-                            <button onClick={closeModal} style={{ background: 'none', border: 'none', fontSize: '1.5rem', cursor: 'pointer', color: 'var(--color-latte)' }}>×</button>
+                            <button onClick={closeModal} style={{ background: 'none', border: 'none', fontSize: '1.5rem', cursor: 'pointer', color: '#404040' }}>×</button>
                         </div>
 
-                        <div className="ff-modal-body">
+                        <div className="ff-modal-body" style={{ padding: '2rem' }}>
                             <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '2rem' }}>
                                 <div>
-                                    <h4 style={{ fontFamily: 'var(--font-serif)', marginBottom: '0.5rem' }}>Cliente</h4>
-                                    <p style={{ fontSize: '1.1rem', marginBottom: '0.5rem' }}>{(selectedOrder.customer_name === 'Cliente Casual' || !selectedOrder.customer_name) ? 'Consumidor Final' : selectedOrder.customer_name}</p>
+                                    <h4 style={{ fontFamily: 'var(--font-serif)', marginBottom: '0.5rem', color: '#404040', fontWeight: '700' }}>Cliente</h4>
+                                    <p style={{ fontSize: '1.1rem', marginBottom: '0.5rem', color: '#404040' }}>{(selectedOrder.customer_name === 'Cliente Casual' || !selectedOrder.customer_name) ? 'Consumidor Final' : selectedOrder.customer_name}</p>
 
-                                    <h4 style={{ fontFamily: 'var(--font-serif)', marginBottom: '0.5rem', marginTop: '1rem' }}>Método de Pago</h4>
-                                    <p style={{ fontSize: '1rem', color: 'var(--color-latte)' }}>{selectedOrder.payment_method_display || 'Desconocido'}</p>
+                                    <h4 style={{ fontFamily: 'var(--font-serif)', marginBottom: '0.5rem', marginTop: '1rem', color: '#404040', fontWeight: '700' }}>Método de Pago</h4>
+                                    <p style={{ fontSize: '1rem', color: '#595956' }}>{selectedOrder.payment_method_display || 'Desconocido'}</p>
                                 </div>
                                 <div>
-                                    <button onClick={handlePrintTicket} className="ff-button ff-button-primary">
+                                    <button onClick={handlePrintTicket} className="ff-button" style={{ backgroundColor: '#404040', color: 'white', border: 'none', borderRadius: '4px', padding: '0.5rem 1rem', cursor: 'pointer' }}>
                                         <i className="bi bi-printer" style={{ marginRight: '8px' }}></i> Imprimir
                                     </button>
                                 </div>
                             </div>
 
                             {/* Sección SRI */}
-                            <div style={{ padding: '1rem', backgroundColor: '#f8f9fa', borderRadius: '8px', marginBottom: '2rem', border: '1px solid #e9ecef' }}>
+                            <div style={{ padding: '1rem', backgroundColor: '#f9fafb', borderRadius: '8px', marginBottom: '2rem', border: '1px solid #e5e7eb' }}>
                                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                                     <div>
-                                        <h4 style={{ fontFamily: 'var(--font-serif)', marginBottom: '0.5rem', color: '#495057' }}>Estado SRI / Facturación</h4>
+                                        <h4 style={{ fontFamily: 'var(--font-serif)', marginBottom: '0.5rem', color: '#404040', fontWeight: '700' }}>Estado SRI / Facturación</h4>
                                         {selectedOrder.sri_info ? (
                                             <div>
                                                 <div style={{ marginBottom: '0.25rem' }}>
-                                                    <strong>Estado: </strong>
+                                                    <strong style={{ color: '#404040' }}>Estado: </strong>
                                                     <span className={`status-badge ${selectedOrder.sri_info.status === 'AUTHORIZED' ? 'completed' : 'pending'}`}>
                                                         {selectedOrder.sri_info.status_display}
                                                     </span>
@@ -411,19 +411,19 @@ const Ordenes = () => {
                                 </table>
                             </div>
 
-                            <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: '1.5rem', borderTop: '1px solid var(--color-froth)', paddingTop: '1.5rem' }}>
+                            <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: '1.5rem', borderTop: '1px solid #e5e7eb', paddingTop: '1.5rem' }}>
                                 <div style={{ textAlign: 'right', minWidth: '200px' }}>
-                                    <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.5rem' }}>
+                                    <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.5rem', color: '#595956' }}>
                                         <span>Subtotal (sin IVA):</span>
                                         <span>${selectedOrder.subtotal}</span>
                                     </div>
                                     {selectedOrder.tax_amount > 0 && (
-                                        <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.5rem' }}>
+                                        <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.5rem', color: '#595956' }}>
                                             <span>IVA:</span>
                                             <span>${selectedOrder.tax_amount}</span>
                                         </div>
                                     )}
-                                    <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.5rem', fontSize: '1.2rem', fontWeight: 'bold', color: 'var(--color-dark)' }}>
+                                    <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.5rem', fontSize: '1.2rem', fontWeight: 'bold', color: '#404040' }}>
                                         <span>TOTAL:</span>
                                         <span>${selectedOrder.total}</span>
                                     </div>

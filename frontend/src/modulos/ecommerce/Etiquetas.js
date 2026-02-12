@@ -105,7 +105,7 @@ const Etiquetas = () => {
 
                 {pages.map((p, idx) => (
                     p === '...' ? (
-                        <span key={`dots-${idx}`} style={{ padding: '0 0.5rem', color: '#A09086' }}>...</span>
+                        <span key={`dots-${idx}`} style={{ padding: '0 0.5rem', color: '#595956' }}>...</span>
                     ) : (
                         <button
                             key={p}
@@ -114,9 +114,9 @@ const Etiquetas = () => {
                             style={{
                                 padding: '0.4rem 0.8rem',
                                 minWidth: '35px',
-                                background: p === page ? 'var(--color-cinna)' : 'transparent',
-                                color: p === page ? 'white' : 'var(--color-cinna)',
-                                borderColor: 'var(--color-cinna)'
+                                background: p === page ? '#404040' : 'transparent',
+                                color: p === page ? 'white' : '#404040',
+                                borderColor: '#404040'
                             }}
                         >
                             {p}
@@ -128,12 +128,12 @@ const Etiquetas = () => {
                     disabled={page === totalPages}
                     onClick={() => handlePageChange(page + 1)}
                     className="ff-button ff-button-secondary"
-                    style={{ padding: '0.4rem 0.8rem' }}
+                    style={{ padding: '0.4rem 0.8rem', color: '#404040', borderColor: '#d1d5db' }}
                 >
                     <i className="bi bi-chevron-right"></i>
                 </button>
 
-                <div style={{ marginLeft: '1rem', color: '#666', fontSize: '0.9rem' }}>
+                <div style={{ marginLeft: '1rem', color: '#595956', fontSize: '0.9rem' }}>
                     Página {page} de {totalPages}
                 </div>
             </div>
@@ -244,23 +244,23 @@ const Etiquetas = () => {
     if (loading) {
         // ... (existing loading state) ...
         return (
-            <div className="luxe-layout" style={{ padding: '4rem', textAlign: 'center', backgroundColor: 'var(--color-froth)', minHeight: '100vh' }}>
-                <i className="bi bi-arrow-repeat" style={{ fontSize: '2rem', color: 'var(--color-cinna)', animation: 'spin 1s linear infinite' }}></i>
-                <p style={{ color: 'var(--color-latte)', marginTop: '1rem' }}>Cargando productos...</p>
+            <div className="luxe-layout" style={{ padding: '4rem', textAlign: 'center', backgroundColor: '#f9fafb', minHeight: '100vh' }}>
+                <i className="bi bi-arrow-repeat" style={{ fontSize: '2rem', color: '#404040', animation: 'spin 1s linear infinite' }}></i>
+                <p style={{ color: '#595956', marginTop: '1rem' }}>Cargando productos...</p>
             </div>
         );
     }
 
     return (
-        <div className="luxe-layout" style={{ padding: '2rem', backgroundColor: 'var(--color-froth)', minHeight: '100vh' }}>
+        <div className="luxe-layout" style={{ padding: '2rem', backgroundColor: '#f9fafb', minHeight: '100vh' }}>
             {/* Header */}
-            <div className="ff-welcome-header no-print" style={{ marginBottom: '1.5rem', padding: '1.5rem 2rem', textAlign: 'left', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <div className="ff-welcome-header no-print" style={{ marginBottom: '1.5rem', padding: '1.5rem 2rem', textAlign: 'left', display: 'flex', justifyContent: 'space-between', alignItems: 'center', backgroundColor: '#ffffff', borderRadius: '8px', border: '1px solid #e5e7eb', borderTop: '4px solid #404040' }}>
                 <div>
-                    <h1 style={{ fontFamily: 'var(--font-serif)', fontSize: '2rem', color: 'var(--color-dark)', marginBottom: '0.5rem', display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                        <i className="bi bi-tags" style={{ color: 'var(--color-cinna)' }}></i>
+                    <h1 style={{ fontFamily: 'var(--font-serif)', fontSize: '2rem', color: '#404040', marginBottom: '0.5rem', display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+                        <i className="bi bi-tags" style={{ color: '#404040' }}></i>
                         Generador de Etiquetas
                     </h1>
-                    <p style={{ color: 'var(--color-latte)', fontSize: '0.95rem' }}>
+                    <p style={{ color: '#595956', fontSize: '0.95rem' }}>
                         Imprime códigos de barra para tus productos (57x27mm)
                     </p>
                 </div>
@@ -269,7 +269,7 @@ const Etiquetas = () => {
                         type="text"
                         placeholder="Buscar producto..."
                         className="ff-search-input"
-                        style={{ width: '220px' }}
+                        style={{ width: '220px', borderColor: '#d1d5db', color: '#404040' }}
                         value={searchTerm}
                         onChange={e => setSearchTerm(e.target.value)}
                     />
@@ -278,8 +278,8 @@ const Etiquetas = () => {
                     {pagination.totalPages > 1 && (
                         <button
                             onClick={fetchAllForPrint}
-                            className="ff-button ff-button-primary"
-                            style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.9rem' }}
+                            className="ff-button"
+                            style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.9rem', backgroundColor: '#404040', color: 'white', border: 'none', padding: '0.5rem 1rem', borderRadius: '4px', cursor: 'pointer' }}
                             title="Carga e imprime todo el catálogo en una sola lista"
                         >
                             <i className="bi bi-collection-fill"></i> Todo ({pagination.totalItems})
@@ -289,8 +289,8 @@ const Etiquetas = () => {
                     {/* Botón Imprimir Página Actual */}
                     <button
                         onClick={() => window.print()}
-                        className="ff-button ff-button-secondary"
-                        style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.9rem' }}
+                        className="ff-button"
+                        style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.9rem', backgroundColor: 'white', color: '#404040', border: '1px solid #d1d5db', padding: '0.5rem 1rem', borderRadius: '4px', cursor: 'pointer' }}
                         title="Imprime solo los productos visibles en esta página"
                     >
                         <i className="bi bi-printer"></i> Página Actual
@@ -301,26 +301,26 @@ const Etiquetas = () => {
             {/* ... (Selection bar and Grid remain same structure but verify no-print classes) ... */}
 
             {/* Barra de selección y botón Bot */}
-            <div className="ff-card no-print" style={{ marginBottom: '1.5rem', padding: '1rem 1.5rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <div className="ff-card no-print" style={{ marginBottom: '1.5rem', padding: '1rem 1.5rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', backgroundColor: 'white', borderRadius: '8px', border: '1px solid #e5e7eb' }}>
                 <div style={{ display: 'flex', gap: '1.5rem', alignItems: 'center' }}>
-                    <span style={{ color: 'var(--color-dark)', fontWeight: '500' }}>
-                        Seleccionados: <span style={{ color: 'var(--color-cinna)', fontWeight: '700', fontSize: '1.1rem' }}>{selectedProducts.length}</span>
+                    <span style={{ color: '#404040', fontWeight: '500' }}>
+                        Seleccionados: <span style={{ color: '#404040', fontWeight: '700', fontSize: '1.1rem' }}>{selectedProducts.length}</span>
                     </span>
                     <button
                         onClick={selectAll}
-                        style={{ color: 'var(--color-cinna)', background: 'none', border: 'none', cursor: 'pointer', fontSize: '0.9rem', textTransform: 'uppercase', letterSpacing: '1px' }}
+                        style={{ color: '#404040', background: 'none', border: 'none', cursor: 'pointer', fontSize: '0.9rem', textTransform: 'uppercase', letterSpacing: '1px', fontWeight: '600' }}
                     >
                         Seleccionar Página
                     </button>
                     <button
                         onClick={clearSelection}
-                        style={{ color: 'var(--color-latte)', background: 'none', border: 'none', cursor: 'pointer', fontSize: '0.9rem', textTransform: 'uppercase', letterSpacing: '1px' }}
+                        style={{ color: '#595956', background: 'none', border: 'none', cursor: 'pointer', fontSize: '0.9rem', textTransform: 'uppercase', letterSpacing: '1px' }}
                     >
                         Limpiar
                     </button>
                 </div>
                 <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
-                    <label style={{ color: 'var(--color-dark)', fontSize: '0.9rem', fontWeight: '500' }}>Copias:</label>
+                    <label style={{ color: '#404040', fontSize: '0.9rem', fontWeight: '500' }}>Copias:</label>
                     <input
                         type="number"
                         min="1"
@@ -328,18 +328,23 @@ const Etiquetas = () => {
                         value={copies}
                         onChange={e => setCopies(parseInt(e.target.value) || 1)}
                         className="ff-search-input"
-                        style={{ width: '60px', textAlign: 'center', padding: '0.5rem' }}
+                        style={{ width: '60px', textAlign: 'center', padding: '0.5rem', borderColor: '#d1d5db', color: '#404040' }}
                     />
                     <button
                         onClick={handlePrintLabels}
                         disabled={printing || selectedProducts.length === 0}
-                        className="ff-button ff-button-primary"
+                        className="ff-button"
                         style={{
                             display: 'flex',
                             alignItems: 'center',
                             gap: '0.5rem',
                             opacity: (printing || selectedProducts.length === 0) ? 0.5 : 1,
-                            cursor: (printing || selectedProducts.length === 0) ? 'not-allowed' : 'pointer'
+                            cursor: (printing || selectedProducts.length === 0) ? 'not-allowed' : 'pointer',
+                            backgroundColor: '#404040',
+                            color: 'white',
+                            border: 'none',
+                            padding: '0.5rem 1rem',
+                            borderRadius: '4px'
                         }}
                     >
                         <i className="bi bi-tags"></i>
@@ -361,9 +366,11 @@ const Etiquetas = () => {
                                 padding: '1.25rem',
                                 cursor: 'pointer',
                                 position: 'relative',
-                                border: isSelected ? '2px solid var(--color-cinna)' : '1px solid var(--color-froth)',
-                                boxShadow: isSelected ? '0 0 0 3px rgba(207, 179, 169, 0.2)' : 'var(--shadow-soft)',
-                                transition: 'all 0.3s ease'
+                                border: isSelected ? '2px solid #404040' : '1px solid #d1d5db',
+                                boxShadow: isSelected ? '0 0 0 3px rgba(64, 64, 64, 0.2)' : '0 2px 4px rgba(0,0,0,0.05)',
+                                transition: 'all 0.3s ease',
+                                backgroundColor: 'white',
+                                borderRadius: '8px'
                             }}
                         >
                             {/* Checkbox visual */}
@@ -372,8 +379,8 @@ const Etiquetas = () => {
                                     width: '22px',
                                     height: '22px',
                                     borderRadius: '4px',
-                                    border: isSelected ? '2px solid var(--color-cinna)' : '2px solid var(--color-chai)',
-                                    backgroundColor: isSelected ? 'var(--color-cinna)' : 'transparent',
+                                    border: isSelected ? '2px solid #404040' : '2px solid #d1d5db',
+                                    backgroundColor: isSelected ? '#404040' : 'transparent',
                                     display: 'flex',
                                     alignItems: 'center',
                                     justifyContent: 'center',
@@ -387,7 +394,7 @@ const Etiquetas = () => {
                             <div style={{
                                 fontFamily: 'var(--font-serif)',
                                 fontWeight: '600',
-                                color: 'var(--color-dark)',
+                                color: '#404040',
                                 fontSize: '0.95rem',
                                 textAlign: 'center',
                                 marginBottom: '0.75rem',
@@ -417,7 +424,7 @@ const Etiquetas = () => {
                                 textAlign: 'center',
                                 fontWeight: '700',
                                 fontSize: '1.25rem',
-                                color: 'var(--color-cinna)',
+                                color: '#404040',
                                 marginTop: '0.5rem'
                             }}>
                                 ${(() => {
@@ -433,14 +440,14 @@ const Etiquetas = () => {
 
             {/* Mensaje si no hay productos */}
             {products.length === 0 && (
-                <div className="ff-card no-print" style={{ textAlign: 'center', padding: '4rem' }}>
-                    <div className="ff-card-icon-wrapper" style={{ margin: '0 auto 1.5rem', width: '80px', height: '80px' }}>
-                        <i className="bi bi-inbox" style={{ fontSize: '2.5rem', color: 'var(--color-latte)' }}></i>
+                <div className="ff-card no-print" style={{ textAlign: 'center', padding: '4rem', backgroundColor: 'white', borderRadius: '8px', border: '1px solid #e5e7eb' }}>
+                    <div className="ff-card-icon-wrapper" style={{ margin: '0 auto 1.5rem', width: '80px', height: '80px', display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: '50%', backgroundColor: '#f3f4f6' }}>
+                        <i className="bi bi-inbox" style={{ fontSize: '2.5rem', color: '#9ca3af' }}></i>
                     </div>
-                    <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.3rem', color: 'var(--color-dark)', marginBottom: '0.5rem' }}>
+                    <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.3rem', color: '#404040', marginBottom: '0.5rem' }}>
                         No se encontraron productos
                     </h3>
-                    <p style={{ color: 'var(--color-latte)' }}>
+                    <p style={{ color: '#595956' }}>
                         {searchTerm ? 'Intenta con otro término de búsqueda' : 'No hay productos con código de barras configurado'}
                     </p>
                 </div>

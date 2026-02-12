@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import api from '../../services/api';
+import './Loyalty.css';
 
 const ConfiguracionSRI = () => {
     const [config, setConfig] = useState(null);
@@ -77,63 +78,83 @@ const ConfiguracionSRI = () => {
         }
     };
 
-    if (loading) return <div>Cargando...</div>;
+    if (loading) return (
+        <div className="loyalty-container">
+            <div className="boutique-spinner-container">
+                <i className="bi bi-gear-wide-connected" style={{ fontSize: '2rem', animation: 'spin 1s linear infinite', color: '#404040' }}></i>
+                <p style={{ marginTop: '1rem', color: '#595956' }}>Cargando configuración...</p>
+            </div>
+        </div>
+    );
 
     return (
-        <div style={{ padding: '2rem' }}>
-            <h1 style={{ marginBottom: '1.5rem', fontFamily: 'serif' }}>Configuración Facturación Electrónica (SRI)</h1>
+        <div className="loyalty-container">
+            <div className="compact-header-row">
+                <div className="title-group">
+                    <i className="bi bi-receipt" style={{ backgroundColor: '#f3f4f6', color: '#404040' }}></i>
+                    <div>
+                        <h1>Configuración Facturación (SRI)</h1>
+                        <p className="subtitle">Gestión de credenciales y ambiente de emisión</p>
+                    </div>
+                </div>
+                <div className={`status-indicator-pill ${config.is_active ? 'connected' : 'offline'}`} style={{ backgroundColor: config.is_active ? '#f0fdf4' : '#f3f4f6', color: config.is_active ? '#15803d' : '#374151', borderColor: config.is_active ? '#bbf7d0' : '#d1d5db' }}>
+                    <span className="dot" style={{ backgroundColor: config.is_active ? '#15803d' : '#374151' }}></span>
+                    {config.is_active ? 'Servicio Activo' : 'Inactivo'}
+                </div>
+            </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '2rem' }}>
+            <div className="boutique-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '2rem' }}>
 
                 {/* COLUMNA IZQUIERDA: CONFIGURACION */}
-                <div style={{ backgroundColor: '#fff', padding: '1.5rem', borderRadius: '8px', boxShadow: '0 2px 4px rgba(0,0,0,0.1)' }}>
-                    <h2 style={{ fontSize: '1.2rem', marginBottom: '1rem', borderBottom: '1px solid #eee', paddingBottom: '0.5rem' }}>Credenciales y Ambiente</h2>
-                    <form onSubmit={handleSave}>
-                        <div style={{ marginBottom: '1rem' }}>
-                            <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: 'bold' }}>Ambiente</label>
+                <div className="boutique-card">
+                    <div className="card-header-row" style={{ marginBottom: '1.5rem' }}>
+                        <h2 style={{ fontSize: '1.2rem', margin: 0, color: '#404040' }}><i className="bi bi-shield-lock" style={{ marginRight: '8px' }}></i> Credenciales y Ambiente</h2>
+                    </div>
+                    <form onSubmit={handleSave} className="boutique-form">
+                        <div className="form-group-boutique">
+                            <label>Ambiente</label>
                             <select
                                 value={config.environment}
                                 onChange={e => setConfig({ ...config, environment: e.target.value })}
-                                style={{ width: '100%', padding: '0.5rem', borderRadius: '4px', border: '1px solid #ccc' }}
+                                style={{ width: '100%' }}
                             >
                                 <option value="TEST">PRUEBAS (Sandbox)</option>
                                 <option value="PRODUCTION">PRODUCCIÓN</option>
                             </select>
-                            {config.environment === 'TEST' && <small style={{ color: 'green' }}>✓ Modo seguro para pruebas</small>}
-                            {config.environment === 'PRODUCTION' && <small style={{ color: 'red' }}>⚠️ Las facturas generadas serán válidas ante el SRI</small>}
+                            {config.environment === 'TEST' && <small style={{ color: '#15803d', display: 'block', marginTop: '5px' }}><i className="bi bi-check-circle"></i> Modo seguro para pruebas</small>}
+                            {config.environment === 'PRODUCTION' && <small style={{ color: '#b91c1c', display: 'block', marginTop: '5px' }}><i className="bi bi-exclamation-triangle"></i> Las facturas generadas serán válidas ante el SRI</small>}
                         </div>
 
-                        <div style={{ marginBottom: '1rem' }}>
-                            <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: 'bold' }}>Token VSR (API VENDO)</label>
+                        <div className="form-group-boutique">
+                            <label>Token VSR (API VENDO)</label>
                             <input
                                 type="text"
                                 value={config.auth_token}
                                 // Ocultar parcialmente si es largo
                                 onChange={e => setConfig({ ...config, auth_token: e.target.value })}
                                 placeholder="vsr_xxxxxxxxxxxxxxxx..."
-                                style={{ width: '100%', padding: '0.5rem', borderRadius: '4px', border: '1px solid #ccc' }}
+                                style={{ width: '100%' }}
                             />
-                            <small style={{ color: '#666' }}>Token proporcionado por FronteraTech en el panel de integración.</small>
+                            <small className="hint">Token proporcionado por FronteraTech en el panel de integración.</small>
                         </div>
 
-                        <div style={{ marginBottom: '1rem' }}>
-                            <label style={{ display: 'flex', alignItems: 'center', gap: '10px', cursor: 'pointer' }}>
-                                <input
-                                    type="checkbox"
-                                    checked={config.is_active}
-                                    onChange={e => setConfig({ ...config, is_active: e.target.checked })}
-                                />
-                                <span>Activar Integración</span>
-                            </label>
+                        <div className="checkbox-group" style={{ marginTop: '1rem', marginBottom: '1.5rem' }}>
+                            <input
+                                type="checkbox"
+                                id="sri_active"
+                                checked={config.is_active}
+                                onChange={e => setConfig({ ...config, is_active: e.target.checked })}
+                            />
+                            <label htmlFor="sri_active" style={{ cursor: 'pointer' }}>Activar Integración</label>
                         </div>
 
                         <button
                             type="submit"
                             disabled={saving}
-                            className="ff-button ff-button-primary"
-                            style={{ width: '100%', marginTop: '1rem', cursor: saving ? 'wait' : 'pointer' }}
+                            className="btn-boutique primary"
+                            style={{ width: '100%', backgroundColor: '#404040', cursor: saving ? 'wait' : 'pointer' }}
                         >
-                            {saving ? 'Guardando...' : 'Guardar Configuración'}
+                            {saving ? 'Guardando...' : <><i className="bi bi-save"></i> Guardar Configuración</>}
                         </button>
 
                         {/* Opciones Avanzadas */}
@@ -154,16 +175,16 @@ const ConfiguracionSRI = () => {
                                         <small style={{ color: '#999', fontSize: '0.75rem' }}>Solo cambiar si FronteraTech provee una URL distinta.</small>
                                     </div>
 
-                                    <div style={{ marginBottom: '1rem' }}>
-                                        <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: 'bold', fontSize: '0.85rem' }}>ID de Empresa (Forzar)</label>
+                                    <div className="form-group-boutique">
+                                        <label>ID de Empresa (Forzar)</label>
                                         <input
                                             type="number"
                                             value={config.company_id || ''}
                                             onChange={e => setConfig({ ...config, company_id: e.target.value ? parseInt(e.target.value) : null })}
                                             placeholder="Ej: 4"
-                                            style={{ width: '100%', padding: '0.4rem', borderRadius: '4px', border: '1px solid #ccc', fontSize: '0.85rem' }}
+                                            style={{ width: '100%' }}
                                         />
-                                        <small style={{ color: '#999', fontSize: '0.75rem' }}>Dejar vacío para usar la empresa predeterminada del Token.</small>
+                                        <small className="hint">Dejar vacío para usar la empresa predeterminada del Token.</small>
                                     </div>
 
                                 </div>
@@ -173,25 +194,27 @@ const ConfiguracionSRI = () => {
                 </div>
 
                 {/* COLUMNA DERECHA: PRUEBAS */}
-                <div style={{ backgroundColor: '#fff', padding: '1.5rem', borderRadius: '8px', boxShadow: '0 2px 4px rgba(0,0,0,0.1)' }}>
-                    <h2 style={{ fontSize: '1.2rem', marginBottom: '1rem', borderBottom: '1px solid #eee', paddingBottom: '0.5rem' }}>Entorno de Pruebas</h2>
-                    <p style={{ marginBottom: '1rem', color: '#666' }}>
+                <div className="boutique-card">
+                    <div className="card-header-row" style={{ marginBottom: '1.5rem' }}>
+                        <h2 style={{ fontSize: '1.2rem', margin: 0, color: '#404040' }}><i className="bi bi-lightning-charge" style={{ marginRight: '8px' }}></i> Entorno de Pruebas</h2>
+                    </div>
+                    <p style={{ marginBottom: '1.5rem', color: '#595956', fontSize: '0.95rem' }}>
                         Prueba la emisión de una factura tomando una orden existente. Asegúrate de estar en ambiente <strong>TEST</strong> si es una prueba.
                     </p>
 
-                    <div style={{ display: 'flex', gap: '10px', marginBottom: '1rem' }}>
+                    <div style={{ display: 'flex', gap: '10px', marginBottom: '1.5rem' }}>
                         <input
                             type="text"
                             placeholder="Número de Orden (ej: ORD-123)"
                             value={testOrderNumber}
                             onChange={e => setTestOrderNumber(e.target.value)}
-                            style={{ flex: 1, padding: '0.5rem', borderRadius: '4px', border: '1px solid #ccc' }}
+                            style={{ flex: 1, padding: '0.8rem', borderRadius: '0.6rem', border: '1px solid #d1d5db' }}
                         />
                         <button
                             onClick={handleEmitTest}
                             disabled={testing || !config.auth_token}
-                            className="ff-button"
-                            style={{ backgroundColor: '#28a745', color: 'white', border: 'none', cursor: (testing || !config.auth_token) ? 'not-allowed' : 'pointer' }}
+                            className="btn-boutique primary"
+                            style={{ backgroundColor: testing || !config.auth_token ? '#9ca3af' : '#15803d', cursor: (testing || !config.auth_token) ? 'not-allowed' : 'pointer' }}
                         >
                             {testing ? 'Emitiendo...' : '🚀 Emitir Prueba'}
                         </button>

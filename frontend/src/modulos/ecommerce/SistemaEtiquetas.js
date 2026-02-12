@@ -192,7 +192,7 @@ const SistemaEtiquetas = () => {
             <div className="flex justify-between items-center mb-8">
                 <div>
                     <h1 className="text-3xl font-bold text-gray-800 flex items-center gap-3">
-                        <i className="bi bi-tags text-purple-600"></i>
+                        <i className="bi bi-tags text-[#404040]"></i>
                         Sistema de Etiquetas
                     </h1>
                     <p className="text-gray-500 mt-1">Configura y administra tus impresoras de etiquetas</p>
@@ -205,7 +205,7 @@ const SistemaEtiquetas = () => {
                     <button
                         onClick={() => setActiveTab('printers')}
                         className={`px-6 py-4 font-medium flex items-center gap-2 border-b-2 transition-colors ${activeTab === 'printers'
-                            ? 'border-purple-600 text-purple-600'
+                            ? 'border-[#404040] text-[#404040]'
                             : 'border-transparent text-gray-500 hover:text-gray-700'
                             }`}
                     >
@@ -214,7 +214,7 @@ const SistemaEtiquetas = () => {
                     <button
                         onClick={() => setActiveTab('jobs')}
                         className={`px-6 py-4 font-medium flex items-center gap-2 border-b-2 transition-colors ${activeTab === 'jobs'
-                            ? 'border-purple-600 text-purple-600'
+                            ? 'border-[#404040] text-[#404040]'
                             : 'border-transparent text-gray-500 hover:text-gray-700'
                             }`}
                     >
@@ -238,7 +238,7 @@ const SistemaEtiquetas = () => {
                             <div className="mb-6">
                                 <button
                                     onClick={() => openModal()}
-                                    className="bg-purple-600 text-white px-6 py-3 rounded-lg hover:bg-purple-700 font-semibold shadow-sm flex items-center gap-2"
+                                    className="bg-[#404040] text-white px-6 py-3 rounded-lg hover:bg-[#333333] font-semibold shadow-sm flex items-center gap-2"
                                 >
                                     <i className="bi bi-plus-lg"></i> Nueva Etiquetadora
                                 </button>
@@ -246,12 +246,12 @@ const SistemaEtiquetas = () => {
 
                             {labelPrinters.length === 0 ? (
                                 <div className="bg-white rounded-xl shadow-sm p-12 text-center">
-                                    <i className="bi bi-tags text-6xl text-purple-200 mb-4"></i>
+                                    <i className="bi bi-tags text-6xl text-gray-300 mb-4"></i>
                                     <h3 className="text-xl font-semibold text-gray-600 mb-2">No hay etiquetadoras configuradas</h3>
                                     <p className="text-gray-500 mb-6">Agrega tu impresora 3nStar LDT114 u otra etiquetadora TSPL.</p>
                                     <button
                                         onClick={() => openModal()}
-                                        className="bg-purple-600 text-white px-6 py-3 rounded-lg hover:bg-purple-700 font-semibold"
+                                        className="bg-[#404040] text-white px-6 py-3 rounded-lg hover:bg-[#333333] font-semibold"
                                     >
                                         <i className="bi bi-plus-lg mr-2"></i> Agregar Etiquetadora
                                     </button>
@@ -265,23 +265,23 @@ const SistemaEtiquetas = () => {
                                         return (
                                             <div
                                                 key={printer.id}
-                                                className={`bg-white rounded-xl shadow-sm border-2 overflow-hidden ${printer.is_default ? 'border-purple-500' : 'border-gray-100'
+                                                className={`bg-white rounded-xl shadow-sm border-2 overflow-hidden ${printer.is_default ? 'border-[#404040]' : 'border-gray-100'
                                                     } ${!printer.is_active ? 'opacity-60' : ''}`}
                                             >
                                                 {/* Card Header */}
-                                                <div className="p-4 bg-gradient-to-r from-purple-50 to-pink-50">
+                                                <div className="p-4 bg-gradient-to-r from-gray-50 to-gray-100">
                                                     <div className="flex justify-between items-start">
                                                         <div className="flex items-center gap-3">
-                                                            <div className="w-12 h-12 rounded-lg bg-purple-100 flex items-center justify-center">
-                                                                <i className="bi bi-tags text-purple-600 text-2xl"></i>
+                                                            <div className="w-12 h-12 rounded-lg bg-[#e5e7eb] flex items-center justify-center">
+                                                                <i className="bi bi-tags text-[#404040] text-2xl"></i>
                                                             </div>
                                                             <div>
                                                                 <h3 className="font-bold text-gray-800">{printer.name}</h3>
-                                                                <p className="text-sm text-purple-600">Etiquetadora TSPL</p>
+                                                                <p className="text-sm text-[#595956]">Etiquetadora TSPL</p>
                                                             </div>
                                                         </div>
                                                         {printer.is_default && (
-                                                            <span className="bg-purple-600 text-white text-xs px-2 py-1 rounded-full">
+                                                            <span className="bg-[#404040] text-white text-xs px-2 py-1 rounded-full">
                                                                 Principal
                                                             </span>
                                                         )}
@@ -328,7 +328,7 @@ const SistemaEtiquetas = () => {
                                                     <button
                                                         onClick={() => handleTest(printer)}
                                                         disabled={testing === printer.id}
-                                                        className="flex-1 py-2 px-3 text-sm rounded-lg bg-purple-100 text-purple-700 hover:bg-purple-200 font-medium flex items-center justify-center gap-1"
+                                                        className="flex-1 py-2 px-3 text-sm rounded-lg bg-gray-100 text-[#404040] hover:bg-gray-200 font-medium flex items-center justify-center gap-1"
                                                     >
                                                         {testing === printer.id ? (
                                                             <><i className="bi bi-arrow-repeat animate-spin"></i> Probando...</>
@@ -338,13 +338,13 @@ const SistemaEtiquetas = () => {
                                                     </button>
                                                     <button
                                                         onClick={() => openModal(printer)}
-                                                        className="py-2 px-3 text-sm rounded-lg bg-blue-100 text-blue-700 hover:bg-blue-200"
+                                                        className="py-2 px-3 text-sm rounded-lg bg-gray-100 text-[#404040] hover:bg-gray-200"
                                                     >
                                                         <i className="bi bi-pencil"></i>
                                                     </button>
                                                     <button
                                                         onClick={() => handleDelete(printer)}
-                                                        className="py-2 px-3 text-sm rounded-lg bg-red-100 text-red-700 hover:bg-red-200"
+                                                        className="py-2 px-3 text-sm rounded-lg bg-[#fee2e2] text-[#dc2626] hover:bg-[#fecaca]"
                                                     >
                                                         <i className="bi bi-trash"></i>
                                                     </button>
@@ -364,7 +364,7 @@ const SistemaEtiquetas = () => {
                                 <h3 className="font-semibold text-gray-800">Historial de Trabajos de Etiquetas</h3>
                                 <button
                                     onClick={fetchData}
-                                    className="text-purple-600 hover:text-purple-700 text-sm flex items-center gap-1"
+                                    className="text-[#404040] hover:text-[#333333] text-sm flex items-center gap-1"
                                 >
                                     <i className="bi bi-arrow-clockwise"></i> Actualizar
                                 </button>
@@ -414,9 +414,9 @@ const SistemaEtiquetas = () => {
             {showModal && (
                 <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
                     <div className="bg-white rounded-xl shadow-xl w-full max-w-lg mx-4 max-h-[90vh] overflow-y-auto">
-                        <div className="p-6 border-b bg-gradient-to-r from-purple-50 to-pink-50">
+                        <div className="p-6 border-b bg-gradient-to-r from-gray-50 to-gray-100">
                             <h2 className="text-xl font-bold text-gray-800 flex items-center gap-2">
-                                <i className="bi bi-tags text-purple-600"></i>
+                                <i className="bi bi-tags text-[#404040]"></i>
                                 {editingPrinter ? 'Editar Etiquetadora' : 'Nueva Etiquetadora'}
                             </h2>
                             <p className="text-sm text-gray-500 mt-1">Configura tu impresora de etiquetas TSPL</p>
@@ -434,7 +434,7 @@ const SistemaEtiquetas = () => {
                                     onChange={e => setFormData({ ...formData, name: e.target.value })}
                                     required
                                     placeholder="Ej: 3nStar LDT114"
-                                    className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-purple-500 outline-none"
+                                    className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-[#404040] outline-none"
                                 />
                             </div>
 
@@ -450,7 +450,7 @@ const SistemaEtiquetas = () => {
                                             type="button"
                                             onClick={() => setFormData({ ...formData, connection_type: conn.value })}
                                             className={`p-3 rounded-lg border-2 flex flex-col items-center gap-1 ${formData.connection_type === conn.value
-                                                ? 'border-purple-500 bg-purple-50'
+                                                ? 'border-[#404040] bg-gray-50'
                                                 : 'border-gray-200 hover:border-gray-300'
                                                 }`}
                                         >
@@ -472,7 +472,7 @@ const SistemaEtiquetas = () => {
                                     onChange={e => setFormData({ ...formData, connection_string: e.target.value })}
                                     required
                                     placeholder={CONNECTION_TYPES.find(c => c.value === formData.connection_type)?.placeholder}
-                                    className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-purple-500 outline-none font-mono"
+                                    className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-[#404040] outline-none font-mono"
                                 />
                                 <p className="text-xs text-gray-500 mt-1">
                                     💡 Tu Bot de Windows se encargará de conectar a este puerto.
@@ -488,7 +488,7 @@ const SistemaEtiquetas = () => {
                                         value={formData.port}
                                         onChange={e => setFormData({ ...formData, port: parseInt(e.target.value) || 9100 })}
                                         placeholder="9100"
-                                        className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-purple-500 outline-none"
+                                        className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-[#404040] outline-none"
                                     />
                                 </div>
                             )}
@@ -501,7 +501,7 @@ const SistemaEtiquetas = () => {
                                 <select
                                     value={formData.paper_width}
                                     onChange={e => setFormData({ ...formData, paper_width: parseInt(e.target.value) })}
-                                    className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-purple-500 outline-none"
+                                    className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-[#404040] outline-none"
                                 >
                                     {LABEL_SIZES.map(size => (
                                         <option key={size.value} value={size.value}>{size.label}</option>
@@ -517,7 +517,7 @@ const SistemaEtiquetas = () => {
                                         id="isActive"
                                         checked={formData.is_active}
                                         onChange={e => setFormData({ ...formData, is_active: e.target.checked })}
-                                        className="w-5 h-5 text-purple-600 rounded"
+                                        className="w-5 h-5 text-[#404040] rounded"
                                     />
                                     <label htmlFor="isActive" className="text-sm text-gray-700">Activa</label>
                                 </div>
@@ -527,7 +527,7 @@ const SistemaEtiquetas = () => {
                                         id="isDefault"
                                         checked={formData.is_default}
                                         onChange={e => setFormData({ ...formData, is_default: e.target.checked })}
-                                        className="w-5 h-5 text-purple-600 rounded"
+                                        className="w-5 h-5 text-[#404040] rounded"
                                     />
                                     <label htmlFor="isDefault" className="text-sm text-gray-700">Etiquetadora Principal</label>
                                 </div>
@@ -544,7 +544,7 @@ const SistemaEtiquetas = () => {
                                 </button>
                                 <button
                                     type="submit"
-                                    className="px-6 py-2 rounded-lg bg-purple-600 text-white hover:bg-purple-700 font-semibold"
+                                    className="px-6 py-2 rounded-lg bg-[#404040] text-white hover:bg-[#333333] font-semibold"
                                 >
                                     {editingPrinter ? 'Guardar Cambios' : 'Crear Etiquetadora'}
                                 </button>

@@ -1,12 +1,20 @@
 /* WhatsApp Boutique Styles - Updated to match project palette */
 :root {
-    --boutique-cinna: #CFB3A9;
-    --boutique-creme: #F5F5F0;
-    --boutique-latte: #A09086;
-    --boutique-chai: #E4D8CB;
-    --boutique-rosa: #E8C4C4;
-    --boutique-froth: #F1EEEB;
-    --boutique-dark: #2C2C2C;
+    /* Grayscale Palette matching Loyalty.css */
+    --boutique-cinna: #404040;
+    /* Primary Dark Grey */
+    --boutique-creme: #ffffff;
+    /* White */
+    --boutique-latte: #595956;
+    /* Secondary Grey */
+    --boutique-chai: #d1d5db;
+    /* Light Grey Border */
+    --boutique-rosa: #e5e5e5;
+    /* Subtle Grey Background */
+    --boutique-froth: #f9fafb;
+    /* Light Grey Background */
+    --boutique-dark: #111827;
+    /* Almost Black */
     --wpp-green: #25D366;
     --wpp-dark: #128C7E;
 }
@@ -38,8 +46,8 @@
 
 .title-group i {
     font-size: 1.8rem;
-    color: var(--wpp-green);
-    background: var(--boutique-creme);
+    color: var(--boutique-cinna);
+    background: #f3f4f6;
     width: 45px;
     height: 45px;
     display: flex;
@@ -192,6 +200,7 @@
     background: white;
     color: var(--boutique-cinna);
     box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.02);
+    border-bottom: 2px solid var(--boutique-cinna);
 }
 
 .tab-content {
@@ -257,7 +266,7 @@
 .input-group label {
     font-weight: 600;
     font-size: 0.9rem;
-    color: var(--boutique-latte);
+    color: var(--boutique-cinna);
 }
 
 .input-group input,
@@ -321,12 +330,13 @@
 }
 
 .btn-boutique.secondary {
-    background: var(--boutique-chai);
-    color: var(--boutique-latte);
+    background: #e5e7eb;
+    color: #374151;
+    border: 1px solid #d1d5db;
 }
 
 .btn-boutique.secondary:hover {
-    background: #dccdba;
+    background: #d1d5db;
 }
 
 .btn-boutique.accent {
@@ -370,13 +380,13 @@
     text-align: left;
     padding: 1rem;
     font-weight: 700;
-    color: var(--boutique-latte);
+    color: var(--boutique-cinna);
     border-bottom: 2px solid var(--boutique-chai);
 }
 
 .boutique-table td {
     padding: 1rem;
-    border-bottom: 1px solid var(--boutique-froth);
+    border-bottom: 1px solid #f3f4f6;
     vertical-align: middle;
 }
 

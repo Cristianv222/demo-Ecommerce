@@ -116,21 +116,21 @@ const PuntosVenta = () => {
         const style = document.createElement('style');
         style.innerHTML = `
             ::-webkit-scrollbar { width: 8px; height: 8px; }
-            ::-webkit-scrollbar-track { background: #f1f1f1; }
-            ::-webkit-scrollbar-thumb { background: #c7d2fe; border-radius: 4px; }
-            ::-webkit-scrollbar-thumb:hover { background: #a5b4fc; }
+            ::-webkit-scrollbar-track { background: #f1f5f9; } /* Light Grey Track */
+            ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 4px; } /* Medium Grey Thumb */
+            ::-webkit-scrollbar-thumb:hover { background: #64748b; } /* Darker Hover */
             .ff-search-input-lg {
                 width: 100%;
                 padding: 1rem;
                 font-size: 1.25rem;
-                border: 2px solid var(--color-chai);
+                border: 2px solid #e2e8f0;
                 border-radius: 8px;
-                box-shadow: var(--shadow-sm);
+                box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
                 transition: all 0.2s;
             }
             .ff-search-input-lg:focus {
-                border-color: var(--color-cinna);
-                box-shadow: 0 0 0 4px rgba(217, 119, 6, 0.1);
+                border-color: #404040;
+                box-shadow: 0 0 0 4px rgba(64, 64, 64, 0.1);
                 outline: none;
             }
         `;
@@ -687,11 +687,11 @@ const PuntosVenta = () => {
     const filteredProducts = products;
 
     const renderDesktopView = () => (
-        <div style={{ height: '100vh', display: 'flex', flexDirection: 'column', overflow: 'hidden', backgroundColor: '#f8fafc' }}>
+        <div style={{ height: '100vh', display: 'flex', flexDirection: 'column', overflow: 'hidden', backgroundColor: '#f9fafb' }}>
             {/* Header Moderno */}
             <div style={{ backgroundColor: '#ffffff', padding: '1rem 2rem', boxShadow: '0 1px 3px rgba(0,0,0,0.1)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <h1 style={{ fontSize: '1.5rem', fontWeight: '800', color: '#1e293b', margin: 0 }}>
-                    BOUTIQUE POS
+                <h1 style={{ fontSize: '1.5rem', fontWeight: '800', color: '#404040', margin: 0 }}>
+                    ECOMMERCE POS
                 </h1>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
                     <span style={{ fontSize: '0.9rem', color: '#64748b', fontWeight: '500' }}>
@@ -727,8 +727,8 @@ const PuntosVenta = () => {
                                 padding: '0.5rem 1rem',
                                 borderRadius: '20px',
                                 border: '1px solid #e2e8f0',
-                                backgroundColor: selectedCategory === 'all' ? '#0f172a' : 'white',
-                                color: selectedCategory === 'all' ? 'white' : '#475569',
+                                backgroundColor: selectedCategory === 'all' ? '#404040' : 'white',
+                                color: selectedCategory === 'all' ? 'white' : '#404040',
                                 cursor: 'pointer',
                                 fontWeight: '600',
                                 whiteSpace: 'nowrap'
@@ -743,8 +743,8 @@ const PuntosVenta = () => {
                                     padding: '0.5rem 1rem',
                                     borderRadius: '20px',
                                     border: '1px solid #e2e8f0',
-                                    backgroundColor: selectedCategory === cat.id ? '#0f172a' : 'white',
-                                    color: selectedCategory === cat.id ? 'white' : '#475569',
+                                    backgroundColor: selectedCategory === cat.id ? '#404040' : 'white',
+                                    color: selectedCategory === cat.id ? 'white' : '#404040',
                                     cursor: 'pointer',
                                     fontWeight: '600',
                                     whiteSpace: 'nowrap'
@@ -758,7 +758,7 @@ const PuntosVenta = () => {
 
                     {/* TABLA DE RESULTADOS (LIST VIEW) */}
                     <div style={{ flex: 1, backgroundColor: 'white', borderRadius: '12px', boxShadow: '0 4px 6px -1px rgba(0,0,0,0.1)', overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
-                        <div style={{ padding: '1rem', borderBottom: '1px solid #f1f5f9', display: 'grid', gridTemplateColumns: '80px 100px 2fr 1fr 1fr 80px', fontWeight: '700', color: '#64748b', fontSize: '0.85rem', gap: '10px' }}>
+                        <div style={{ padding: '1rem', borderBottom: '1px solid #f1f5f9', display: 'grid', gridTemplateColumns: '80px 100px 2fr 1fr 1fr 80px', fontWeight: '700', color: '#404040', fontSize: '0.85rem', gap: '10px' }}>
                             <div>FOTO</div>
                             <div>CÓDIGO</div>
                             <div>PRODUCTO</div>
@@ -767,17 +767,18 @@ const PuntosVenta = () => {
                             <div style={{ textAlign: 'center' }}>ACCIÓN</div>
                         </div>
                         <div style={{ flex: 1, overflowY: 'auto' }}>
-                            {filteredProducts.map(product => (
+                            {filteredProducts.map((product, index) => (
                                 <div key={product.id} style={{
                                     display: 'grid',
                                     gridTemplateColumns: '80px 100px 2fr 1fr 1fr 80px',
                                     padding: '0.75rem 1rem',
-                                    borderBottom: '1px solid #f8fafc',
+                                    borderBottom: '1px solid #e5e7eb',
                                     alignItems: 'center',
+                                    backgroundColor: index % 2 === 0 ? '#ffffff' : '#f9fafb', /* Striped Rows */
                                     transition: 'background 0.2s',
                                     cursor: 'pointer',
                                     gap: '10px',
-                                    ':hover': { backgroundColor: '#f8fafc' }
+                                    ':hover': { backgroundColor: '#e2e8f0' } // This inline hover won't work in React styles object, but the stripe helps.
                                 }} onClick={() => addToCart(product)}>
 
                                     {/* COLUMNA FOTO */}
@@ -800,7 +801,7 @@ const PuntosVenta = () => {
 
                                     {/* COLUMNA PRODUCTO */}
                                     <div>
-                                        <div style={{ fontWeight: '600', color: '#1e293b' }}>{product.name}</div>
+                                        <div style={{ fontWeight: '600', color: '#404040' }}>{product.name}</div>
                                         {product.category_name && <div style={{ fontSize: '0.75rem', color: '#94a3b8' }}>{product.category_name}</div>}
                                     </div>
 
@@ -828,7 +829,7 @@ const PuntosVenta = () => {
                                     </div>
                                     <div style={{ textAlign: 'center' }}>
                                         <button style={{
-                                            backgroundColor: '#3b82f6',
+                                            backgroundColor: '#404040',
                                             color: 'white',
                                             border: 'none',
                                             borderRadius: '6px',
@@ -876,8 +877,8 @@ const PuntosVenta = () => {
 
                 {/* DERECHA: Carrito y Totales */}
                 <div style={{ flex: '0 0 400px', backgroundColor: 'white', borderLeft: '1px solid #e2e8f0', display: 'flex', flexDirection: 'column' }}>
-                    <div style={{ padding: '1.5rem', borderBottom: '1px solid #e2e8f0', backgroundColor: '#f8fafc' }}>
-                        <h2 style={{ margin: 0, fontSize: '1.1rem', color: '#334155' }}>Resumen de Venta</h2>
+                    <div style={{ padding: '1.5rem', borderBottom: '1px solid #e2e8f0', backgroundColor: '#f3f4f6' }}>
+                        <h2 style={{ margin: 0, fontSize: '1.1rem', color: '#404040' }}>Resumen de Venta</h2>
                     </div>
 
                     <div style={{ flex: 1, overflowY: 'auto', padding: '1.5rem', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
@@ -889,7 +890,7 @@ const PuntosVenta = () => {
                         ) : cart.map((item, idx) => (
                             <div key={idx} style={{ padding: '1rem', border: '1px solid #e2e8f0', borderRadius: '8px', backgroundColor: 'white' }}>
                                 <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.5rem' }}>
-                                    <div style={{ fontWeight: '600', color: '#1e293b' }}>{item.name}</div>
+                                    <div style={{ fontWeight: '600', color: '#404040' }}>{item.name}</div>
                                     <div style={{ fontWeight: '700' }}>{formatCurrency(item.price * item.quantity)}</div>
                                 </div>
                                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
@@ -930,16 +931,16 @@ const PuntosVenta = () => {
                                 <span>{formatCurrency(calculateTax)}</span>
                             </div>
                         )}
-                        <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '1.5rem', fontSize: '1.5rem', fontWeight: '800', color: '#0f172a' }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '1.5rem', fontSize: '1.5rem', fontWeight: '800', color: '#404040' }}>
                             <span>Total</span>
                             <span>{formatCurrency(calculateTotal)}</span>
                         </div>
 
                         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
-                            <button onClick={() => setShowReviewModal(true)} disabled={cart.length === 0} style={{ padding: '1rem', borderRadius: '8px', border: '1px solid #cbd5e1', background: 'white', fontWeight: '600', cursor: 'pointer' }}>
+                            <button onClick={() => setShowReviewModal(true)} disabled={cart.length === 0} style={{ padding: '1rem', borderRadius: '8px', border: '1px solid #cbd5e1', background: 'white', fontWeight: '600', cursor: 'pointer', color: '#404040' }}>
                                 Opciones
                             </button>
-                            <button onClick={() => setShowReviewModal(true)} disabled={cart.length === 0 || processingOrder} style={{ padding: '1rem', borderRadius: '8px', border: 'none', background: '#0f172a', color: 'white', fontWeight: '700', cursor: 'pointer' }}>
+                            <button onClick={() => setShowReviewModal(true)} disabled={cart.length === 0 || processingOrder} style={{ padding: '1rem', borderRadius: '8px', border: 'none', background: '#404040', color: 'white', fontWeight: '700', cursor: 'pointer' }}>
                                 COBRAR
                             </button>
                         </div>
@@ -959,11 +960,11 @@ const PuntosVenta = () => {
 
             {/* Modal Confirmación y Pago */}
             {showReviewModal && (
-                <div style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(0,0,0,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 50 }}>
+                <div style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(0,0,0,0.6)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 50, backdropFilter: 'blur(4px)' }}>
                     <div style={{ backgroundColor: '#ffffff', width: '900px', maxWidth: '95%', borderRadius: '16px', overflow: 'hidden', display: 'flex', height: '650px', maxHeight: '90vh', boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)' }}>
 
                         {/* LEFT: Resumen de Orden */}
-                        <div style={{ width: '40%', backgroundColor: '#f8fafc', padding: '2rem', borderRight: '1px solid #e2e8f0', display: 'flex', flexDirection: 'column' }}>
+                        <div style={{ width: '40%', backgroundColor: '#f9fafb', padding: '2rem', borderRight: '1px solid #e2e8f0', display: 'flex', flexDirection: 'column' }}>
                             <h3 style={{ margin: '0 0 1.5rem 0', color: '#334155' }}>Resumen del Pedido</h3>
                             <div style={{ flex: 1, overflowY: 'auto', paddingRight: '0.5rem' }}>
                                 {cart.map((item, idx) => (
@@ -1000,7 +1001,7 @@ const PuntosVenta = () => {
                                         <span>{formatCurrency(calculateTax)}</span>
                                     </div>
                                 )}
-                                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '1.8rem', fontWeight: '900', color: '#0f172a', borderTop: '2.5px solid #0f172a', paddingTop: '1rem', marginTop: '0.5rem' }}>
+                                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '1.8rem', fontWeight: '900', color: '#404040', borderTop: '2.5px solid #404040', paddingTop: '1rem', marginTop: '0.5rem' }}>
                                     <span>TOTAL</span>
                                     <span>{formatCurrency(calculateTotal)}</span>
                                 </div>
@@ -1086,7 +1087,7 @@ const PuntosVenta = () => {
                                             )}
                                         </div>
                                     )}
-                                    <button onClick={() => setShowCustomerModal(true)} style={{ marginTop: '0.5rem', fontSize: '0.85rem', color: '#3b82f6', background: 'none', border: 'none', cursor: 'pointer', padding: 0 }}>+ Nuevo Cliente</button>
+                                    <button onClick={() => setShowCustomerModal(true)} style={{ marginTop: '0.5rem', fontSize: '0.85rem', color: '#404040', background: 'none', border: 'none', cursor: 'pointer', padding: 0, fontWeight: '600' }}>+ Nuevo Cliente</button>
                                 </div>
                                 <div>
                                     <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '600', color: '#475569' }}>Entrega</label>
@@ -1146,7 +1147,7 @@ const PuntosVenta = () => {
                                     ) : (
                                         <button
                                             onClick={handleApplyDiscount}
-                                            style={{ padding: '0 1.5rem', backgroundColor: '#0f172a', color: 'white', border: 'none', borderRadius: '8px', fontWeight: 'bold', cursor: 'pointer' }}
+                                            style={{ padding: '0 1.5rem', backgroundColor: '#404040', color: 'white', border: 'none', borderRadius: '8px', fontWeight: 'bold', cursor: 'pointer' }}
                                         >
                                             Aplicar
                                         </button>
@@ -1159,11 +1160,11 @@ const PuntosVenta = () => {
                                 )}
                             </div>
 
-                            <div style={{ backgroundColor: '#f0f9ff', padding: '1.5rem', borderRadius: '12px', marginBottom: '2rem' }}>
-                                <h4 style={{ margin: '0 0 1rem 0', color: '#0369a1' }}><i className="bi bi-cash-coin" style={{ marginRight: '8px' }}></i>Calculadora de Vuelto</h4>
+                            <div style={{ backgroundColor: '#f9fafb', padding: '1.5rem', borderRadius: '12px', marginBottom: '2rem', border: '1px solid #e5e7eb' }}>
+                                <h4 style={{ margin: '0 0 1rem 0', color: '#404040' }}><i className="bi bi-cash-coin" style={{ marginRight: '8px' }}></i>Calculadora de Vuelto</h4>
                                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '2rem' }}>
                                     <div>
-                                        <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '600', color: '#0369a1' }}>Efectivo Recibido</label>
+                                        <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '600', color: '#404040' }}>Efectivo Recibido</label>
                                         <input
                                             type="number"
                                             value={inputCash}
@@ -1172,20 +1173,20 @@ const PuntosVenta = () => {
                                                 setInputCash(val);
                                                 setCashGiven(parseFloat(val));
                                             }}
-                                            style={{ width: '100%', padding: '0.75rem', fontSize: '1.2rem', border: '2px solid #bae6fd', borderRadius: '8px', color: '#0c4a6e', fontWeight: 'bold' }}
+                                            style={{ width: '100%', padding: '0.75rem', fontSize: '1.2rem', border: '2px solid #e5e7eb', borderRadius: '8px', color: '#1f2937', fontWeight: 'bold' }}
                                             placeholder="0.00"
                                         />
                                         <div style={{ display: 'flex', gap: '0.5rem', marginTop: '0.5rem' }}>
                                             {[5, 10, 20, 50].map(amt => (
-                                                <button key={amt} onClick={() => { setInputCash(amt.toString()); setCashGiven(amt); }} style={{ padding: '0.25rem 0.5rem', fontSize: '0.8rem', backgroundColor: 'white', border: '1px solid #bae6fd', borderRadius: '4px', cursor: 'pointer', color: '#0ea5e9' }}>
+                                                <button key={amt} onClick={() => { setInputCash(amt.toString()); setCashGiven(amt); }} style={{ padding: '0.25rem 0.5rem', fontSize: '0.8rem', backgroundColor: 'white', border: '1px solid #d1d5db', borderRadius: '4px', cursor: 'pointer', color: '#404040' }}>
                                                     ${amt}
                                                 </button>
                                             ))}
-                                            <button onClick={() => { setInputCash(calculateTotal.toFixed(2)); setCashGiven(calculateTotal); }} style={{ padding: '0.25rem 0.5rem', fontSize: '0.8rem', backgroundColor: '#e0f2fe', border: '1px solid #bae6fd', borderRadius: '4px', cursor: 'pointer', color: '#0369a1', fontWeight: 'bold' }}>Exacto</button>
+                                            <button onClick={() => { setInputCash(calculateTotal.toFixed(2)); setCashGiven(calculateTotal); }} style={{ padding: '0.25rem 0.5rem', fontSize: '0.8rem', backgroundColor: '#e5e7eb', border: '1px solid #d1d5db', borderRadius: '4px', cursor: 'pointer', color: '#404040', fontWeight: 'bold' }}>Exacto</button>
                                         </div>
                                     </div>
                                     <div style={{ textAlign: 'right' }}>
-                                        <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '600', color: '#0369a1' }}>Su Cambio</label>
+                                        <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '600', color: '#404040' }}>Su Cambio</label>
                                         <div style={{
                                             fontSize: '2rem',
                                             fontWeight: '800',
@@ -1211,7 +1212,7 @@ const PuntosVenta = () => {
                                         flex: 2,
                                         padding: '1rem',
                                         border: 'none',
-                                        background: 'linear-gradient(to right, #0f172a, #334155)',
+                                        background: 'linear-gradient(to right, #404040, #595959)',
                                         color: 'white',
                                         borderRadius: '8px',
                                         fontSize: '1.2rem',
@@ -1286,7 +1287,7 @@ const PuntosVenta = () => {
                                 <button type="button" onClick={() => setShowCustomerModal(false)} style={{ padding: '0.75rem 1.5rem', border: '1px solid #d1d5db', background: 'white', color: '#374151', borderRadius: '6px', fontWeight: '500', cursor: 'pointer' }}>
                                     Cancelar
                                 </button>
-                                <button type="submit" style={{ padding: '0.75rem 1.5rem', border: 'none', background: '#2563eb', color: 'white', borderRadius: '6px', fontWeight: '500', cursor: 'pointer' }}>
+                                <button type="submit" style={{ padding: '0.75rem 1.5rem', border: 'none', background: '#404040', color: 'white', borderRadius: '6px', fontWeight: '500', cursor: 'pointer' }}>
                                     Crear Cliente
                                 </button>
                             </div>
@@ -1299,15 +1300,26 @@ const PuntosVenta = () => {
                 <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(0,0,0,0.6)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: alertModal.zIndex || 10000, animation: 'fadeIn 0.2s ease-out' }}>
                     <div onClick={e => e.stopPropagation()} style={{ backgroundColor: 'white', borderRadius: '16px', padding: '0', maxWidth: '450px', width: '90%', boxShadow: '0 25px 50px rgba(0,0,0,0.3)', animation: 'slideUp 0.3s ease-out', overflow: 'hidden' }}>
 
-                        {/* Header con Icono y Color según Tipo */}
-                        <div style={{ padding: '30px 25px 25px', background: alertModal.type === 'success' ? 'linear-gradient(135deg, #10b981 0%, #059669 100%)' : alertModal.type === 'error' ? 'linear-gradient(135deg, #ef4444 0%, #b91c1c 100%)' : alertModal.type === 'warning' ? 'linear-gradient(135deg, #f59e0b 0%, #d97706 100%)' : 'linear-gradient(135deg, #3b82f6 0%, #2563eb 100%)', textAlign: 'center' }}>
-                            <div style={{ width: '70px', height: '70px', borderRadius: '50%', backgroundColor: 'rgba(255,255,255,0.25)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 15px', fontSize: '32px', color: 'white', boxShadow: '0 0 0 8px rgba(255,255,255,0.1)' }}>
+                        {/* Header con Icono y Color según Tipo - White Background with Colored Top Border */}
+                        <div style={{
+                            padding: '20px 25px 5px',
+                            backgroundColor: 'white',
+                            textAlign: 'center',
+                            borderTop: `6px solid ${alertModal.type === 'success' ? '#10b981' : alertModal.type === 'error' ? '#ef4444' : alertModal.type === 'warning' ? '#f59e0b' : '#3b82f6'}`
+                        }}>
+                            <div style={{
+                                width: '60px', height: '60px', borderRadius: '50%',
+                                backgroundColor: alertModal.type === 'success' ? '#ecfdf5' : alertModal.type === 'error' ? '#fef2f2' : alertModal.type === 'warning' ? '#fffbeb' : '#eff6ff',
+                                display: 'flex', alignItems: 'center', justifyContent: 'center',
+                                margin: '0 auto 10px', fontSize: '28px',
+                                color: alertModal.type === 'success' ? '#059669' : alertModal.type === 'error' ? '#dc2626' : alertModal.type === 'warning' ? '#d97706' : '#2563eb'
+                            }}>
                                 {alertModal.type === 'success' && <i className="bi bi-check-lg"></i>}
                                 {alertModal.type === 'error' && <i className="bi bi-x-lg"></i>}
                                 {alertModal.type === 'warning' && <i className="bi bi-exclamation-lg"></i>}
                                 {alertModal.type === 'info' && <i className="bi bi-info-lg"></i>}
                             </div>
-                            <h3 style={{ margin: 0, color: 'white', fontSize: '22px', fontFamily: "'Inter', sans-serif", fontWeight: '700', textShadow: '0 1px 2px rgba(0,0,0,0.1)' }}>
+                            <h3 style={{ margin: 0, color: '#111827', fontSize: '20px', fontFamily: "'Inter', sans-serif", fontWeight: '700' }}>
                                 {alertModal.title}
                             </h3>
                         </div>
@@ -1334,7 +1346,7 @@ const PuntosVenta = () => {
                                     style={{
                                         flex: 2,
                                         padding: '14px 30px',
-                                        backgroundColor: alertModal.type === 'error' ? '#dc2626' : alertModal.type === 'warning' ? '#d97706' : '#0f172a',
+                                        backgroundColor: '#404040',
                                         color: 'white',
                                         border: 'none',
                                         borderRadius: '8px',

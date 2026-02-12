@@ -201,11 +201,11 @@ const Clientes = () => {
     // --- UI Helpers ---
     const getTierBadge = (tier) => {
         const styles = {
-            bronze: { bg: '#F1EEEB', color: '#A09086', label: 'Bronce' },
-            silver: { bg: '#F8FAFC', color: '#64748B', label: 'Plata' },
-            gold: { bg: '#FFFBEB', color: '#D97706', label: 'Oro' },
-            platinum: { bg: '#F5F3FF', color: '#7C3AED', label: 'Platino' },
-            diamond: { bg: 'linear-gradient(135deg, #E0F2FE 0%, #BAE6FD 100%)', color: '#0369A1', label: 'Diamante' }
+            bronze: { bg: '#e5e7eb', color: '#404040', label: 'Bronce' },
+            silver: { bg: '#f3f4f6', color: '#595956', label: 'Plata' },
+            gold: { bg: '#ffedd5', color: '#9a3412', label: 'Oro' },
+            platinum: { bg: '#e0e7ff', color: '#3730a3', label: 'Platino' },
+            diamond: { bg: 'linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%)', color: '#1e40af', label: 'Diamante' }
         };
         const config = styles[tier?.toLowerCase()] || styles.bronze;
         return (
@@ -225,29 +225,29 @@ const Clientes = () => {
 
     return (
         <div className="loyalty-container">
-            <div className="compact-header-row">
+            <div className="compact-header-row" style={{ backgroundColor: '#ffffff', borderTop: '4px solid #404040', padding: '1.5rem', marginBottom: '2rem' }}>
                 <div className="title-group">
-                    <i className="bi bi-people-fill"></i>
+                    <i className="bi bi-people-fill" style={{ color: '#404040' }}></i>
                     <div>
-                        <h1>Gestión de Clientes</h1>
-                        <p className="subtitle">Administra perfiles, lealtad y estadísticas</p>
+                        <h1 style={{ color: '#404040' }}>Gestión de Clientes</h1>
+                        <p className="subtitle" style={{ color: '#595956' }}>Administra perfiles, lealtad y estadísticas</p>
                     </div>
                 </div>
                 <div className="header-actions">
                     <form onSubmit={handleSearch} style={{ display: 'flex', gap: '8px' }}>
                         <div className="search-wrapper-boutique" style={{ position: 'relative' }}>
-                            <i className="bi bi-search" style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', opacity: 0.4 }}></i>
+                            <i className="bi bi-search" style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: '#9ca3af' }}></i>
                             <input
                                 type="text"
                                 className="search-input-boutique"
                                 placeholder="Buscar cliente..."
                                 value={searchTerm}
                                 onChange={(e) => setSearchTerm(e.target.value)}
-                                style={{ paddingLeft: '35px', width: '250px' }}
+                                style={{ paddingLeft: '35px', width: '250px', borderColor: '#d1d5db', color: '#404040' }}
                             />
                         </div>
-                        <button type="submit" className="btn-boutique dark">Buscar</button>
-                        <button type="button" className="btn-boutique success" onClick={openCreateModal}>
+                        <button type="submit" className="btn-boutique" style={{ backgroundColor: '#404040', color: 'white', border: 'none' }}>Buscar</button>
+                        <button type="button" className="btn-boutique" onClick={openCreateModal} style={{ backgroundColor: '#404040', color: 'white', border: 'none' }}>
                             <i className="bi bi-person-plus-fill"></i> Nuevo Cliente
                         </button>
                     </form>
@@ -271,35 +271,35 @@ const Clientes = () => {
                         <div className="boutique-table-wrapper">
                             <table className="boutique-table">
                                 <thead>
-                                    <tr>
-                                        <th>Cliente</th>
-                                        <th>Identificación / SKU</th>
-                                        <th>Contacto</th>
-                                        <th>Cumpleaños</th>
-                                        <th>Nivel</th>
-                                        <th>Gasto Total</th>
-                                        <th style={{ textAlign: 'right' }}>Acciones</th>
+                                    <tr style={{ backgroundColor: '#E5E5E5', color: '#404040' }}>
+                                        <th style={{ backgroundColor: '#E5E5E5', color: '#404040' }}>Cliente</th>
+                                        <th style={{ backgroundColor: '#E5E5E5', color: '#404040' }}>Identificación / SKU</th>
+                                        <th style={{ backgroundColor: '#E5E5E5', color: '#404040' }}>Contacto</th>
+                                        <th style={{ backgroundColor: '#E5E5E5', color: '#404040' }}>Cumpleaños</th>
+                                        <th style={{ backgroundColor: '#E5E5E5', color: '#404040' }}>Nivel</th>
+                                        <th style={{ backgroundColor: '#E5E5E5', color: '#404040' }}>Gasto Total</th>
+                                        <th style={{ textAlign: 'right', backgroundColor: '#E5E5E5', color: '#404040' }}>Acciones</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     {customers.length === 0 ? (
                                         <tr>
-                                            <td colSpan="7" style={{ textAlign: 'center', padding: '5rem', opacity: 0.5 }}>
-                                                <i className="bi bi-people" style={{ fontSize: '2rem', display: 'block', marginBottom: '1rem' }}></i>
+                                            <td colSpan="7" style={{ textAlign: 'center', padding: '5rem', opacity: 0.5, color: '#595956' }}>
+                                                <i className="bi bi-people" style={{ fontSize: '2rem', display: 'block', marginBottom: '1rem', color: '#9ca3af' }}></i>
                                                 No se encontraron clientes con los criterios de búsqueda.
                                             </td>
                                         </tr>
                                     ) : (
-                                        customers.map(customer => (
-                                            <tr key={customer.id}>
+                                        customers.map((customer, index) => (
+                                            <tr key={customer.id} style={{ backgroundColor: index % 2 === 0 ? '#ffffff' : '#f9fafb', color: '#404040' }}>
                                                 <td>
                                                     <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
                                                         <div style={{
                                                             width: '40px',
                                                             height: '40px',
                                                             borderRadius: '50%',
-                                                            background: 'linear-gradient(135deg, #CFB3A9 0%, #E4D8CB 100%)',
-                                                            color: 'white',
+                                                            background: '#e5e7eb',
+                                                            color: '#404040',
                                                             display: 'flex',
                                                             alignItems: 'center',
                                                             justifyContent: 'center',
@@ -309,21 +309,21 @@ const Clientes = () => {
                                                             {customer.first_name?.charAt(0)}{customer.last_name?.charAt(0)}
                                                         </div>
                                                         <div>
-                                                            <div style={{ fontWeight: 700 }}>{customer.first_name} {customer.last_name}</div>
-                                                            <div style={{ fontSize: '0.8rem', opacity: 0.6 }}>{customer.email}</div>
+                                                            <div style={{ fontWeight: 700, color: '#404040' }}>{customer.first_name} {customer.last_name}</div>
+                                                            <div style={{ fontSize: '0.8rem', color: '#595956' }}>{customer.email}</div>
                                                         </div>
                                                     </div>
                                                 </td>
                                                 <td>
-                                                    <div style={{ fontFamily: 'monospace', fontWeight: 600, color: '#A09086' }}>
+                                                    <div style={{ fontFamily: 'monospace', fontWeight: 600, color: '#595956' }}>
                                                         {customer.cedula || '---'}
                                                     </div>
                                                 </td>
                                                 <td>
-                                                    <div><i className="bi bi-telephone" style={{ marginRight: '6px', fontSize: '0.8rem' }}></i> {customer.phone || 'N/A'}</div>
+                                                    <div style={{ color: '#595956' }}><i className="bi bi-telephone" style={{ marginRight: '6px', fontSize: '0.8rem' }}></i> {customer.phone || 'N/A'}</div>
                                                 </td>
                                                 <td>
-                                                    <div style={{ fontSize: '0.9rem' }}>
+                                                    <div style={{ fontSize: '0.9rem', color: '#595956' }}>
                                                         {formatDate(customer.birth_date)}
                                                     </div>
                                                 </td>
@@ -331,18 +331,18 @@ const Clientes = () => {
                                                     {getTierBadge(customer.calculated_tier)}
                                                 </td>
                                                 <td>
-                                                    <div style={{ fontWeight: 800 }}>${Number(customer.total_spent || 0).toFixed(2)}</div>
-                                                    <div style={{ fontSize: '0.75rem', opacity: 0.5 }}>{customer.total_orders || 0} órdenes</div>
+                                                    <div style={{ fontWeight: 800, color: '#404040' }}>${Number(customer.total_spent || 0).toFixed(2)}</div>
+                                                    <div style={{ fontSize: '0.75rem', color: '#595956' }}>{customer.total_orders || 0} órdenes</div>
                                                 </td>
                                                 <td style={{ textAlign: 'right' }}>
                                                     <div style={{ display: 'flex', gap: '8px', justifyContent: 'flex-end' }}>
-                                                        <button className="btn-boutique outline icon-only" title="Ver Detalle" onClick={() => openDetailModal(customer.id)}>
+                                                        <button className="btn-boutique outline icon-only" title="Ver Detalle" onClick={() => openDetailModal(customer.id)} style={{ color: '#404040', borderColor: '#d1d5db' }}>
                                                             <i className="bi bi-eye"></i>
                                                         </button>
-                                                        <button className="btn-boutique outline icon-only" title="Editar" onClick={() => openEditModal(customer)}>
+                                                        <button className="btn-boutique outline icon-only" title="Editar" onClick={() => openEditModal(customer)} style={{ color: '#404040', borderColor: '#d1d5db' }}>
                                                             <i className="bi bi-pencil-square"></i>
                                                         </button>
-                                                        <button className="btn-boutique outline icon-only delete" title="Eliminar" onClick={() => handleDelete(customer.id, `${customer.first_name} ${customer.last_name}`)}>
+                                                        <button className="btn-boutique outline icon-only delete" title="Eliminar" onClick={() => handleDelete(customer.id, `${customer.first_name} ${customer.last_name}`)} style={{ color: '#dc2626', borderColor: '#fecaca', backgroundColor: 'transparent' }}>
                                                             <i className="bi bi-trash"></i>
                                                         </button>
                                                     </div>
@@ -362,16 +362,18 @@ const Clientes = () => {
                                 className="btn-boutique outline"
                                 disabled={pagination.page === 1}
                                 onClick={() => fetchCustomers(pagination.page - 1, searchTerm)}
+                                style={{ color: '#404040', borderColor: '#d1d5db', backgroundColor: 'transparent' }}
                             >
                                 Anterior
                             </button>
-                            <span style={{ alignSelf: 'center', fontWeight: 600, color: '#A09086' }}>
+                            <span style={{ alignSelf: 'center', fontWeight: 600, color: '#595956' }}>
                                 Página {pagination.page} de {pagination.total_pages}
                             </span>
                             <button
                                 className="btn-boutique outline"
                                 disabled={pagination.page === pagination.total_pages}
                                 onClick={() => fetchCustomers(pagination.page + 1, searchTerm)}
+                                style={{ color: '#404040', borderColor: '#d1d5db', backgroundColor: 'transparent' }}
                             >
                                 Siguiente
                             </button>
@@ -434,9 +436,9 @@ const Clientes = () => {
 
 
 
-                    <div className="modal-footer-boutique" style={{ display: 'flex', justifyContent: 'flex-end', gap: '1rem', marginTop: '1rem', borderTop: '1px solid #E4D8CB', paddingTop: '1.5rem' }}>
-                        <button type="button" className="btn-boutique dark" onClick={() => setIsFormModalOpen(false)}>Cancelar</button>
-                        <button type="submit" className="btn-boutique primary" disabled={submitting}>
+                    <div className="modal-footer-boutique" style={{ display: 'flex', justifyContent: 'flex-end', gap: '1rem', marginTop: '1rem', borderTop: '1px solid #e5e7eb', paddingTop: '1.5rem' }}>
+                        <button type="button" className="btn-boutique" onClick={() => setIsFormModalOpen(false)} style={{ backgroundColor: 'white', border: '1px solid #d1d5db', color: '#374151' }}>Cancelar</button>
+                        <button type="submit" className="btn-boutique" disabled={submitting} style={{ backgroundColor: '#404040', color: 'white', border: 'none' }}>
                             {submitting ? 'Guardando...' : editingCustomer ? 'Guardar Cambios' : 'Registrar Cliente'}
                         </button>
                     </div>
@@ -451,16 +453,16 @@ const Clientes = () => {
             >
                 {viewingCustomer && (
                     <div className="detail-container-boutique">
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '2rem', marginBottom: '2rem', background: '#F5F5F0', padding: '1.5rem', borderRadius: '1rem' }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '2rem', marginBottom: '2rem', background: '#f9fafb', padding: '1.5rem', borderRadius: '1rem' }}>
                             <div style={{
-                                width: '80px', height: '80px', borderRadius: '50%', background: '#CFB3A9', color: 'white',
+                                width: '80px', height: '80px', borderRadius: '50%', background: '#e5e7eb', color: '#404040',
                                 display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '2rem', fontWeight: 800
                             }}>
                                 {viewingCustomer.first_name?.charAt(0)}{viewingCustomer.last_name?.charAt(0)}
                             </div>
                             <div>
-                                <h2 style={{ margin: 0, color: '#2C2C2C' }}>{viewingCustomer.first_name} {viewingCustomer.last_name}</h2>
-                                <p style={{ margin: '4px 0', opacity: 0.6 }}>Cliente desde {new Date(viewingCustomer.created_at).toLocaleDateString()}</p>
+                                <h2 style={{ margin: 0, color: '#404040' }}>{viewingCustomer.first_name} {viewingCustomer.last_name}</h2>
+                                <p style={{ margin: '4px 0', color: '#595956' }}>Cliente desde {new Date(viewingCustomer.created_at).toLocaleDateString()}</p>
                                 {getTierBadge(viewingCustomer.calculated_tier)}
                             </div>
                         </div>
@@ -501,7 +503,7 @@ const Clientes = () => {
                         )}
 
                         <div className="modal-footer-boutique" style={{ marginTop: '2.5rem', display: 'flex', justifyContent: 'center' }}>
-                            <button className="btn-boutique dark" onClick={() => setIsDetailModalOpen(false)}>Cerrar Perfil</button>
+                            <button className="btn-boutique" onClick={() => setIsDetailModalOpen(false)} style={{ backgroundColor: '#404040', color: 'white', border: 'none' }}>Cerrar Perfil</button>
                         </div>
                     </div>
                 )}
@@ -511,10 +513,10 @@ const Clientes = () => {
                 .detail-item {
                     margin-bottom: 0.8rem;
                     font-size: 0.95rem;
-                    color: #4B5563;
+                    color: #404040;
                 }
                 .detail-item strong {
-                    color: #A09086;
+                    color: #595956;
                     display: inline-block;
                     width: 120px;
                 }
@@ -523,9 +525,9 @@ const Clientes = () => {
                     min-width: auto;
                 }
                 .btn-boutique.icon-only.delete:hover {
-                    background: #FEF2F2 !important;
-                    color: #DC2626 !important;
-                    border-color: #FEE2E2 !important;
+                    background: #fee2e2 !important;
+                    color: #dc2626 !important;
+                    border-color: #fecaca !important;
                 }
             `}</style>
         </div>

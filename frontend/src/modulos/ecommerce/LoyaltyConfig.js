@@ -191,8 +191,8 @@ const LoyaltyConfig = () => {
     if (loading) return (
         <div className="loyalty-container">
             <div className="boutique-spinner-container">
-                <div className="boutique-spinner"></div>
-                <p>Cargando configuración...</p>
+                <i className="bi bi-gear-wide-connected" style={{ fontSize: '2rem', animation: 'spin 1s linear infinite', color: '#404040' }}></i>
+                <p style={{ marginTop: '1rem', color: '#595956' }}>Cargando configuración...</p>
             </div>
         </div>
     );
@@ -201,7 +201,7 @@ const LoyaltyConfig = () => {
         <div className="loyalty-container">
             <div className="compact-header-row">
                 <div className="title-group">
-                    <i className="bi bi-gear-fill"></i>
+                    <i className="bi bi-gear-fill" style={{ backgroundColor: '#f3f4f6', color: '#404040' }}></i>
                     <div>
                         <h1>Configuración de Puntos</h1>
                         <p className="subtitle">Reglas, condiciones y premios del sistema</p>
@@ -211,15 +211,15 @@ const LoyaltyConfig = () => {
 
             <div className="boutique-card">
                 <div className="card-header-row">
-                    <h2><i className="bi bi-star-fill" style={{ color: '#EAB308' }}></i> Reglas de Obtención</h2>
+                    <h2><i className="bi bi-star-fill" style={{ color: '#404040' }}></i> Reglas de Obtención</h2>
                     <div className="header-actions" style={{ display: 'flex', gap: '10px' }}>
-                        <button className="btn-boutique secondary" onClick={handleReprocess} title="Reprocesar historial">
+                        <button className="btn-boutique secondary" style={{ backgroundColor: '#e5e7eb', color: '#374151', border: '1px solid #d1d5db' }} onClick={handleReprocess} title="Reprocesar historial">
                             <i className="bi bi-arrow-repeat"></i> Reprocesar
                         </button>
-                        <button className="btn-boutique outline" onClick={() => setShowTypeModal(true)}>
+                        <button className="btn-boutique outline" style={{ color: '#404040', borderColor: '#d1d5db' }} onClick={() => setShowTypeModal(true)}>
                             Gestionar Tipos
                         </button>
-                        <button className="btn-boutique primary" onClick={openNewEarning}>
+                        <button className="btn-boutique primary" style={{ backgroundColor: '#404040' }} onClick={openNewEarning}>
                             <i className="bi bi-plus-lg"></i> Nueva Regla
                         </button>
                     </div>
@@ -241,22 +241,22 @@ const LoyaltyConfig = () => {
                             {earningRules.map(rule => (
                                 <tr key={rule.id}>
                                     <td><strong>{rule.name}</strong></td>
-                                    <td><span className="mini-badge neutral">{rule.rule_type_name || 'General'}</span></td>
+                                    <td><span className="mini-badge neutral" style={{ backgroundColor: '#f3f4f6', color: '#4b5563', padding: '0.2rem 0.5rem', borderRadius: '4px', fontSize: '0.75rem', fontWeight: '600' }}>{rule.rule_type_name || 'General'}</span></td>
                                     <td>
                                         {rule.amount_step > 0
                                             ? `Cada $${rule.amount_step} gastado`
                                             : `Compra mínima de $${rule.min_order_value}`}
                                     </td>
-                                    <td><span className="points-badge positive">+{rule.points_to_award} pts</span></td>
+                                    <td><span className="points-badge positive" style={{ fontSize: '0.9rem', color: '#15803d', backgroundColor: '#f0fdf4', border: '1px solid #bbf7d0' }}>+{rule.points_to_award} pts</span></td>
                                     <td>
-                                        <span className={`status-tag ${rule.is_active ? 'sent' : 'failed'}`}>
+                                        <span className={`status-tag ${rule.is_active ? 'active' : 'inactive'}`}>
                                             {rule.is_active ? 'Activo' : 'Inactivo'}
                                         </span>
                                     </td>
                                     <td>
                                         <div className="table-actions" style={{ display: 'flex', gap: '10px' }}>
-                                            <button className="btn-text primary" onClick={() => openEditEarning(rule)} title="Editar"><i className="bi bi-pencil-square"></i></button>
-                                            <button className="btn-text danger" onClick={() => handleDeleteEarning(rule.id)} title="Eliminar"><i className="bi bi-trash"></i></button>
+                                            <button className="btn-text primary" style={{ color: '#404040', background: 'none', border: 'none', cursor: 'pointer', fontSize: '1.1rem' }} onClick={() => openEditEarning(rule)} title="Editar"><i className="bi bi-pencil-square"></i></button>
+                                            <button className="btn-text danger" style={{ color: '#ef4444', background: 'none', border: 'none', cursor: 'pointer', fontSize: '1.1rem' }} onClick={() => handleDeleteEarning(rule.id)} title="Eliminar"><i className="bi bi-trash"></i></button>
                                         </div>
                                     </td>
                                 </tr>
@@ -268,8 +268,8 @@ const LoyaltyConfig = () => {
 
             <div className="boutique-card">
                 <div className="card-header-row">
-                    <h2><i className="bi bi-gift-fill" style={{ color: '#CFB3A9' }}></i> Recompensas Disponibles</h2>
-                    <button className="btn-boutique primary" onClick={openNewReward}>
+                    <h2><i className="bi bi-gift-fill" style={{ color: '#404040' }}></i> Recompensas Disponibles</h2>
+                    <button className="btn-boutique primary" style={{ backgroundColor: '#404040' }} onClick={openNewReward}>
                         <i className="bi bi-plus-lg"></i> Nueva Recompensa
                     </button>
                 </div>
@@ -291,7 +291,7 @@ const LoyaltyConfig = () => {
                                     <td>
                                         <strong>{rule.name}</strong>
                                         {rule.is_birthday_reward && (
-                                            <span className="mini-badge" style={{ backgroundColor: '#ff69b4', color: 'white', marginLeft: '5px' }}>
+                                            <span className="mini-badge" style={{ backgroundColor: '#f3f4f6', color: '#404040', marginLeft: '5px', padding: '2px 6px', borderRadius: '4px', border: '1px solid #d1d5db', fontSize: '0.75rem', fontWeight: 'bold' }}>
                                                 <i className="bi bi-gift-fill"></i> Cumpleaños
                                             </span>
                                         )}
@@ -299,20 +299,20 @@ const LoyaltyConfig = () => {
                                     </td>
                                     <td>
                                         {rule.is_birthday_reward || rule.points_cost === 0
-                                            ? <span className="points-badge positive">GRATIS</span>
-                                            : <span className="points-badge negative">{rule.points_cost} pts</span>
+                                            ? <span className="points-badge positive" style={{ fontSize: '0.9rem', color: '#15803d', backgroundColor: '#f0fdf4', border: '1px solid #bbf7d0' }}>GRATIS</span>
+                                            : <span className="points-badge negative" style={{ fontSize: '0.9rem', color: '#b91c1c', backgroundColor: '#fef2f2', border: '1px solid #fecaca' }}>{rule.points_cost} pts</span>
                                         }
                                     </td>
                                     <td>{rule.reward_type === 'PERCENTAGE' ? `${rule.discount_value}%` : `$${rule.discount_value}`}</td>
                                     <td>
-                                        <span className={`status-tag ${rule.is_active ? 'sent' : 'failed'}`}>
+                                        <span className={`status-tag ${rule.is_active ? 'active' : 'inactive'}`}>
                                             {rule.is_active ? 'Activo' : 'Inactivo'}
                                         </span>
                                     </td>
                                     <td>
                                         <div className="table-actions" style={{ display: 'flex', gap: '10px' }}>
-                                            <button className="btn-text primary" onClick={() => openEditReward(rule)} title="Editar"><i className="bi bi-pencil-square"></i></button>
-                                            <button className="btn-text danger" onClick={() => handleDeleteReward(rule.id)} title="Eliminar"><i className="bi bi-trash"></i></button>
+                                            <button className="btn-text primary" style={{ color: '#404040', background: 'none', border: 'none', cursor: 'pointer', fontSize: '1.1rem' }} onClick={() => openEditReward(rule)} title="Editar"><i className="bi bi-pencil-square"></i></button>
+                                            <button className="btn-text danger" style={{ color: '#ef4444', background: 'none', border: 'none', cursor: 'pointer', fontSize: '1.1rem' }} onClick={() => handleDeleteReward(rule.id)} title="Eliminar"><i className="bi bi-trash"></i></button>
                                         </div>
                                     </td>
                                 </tr>
@@ -357,8 +357,8 @@ const LoyaltyConfig = () => {
                                 <label htmlFor="earn_active">Regla Activa</label>
                             </div>
                             <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px', marginTop: '20px' }}>
-                                <button type="button" className="btn-boutique secondary" onClick={() => setShowEarningModal(false)}>Cancelar</button>
-                                <button type="submit" className="btn-boutique primary">Guardar Regla</button>
+                                <button type="button" className="btn-boutique secondary" style={{ backgroundColor: '#e5e7eb', color: '#374151', border: '1px solid #d1d5db' }} onClick={() => setShowEarningModal(false)}>Cancelar</button>
+                                <button type="submit" className="btn-boutique primary" style={{ backgroundColor: '#404040' }}>Guardar Regla</button>
                             </div>
                         </form>
                     </div>
@@ -418,8 +418,8 @@ const LoyaltyConfig = () => {
                                 <label htmlFor="rw_active">Recompensa Activa</label>
                             </div>
                             <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px', marginTop: '20px' }}>
-                                <button type="button" className="btn-boutique secondary" onClick={() => setShowRewardModal(false)}>Cancelar</button>
-                                <button type="submit" className="btn-boutique primary">Guardar Recompensa</button>
+                                <button type="button" className="btn-boutique secondary" style={{ backgroundColor: '#e5e7eb', color: '#374151', border: '1px solid #d1d5db' }} onClick={() => setShowRewardModal(false)}>Cancelar</button>
+                                <button type="submit" className="btn-boutique primary" style={{ backgroundColor: '#404040' }}>Guardar Recompensa</button>
                             </div>
                         </form>
                     </div>
@@ -443,7 +443,7 @@ const LoyaltyConfig = () => {
                                         <tr key={t.id}>
                                             <td>{t.name} <br /><small>{t.code}</small></td>
                                             <td style={{ textAlign: 'right' }}>
-                                                <button className="btn-text danger" onClick={() => handleDeleteType(t.id)}><i className="bi bi-x-circle"></i></button>
+                                                <button className="btn-text danger" style={{ color: '#ef4444', background: 'none', border: 'none', cursor: 'pointer', fontSize: '1.2rem' }} onClick={() => handleDeleteType(t.id)}><i className="bi bi-x-circle"></i></button>
                                             </td>
                                         </tr>
                                     ))}
@@ -452,9 +452,9 @@ const LoyaltyConfig = () => {
                         </div>
                         <h4 style={{ marginBottom: '10px', fontWeight: 700 }}>Agregar Nuevo</h4>
                         <form onSubmit={handleSaveType} className="boutique-form">
-                            <input value={typeForm.name} onChange={e => setTypeForm({ ...typeForm, name: e.target.value })} placeholder="Nombre" required style={{ marginBottom: '10px', width: '100%', padding: '10px', borderRadius: '8px', border: '1px solid #ddd' }} />
-                            <input value={typeForm.code} onChange={e => setTypeForm({ ...typeForm, code: e.target.value.toUpperCase().replace(/\s/g, '_') })} placeholder="CÓDIGO_ÚNICO" required style={{ marginBottom: '10px', width: '100%', padding: '10px', borderRadius: '8px', border: '1px solid #ddd' }} />
-                            <button type="submit" className="btn-boutique dark" style={{ width: '100%' }}>Agregar Tipo</button>
+                            <input value={typeForm.name} onChange={e => setTypeForm({ ...typeForm, name: e.target.value })} placeholder="Nombre" required style={{ marginBottom: '10px', width: '100%', padding: '10px', borderRadius: '4px', border: '1px solid #d1d5db' }} />
+                            <input value={typeForm.code} onChange={e => setTypeForm({ ...typeForm, code: e.target.value.toUpperCase().replace(/\s/g, '_') })} placeholder="CÓDIGO_ÚNICO" required style={{ marginBottom: '10px', width: '100%', padding: '10px', borderRadius: '4px', border: '1px solid #d1d5db' }} />
+                            <button type="submit" className="btn-boutique dark" style={{ width: '100%', backgroundColor: '#111827' }}>Agregar Tipo</button>
                         </form>
                     </div>
                 </div>

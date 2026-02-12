@@ -401,14 +401,14 @@ const Inventario = () => {
                     className="btn-boutique outline"
                     disabled={page === 1}
                     onClick={() => handlePageChange(page - 1)}
-                    style={{ padding: '0.4rem 0.8rem' }}
+                    style={{ padding: '0.4rem 0.8rem', color: '#404040', borderColor: '#404040' }}
                 >
                     <i className="bi bi-chevron-left"></i>
                 </button>
 
                 {pages.map((p, idx) => (
                     p === '...' ? (
-                        <span key={`dots-${idx}`} style={{ padding: '0 0.5rem', color: '#A09086' }}>...</span>
+                        <span key={`dots-${idx}`} style={{ padding: '0 0.5rem', color: '#595956' }}>...</span>
                     ) : (
                         <button
                             key={p}
@@ -417,9 +417,9 @@ const Inventario = () => {
                             style={{
                                 padding: '0.4rem 0.8rem',
                                 minWidth: '35px',
-                                background: p === page ? '#8B7E74' : 'transparent',
-                                color: p === page ? 'white' : '#8B7E74',
-                                borderColor: '#8B7E74'
+                                background: p === page ? '#404040' : 'transparent',
+                                color: p === page ? 'white' : '#404040',
+                                borderColor: '#404040'
                             }}
                         >
                             {p}
@@ -431,12 +431,12 @@ const Inventario = () => {
                     className="btn-boutique outline"
                     disabled={page === totalPages}
                     onClick={() => handlePageChange(page + 1)}
-                    style={{ padding: '0.4rem 0.8rem' }}
+                    style={{ padding: '0.4rem 0.8rem', color: '#404040', borderColor: '#404040' }}
                 >
                     <i className="bi bi-chevron-right"></i>
                 </button>
 
-                <div style={{ marginLeft: '1rem', color: '#666', fontSize: '0.9rem' }}>
+                <div style={{ marginLeft: '1rem', color: '#595956', fontSize: '0.9rem' }}>
                     Página {page} de {totalPages} ({pagination.totalItems} items)
                 </div>
             </div>
@@ -445,12 +445,12 @@ const Inventario = () => {
 
     return (
         <div className="loyalty-container">
-            <div className="compact-header-row">
+            <div className="compact-header-row" style={{ backgroundColor: '#ffffff', borderTop: '4px solid #404040', padding: '1.5rem', marginBottom: '2rem' }}>
                 <div className="title-group">
-                    <i className="bi bi-box-seam-fill"></i>
+                    <i className="bi bi-box-seam-fill" style={{ color: '#404040' }}></i>
                     <div>
-                        <h1>Gestión de Inventario</h1>
-                        <p className="subtitle">Administra productos, categorías y existencias</p>
+                        <h1 style={{ color: '#404040' }}>Gestión de Inventario</h1>
+                        <p className="subtitle" style={{ color: '#595956' }}>Administra productos, categorías y existencias</p>
                     </div>
                 </div>
                 <div className="header-actions" style={{ display: 'flex', gap: '10px' }}>
@@ -466,9 +466,10 @@ const Inventario = () => {
                                 style={{
                                     padding: '0.6rem 1rem 0.6rem 2.5rem',
                                     borderRadius: '50px',
-                                    border: '1px solid #E4D8CB',
+                                    border: '1px solid #BFBFBF',
                                     width: '300px',
-                                    outline: 'none'
+                                    outline: 'none',
+                                    color: '#404040'
                                 }}
                             />
                             <i className="bi bi-search" style={{
@@ -476,7 +477,7 @@ const Inventario = () => {
                                 left: '15px',
                                 top: '50%',
                                 transform: 'translateY(-50%)',
-                                color: '#A09086'
+                                color: '#595956'
                             }}></i>
                         </div>
                     )}
@@ -497,12 +498,14 @@ const Inventario = () => {
                                 link.click();
                             } catch (e) { alert('Error exportando Excel'); }
                         }}
+                        style={{ color: '#404040', borderColor: '#BFBFBF' }}
                     >
                         <i className="bi bi-file-earmark-spreadsheet"></i> Excel
                     </button>
                     <button
                         className="btn-boutique primary"
                         onClick={() => document.getElementById('importInput').click()}
+                        style={{ backgroundColor: '#404040', color: 'white', border: 'none' }}
                     >
                         <i className="bi bi-upload"></i> Importar
                     </button>
@@ -541,24 +544,28 @@ const Inventario = () => {
                 <button
                     className={`ff-tab ${activeTab === 'products' ? 'active' : ''}`}
                     onClick={() => setActiveTab('products')}
+                    style={activeTab === 'products' ? { backgroundColor: '#404040', color: 'white' } : { color: '#595956' }}
                 >
                     <i className="bi bi-bag-check" style={{ marginRight: '8px' }}></i> Productos
                 </button>
                 <button
                     className={`ff-tab ${activeTab === 'categories' ? 'active' : ''}`}
                     onClick={() => setActiveTab('categories')}
+                    style={activeTab === 'categories' ? { backgroundColor: '#404040', color: 'white' } : { color: '#595956' }}
                 >
                     <i className="bi bi-tags" style={{ marginRight: '8px' }}></i> Categorías
                 </button>
                 <button
                     className={`ff-tab ${activeTab === 'subcategories' ? 'active' : ''}`}
                     onClick={() => setActiveTab('subcategories')}
+                    style={activeTab === 'subcategories' ? { backgroundColor: '#404040', color: 'white' } : { color: '#595956' }}
                 >
                     <i className="bi bi-diagram-2" style={{ marginRight: '8px' }}></i> Subcategorías
                 </button>
                 <button
                     className={`ff-tab ${activeTab === 'config' ? 'active' : ''}`}
                     onClick={() => setActiveTab('config')}
+                    style={activeTab === 'config' ? { backgroundColor: '#404040', color: 'white' } : { color: '#595956' }}
                 >
                     <i className="bi bi-gear" style={{ marginRight: '8px' }}></i> Configuración
                 </button>
@@ -571,43 +578,46 @@ const Inventario = () => {
             {/* Config Content */}
             {activeTab === 'config' && (
                 <div className="boutique-card" style={{ maxWidth: '800px', margin: '2rem auto' }}>
-                    <h2 style={{ marginBottom: '1rem', borderBottom: '1px solid #eee', paddingBottom: '0.5rem' }}>Configuración Contable Global</h2>
-                    <p style={{ color: '#666', marginBottom: '2rem' }}>
+                    <h2 style={{ marginBottom: '1rem', borderBottom: '1px solid #e5e7eb', paddingBottom: '0.5rem', color: '#404040' }}>Configuración Contable Global</h2>
+                    <p style={{ color: '#595956', marginBottom: '2rem' }}>
                         Establezca las cuentas contables por defecto. Al hacer clic en "Aplicar a Todos", se actualizarán
                         estos valores en <strong>todos</strong> los productos existentes en el inventario.
                     </p>
 
                     <form onSubmit={handleGlobalConfigSubmit}>
                         <div className="form-group-boutique">
-                            <label>Cuenta de Ventas (Ingreso)</label>
+                            <label style={{ color: '#404040', fontWeight: 'bold' }}>Cuenta de Ventas (Ingreso)</label>
                             <input
                                 type="text"
                                 placeholder="Ej: 4.1.01.01"
                                 value={configAccounts.sales_account}
                                 onChange={e => setConfigAccounts({ ...configAccounts, sales_account: e.target.value })}
+                                style={{ borderColor: '#d1d5db', color: '#404040' }}
                             />
                         </div>
                         <div className="form-group-boutique">
-                            <label>Cuenta de Costos (Venta)</label>
+                            <label style={{ color: '#404040', fontWeight: 'bold' }}>Cuenta de Costos (Venta)</label>
                             <input
                                 type="text"
                                 placeholder="Ej: 5.1.01.01"
                                 value={configAccounts.cost_account}
                                 onChange={e => setConfigAccounts({ ...configAccounts, cost_account: e.target.value })}
+                                style={{ borderColor: '#d1d5db', color: '#404040' }}
                             />
                         </div>
                         <div className="form-group-boutique">
-                            <label>Cuenta de Inventario (Activo)</label>
+                            <label style={{ color: '#404040', fontWeight: 'bold' }}>Cuenta de Inventario (Activo)</label>
                             <input
                                 type="text"
                                 placeholder="Ej: 1.1.05.01"
                                 value={configAccounts.inventory_account}
                                 onChange={e => setConfigAccounts({ ...configAccounts, inventory_account: e.target.value })}
+                                style={{ borderColor: '#d1d5db', color: '#404040' }}
                             />
                         </div>
 
                         <div style={{ marginTop: '2rem', textAlign: 'right' }}>
-                            <button type="submit" className="btn-boutique primary">
+                            <button type="submit" className="btn-boutique primary" style={{ backgroundColor: '#404040', color: 'white', border: 'none' }}>
                                 <i className="bi bi-check-all"></i> Guardar y Aplicar a Todos
                             </button>
                         </div>
@@ -661,7 +671,7 @@ const Inventario = () => {
                             fetchCategories();
                             fetchSubCategories();
                             setIsModalOpen(true);
-                        }}>
+                        }} style={{ backgroundColor: '#404040', color: 'white', border: 'none' }}>
                             <i className="bi bi-plus-circle"></i> Nuevo Producto
                         </button>
                     </div>
@@ -677,35 +687,35 @@ const Inventario = () => {
                             <p>{error}</p>
                         </div>
                     ) : (
-                        <div className="boutique-card" style={{ padding: '0' }}>
+                        <div className="boutique-card" style={{ padding: '0', boxShadow: '0 4px 6px -1px rgba(0,0,0,0.1)' }}>
                             <div className="boutique-table-wrapper" style={{ overflowX: 'auto' }}>
                                 <table className="boutique-table" style={{ minWidth: '1500px' }}>
                                     <thead>
-                                        <tr>
-                                            <th>Acciones</th>
-                                            <th>Imagen</th>
-                                            <th>Código (SKU)</th>
-                                            <th>Cód. Barras</th>
-                                            <th>Nombre</th>
-                                            <th>Descripción (Web)</th>
-                                            <th>Categoría</th>
-                                            <th>Stock (Existencias)</th>
-                                            <th>Precio Venta</th>
-                                            <th>Costo Actual</th>
-                                            <th>IVA %</th>
-                                            <th>Cta. Ventas</th>
-                                            <th>Cta. Costos</th>
-                                            <th>Cta. Inv.</th>
-                                            <th>Estado</th>
+                                        <tr style={{ backgroundColor: '#E5E5E5', color: '#404040' }}>
+                                            <th style={{ backgroundColor: '#E5E5E5', color: '#404040' }}>Acciones</th>
+                                            <th style={{ backgroundColor: '#E5E5E5', color: '#404040' }}>Imagen</th>
+                                            <th style={{ backgroundColor: '#E5E5E5', color: '#404040' }}>Código (SKU)</th>
+                                            <th style={{ backgroundColor: '#E5E5E5', color: '#404040' }}>Cód. Barras</th>
+                                            <th style={{ backgroundColor: '#E5E5E5', color: '#404040' }}>Nombre</th>
+                                            <th style={{ backgroundColor: '#E5E5E5', color: '#404040' }}>Descripción (Web)</th>
+                                            <th style={{ backgroundColor: '#E5E5E5', color: '#404040' }}>Categoría</th>
+                                            <th style={{ backgroundColor: '#E5E5E5', color: '#404040' }}>Stock (Existencias)</th>
+                                            <th style={{ backgroundColor: '#E5E5E5', color: '#404040' }}>Precio Venta</th>
+                                            <th style={{ backgroundColor: '#E5E5E5', color: '#404040' }}>Costo Actual</th>
+                                            <th style={{ backgroundColor: '#E5E5E5', color: '#404040' }}>IVA %</th>
+                                            <th style={{ backgroundColor: '#E5E5E5', color: '#404040' }}>Cta. Ventas</th>
+                                            <th style={{ backgroundColor: '#E5E5E5', color: '#404040' }}>Cta. Costos</th>
+                                            <th style={{ backgroundColor: '#E5E5E5', color: '#404040' }}>Cta. Inv.</th>
+                                            <th style={{ backgroundColor: '#E5E5E5', color: '#404040' }}>Estado</th>
                                         </tr>
                                     </thead>
                                     <tbody>
                                         {products.length === 0 ? (
                                             <tr><td colSpan="18" style={{ textAlign: 'center', padding: '4rem', opacity: 0.5 }}>No se encontraron productos.</td></tr>
                                         ) : (
-                                            products.map(product => (
-                                                <tr key={product.id}>
-                                                    <td style={{ position: 'sticky', left: 0, background: 'white', zIndex: 1, boxShadow: '2px 0 5px rgba(0,0,0,0.05)' }}>
+                                            products.map((product, index) => (
+                                                <tr key={product.id} style={{ backgroundColor: index % 2 === 0 ? '#ffffff' : '#f9fafb', color: '#404040' }}>
+                                                    <td style={{ position: 'sticky', left: 0, background: index % 2 === 0 ? '#ffffff' : '#f9fafb', zIndex: 1, boxShadow: '2px 0 5px rgba(0,0,0,0.05)' }}>
                                                         <div style={{ display: 'flex', gap: '5px' }}>
                                                             {/* FEATURED HEART */}
                                                             <button
@@ -714,8 +724,8 @@ const Inventario = () => {
                                                                 style={{
                                                                     padding: '0.3rem 0.6rem',
                                                                     fontSize: '0.9rem',
-                                                                    color: product.is_featured ? '#dc2626' : '#A09086',
-                                                                    borderColor: product.is_featured ? '#dc2626' : '#E4D8CB'
+                                                                    color: product.is_featured ? '#dc2626' : '#595956',
+                                                                    borderColor: product.is_featured ? '#dc2626' : '#d1d5db'
                                                                 }}
                                                                 title={product.is_featured ? "Quitar destacado" : "Destacar"}
                                                             >
@@ -726,7 +736,7 @@ const Inventario = () => {
                                                             <button
                                                                 className="btn-boutique outline"
                                                                 onClick={() => handleEditProduct(product)}
-                                                                style={{ padding: '0.3rem 0.6rem', fontSize: '0.8rem' }}
+                                                                style={{ padding: '0.3rem 0.6rem', fontSize: '0.8rem', color: '#404040', borderColor: '#d1d5db' }}
                                                                 title="Editar"
                                                             >
                                                                 <i className="bi bi-pencil-square"></i>
@@ -739,8 +749,8 @@ const Inventario = () => {
                                                                 style={{
                                                                     padding: '0.3rem 0.6rem',
                                                                     fontSize: '0.8rem',
-                                                                    borderColor: product.is_active ? '#E4D8CB' : '#dc2626',
-                                                                    color: product.is_active ? '#666' : '#dc2626',
+                                                                    borderColor: product.is_active ? '#d1d5db' : '#dc2626',
+                                                                    color: product.is_active ? '#595956' : '#dc2626',
                                                                     background: product.is_active ? 'transparent' : '#fee2e2'
                                                                 }}
                                                                 title={product.is_active ? "Ocultar (Romper corazón)" : "Restaurar (Curar corazón)"}
@@ -755,8 +765,8 @@ const Inventario = () => {
                                                             height: '50px',
                                                             borderRadius: '8px',
                                                             overflow: 'hidden',
-                                                            border: '1px solid #E4D8CB',
-                                                            background: '#F5F5F0'
+                                                            border: '1px solid #d1d5db',
+                                                            background: '#f3f4f6'
                                                         }}>
                                                             {product.image ? (
                                                                 <img
@@ -765,7 +775,7 @@ const Inventario = () => {
                                                                     style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                                                                 />
                                                             ) : (
-                                                                <i className="bi bi-image" style={{ color: '#A09086', fontSize: '1.2rem', display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100%' }}></i>
+                                                                <i className="bi bi-image" style={{ color: '#9ca3af', fontSize: '1.2rem', display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100%' }}></i>
                                                             )}
                                                         </div>
                                                     </td>
@@ -773,12 +783,12 @@ const Inventario = () => {
                                                     <td style={{ fontFamily: 'monospace', fontSize: '0.85rem' }}>{product.barcode || '-'}</td>
                                                     <td style={{ fontWeight: 600 }}>{product.name}</td>
                                                     <td>
-                                                        <div style={{ maxWidth: '250px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', color: '#666', fontSize: '0.9rem' }} title={product.description}>
+                                                        <div style={{ maxWidth: '250px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', color: '#595956', fontSize: '0.9rem' }} title={product.description}>
                                                             {product.description || '-'}
                                                         </div>
                                                     </td>
                                                     <td>
-                                                        <span className="status-tag" style={{ background: '#F1EEEB', color: '#A09086' }}>
+                                                        <span className="status-tag" style={{ background: '#e5e7eb', color: '#404040' }}>
                                                             {product.category_name || product.category || '-'}
                                                         </span>
                                                     </td>
@@ -791,7 +801,7 @@ const Inventario = () => {
                                                                 {product.stock_quantity}
                                                             </span>
                                                         ) : (
-                                                            <span style={{ color: '#E4D8CB' }}>∞</span>
+                                                            <span style={{ color: '#9ca3af' }}>∞</span>
                                                         )}
                                                     </td>
                                                     <td style={{ fontWeight: 700 }}>${Number(product.price).toFixed(2)}</td>
@@ -824,7 +834,7 @@ const Inventario = () => {
                     <Modal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} title={editingProduct ? "Editar Producto" : "Nuevo Producto"}>
                         <form onSubmit={handleSubmit} className="boutique-form">
                             {/* Información Básica */}
-                            <h4 style={{ marginBottom: '10px', color: '#8b7e74' }}>Información Básica</h4>
+                            <h4 style={{ marginBottom: '10px', color: '#404040' }}>Información Básica</h4>
                             <div className="form-group-boutique">
                                 <label>Nombre del Producto</label>
                                 <input
@@ -913,7 +923,7 @@ const Inventario = () => {
                             </div>
 
                             {/* Precios y Costos */}
-                            <h4 style={{ margin: '15px 0 10px', color: '#8b7e74' }}>Precios y Costos</h4>
+                            <h4 style={{ margin: '15px 0 10px', color: '#404040' }}>Precios y Costos</h4>
                             <div className="form-grid-2">
                                 <div className="form-group-boutique">
                                     <label>Precio Venta ($)</label>
@@ -1042,9 +1052,9 @@ const Inventario = () => {
                                 )}
                             </div>
 
-                            <div className="modal-footer-boutique" style={{ display: 'flex', justifyContent: 'flex-end', gap: '1rem', marginTop: '1.5rem', borderTop: '1px solid #E4D8CB', paddingTop: '1.5rem' }}>
-                                <button type="button" className="btn-boutique dark" onClick={() => setIsModalOpen(false)}>Cancelar</button>
-                                <button type="submit" className="btn-boutique primary" style={{ minWidth: '120px' }}><i className="bi bi-save"></i> Guardar Cambios</button>
+                            <div className="modal-footer-boutique" style={{ display: 'flex', justifyContent: 'flex-end', gap: '1rem', marginTop: '1.5rem', borderTop: '1px solid #e5e7eb', paddingTop: '1.5rem' }}>
+                                <button type="button" className="btn-boutique" onClick={() => setIsModalOpen(false)} style={{ backgroundColor: 'white', border: '1px solid #d1d5db', color: '#374151', padding: '0.5rem 1rem', borderRadius: '6px', cursor: 'pointer' }}>Cancelar</button>
+                                <button type="submit" className="btn-boutique primary" style={{ minWidth: '120px', backgroundColor: '#404040', color: 'white', border: 'none', padding: '0.5rem 1rem', borderRadius: '6px', cursor: 'pointer' }}><i className="bi bi-save"></i> Guardar Cambios</button>
                             </div>
                         </form>
                     </Modal>

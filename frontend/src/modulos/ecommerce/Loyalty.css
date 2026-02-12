@@ -1,11 +1,19 @@
 :root {
-    --boutique-cinna: #CFB3A9;
-    --boutique-creme: #F5F5F0;
-    --boutique-latte: #A09086;
-    --boutique-chai: #E4D8CB;
-    --boutique-rosa: #E8C4C4;
-    --boutique-froth: #F1EEEB;
-    --boutique-dark: #2C2C2C;
+    /* Grayscale Palette */
+    --boutique-cinna: #404040;
+    /* Primary Dark Grey */
+    --boutique-creme: #ffffff;
+    /* White */
+    --boutique-latte: #595956;
+    /* Secondary Grey */
+    --boutique-chai: #d1d5db;
+    /* Light Grey Border */
+    --boutique-rosa: #e5e5e5;
+    /* Subtle Grey Background */
+    --boutique-froth: #f9fafb;
+    /* Light Grey Background */
+    --boutique-dark: #111827;
+    /* Almost Black */
 }
 
 .loyalty-container {
@@ -21,7 +29,7 @@
     align-items: center;
     background: white;
     padding: 1rem 1.5rem;
-    border-radius: 0.8rem;
+    border-radius: 4px;
     border: 1px solid var(--boutique-chai);
     margin-bottom: 1.5rem;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
@@ -42,7 +50,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 0.6rem;
+    border-radius: 4px;
 }
 
 .title-group h1 {
@@ -62,9 +70,9 @@
     background: white;
     padding: 2rem;
     border-radius: 1rem;
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
     margin-bottom: 2rem;
-    border: 1px solid var(--boutique-chai, #E4D8CB);
+    border: 1px solid var(--boutique-chai);
 }
 
 .card-header-row {
@@ -97,17 +105,17 @@
 }
 
 .boutique-table th {
-    background: var(--boutique-froth, #F1EEEB);
+    background: var(--boutique-froth);
     text-align: left;
     padding: 1rem;
     font-weight: 700;
-    color: var(--boutique-latte, #A09086);
-    border-bottom: 2px solid var(--boutique-chai, #E4D8CB);
+    color: var(--boutique-latte);
+    border-bottom: 2px solid var(--boutique-chai);
 }
 
 .boutique-table td {
     padding: 1.2rem 1rem;
-    border-bottom: 1px solid var(--boutique-froth, #F1EEEB);
+    border-bottom: 1px solid var(--boutique-chai);
     vertical-align: middle;
 }
 
@@ -131,6 +139,7 @@
 .points-badge.positive {
     color: #16a34a;
     background: #f0fdf4;
+    border: 1px solid #bbf7d0;
 }
 
 .points-badge.negative {
@@ -141,7 +150,7 @@
 /* Status Badges */
 .btn-boutique {
     padding: 0.6rem 1.2rem;
-    border-radius: 0.6rem;
+    border-radius: 4px;
     font-weight: 700;
     cursor: pointer;
     border: none;
@@ -203,9 +212,9 @@
     background: white;
     width: 90%;
     max-width: 600px;
-    border-radius: 1.5rem;
+    border-radius: 4px;
     padding: 2rem;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
     animation: pop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
@@ -247,9 +256,9 @@
 .form-group-boutique select,
 .form-group-boutique textarea {
     padding: 0.8rem 1rem;
-    border: 1px solid var(--boutique-chai, #E4D8CB);
-    border-radius: 0.6rem;
-    background: var(--boutique-creme, #F5F5F0);
+    border: 1px solid var(--boutique-chai);
+    border-radius: 4px;
+    background: white;
     transition: all 0.2s;
     font-family: inherit;
 }
@@ -349,9 +358,9 @@
 
 .reward-card-boutique {
     padding: 1.2rem;
-    border: 2px solid var(--boutique-cinna, #CFB3A9);
-    background: var(--boutique-creme, #F5F5F0);
-    border-radius: 1rem;
+    border: 1px solid var(--boutique-chai);
+    background: white;
+    border-radius: 4px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -377,12 +386,12 @@
 /* Coupon Styles */
 .coupon-item-boutique {
     padding: 1.2rem;
-    border-radius: 1rem;
+    border-radius: 4px;
     background: white;
-    border: 1px solid var(--boutique-chai, #E4D8CB);
+    border: 1px solid var(--boutique-chai);
     margin-bottom: 1rem;
     position: relative;
-    border-left: 6px solid var(--boutique-cinna, #CFB3A9);
+    border-left: 4px solid var(--boutique-cinna);
 }
 
 .coupon-item-boutique.used {
@@ -397,10 +406,10 @@
     background: var(--boutique-froth, #F1EEEB);
     padding: 0.6rem;
     text-align: center;
-    border-radius: 0.5rem;
+    border-radius: 4px;
     margin: 0.8rem 0;
     color: var(--boutique-dark, #2C2C2C);
-    border: 1px dashed var(--boutique-latte, #A09086);
+    border: 1px dashed var(--boutique-latte);
 }
 
 /* Detail Sections */
@@ -441,14 +450,14 @@
     align-items: center;
     position: relative;
     background: white;
-    border-radius: 0.6rem;
+    border-radius: 4px;
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .search-input-boutique {
     border: 1px solid var(--boutique-chai) !important;
     background: white !important;
-    border-radius: 0.6rem !important;
+    border-radius: 4px !important;
     padding: 0.6rem 1rem 0.6rem 2.5rem !important;
     font-size: 0.9rem !important;
     width: 100%;

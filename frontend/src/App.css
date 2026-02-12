@@ -8,25 +8,25 @@
   --success-color: #28a745;
   --background-color: #F8F5F2;
   /* Warm White */
-  --sidebar-bg: #FFFFFF;
-  --sidebar-text: #3E2723;
-  /* Very Dark Brown */
+  --sidebar-bg: #BFBFBF;
+  --sidebar-text: #404040;
+  /* Darkest Grey */
   --navbar-bg: #FFFFFF;
   --text-color: #3E2723;
   --border-color: #D7CCC8;
   /* Light Wood */
 
   /* Original Boutique Variables for reference/usage - Updated for Gamo's */
-  --color-cinna: #8D6E63;
-  /* Leather */
+  --color-cinna: #404040;
+  /* Darkest Grey */
   --color-creme: #F8F5F2;
   /* Warm White */
   --color-latte: #5D4037;
   /* Dark Wood */
   --color-chai: #D7CCC8;
   /* Light Wood */
-  --color-dark: #3E2723;
-  /* Very Dark Brown */
+  --color-dark: #404040;
+  /* Darkest Grey */
   --color-white: #FFFFFF;
   --color-rosa: #EFEBE9;
   /* Light Beige (replaced Pink) */

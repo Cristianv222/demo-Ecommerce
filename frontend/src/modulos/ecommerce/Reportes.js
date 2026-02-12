@@ -18,7 +18,7 @@ import { formatCurrency, formatDate, getValidDate, generateDetailedPDF, getEcuad
 // ====================================================================
 // 1. Funciones de Ayuda (Estilos, Formato)
 // ====================================================================
-const COLORS = ['#CFB3A9', '#A09086', '#D8C3B9', '#2C2C2C', '#E8C4C4', '#8B7355', '#D2B48C', '#B0C4DE']; // Boutique Palette
+const COLORS = ['#404040', '#595956', '#737373', '#a3a3a3', '#d4d4d4', '#171717', '#262626', '#525252']; // Grayscale Palette
 
 const getLuxeBaseURL = () => {
     return process.env.REACT_APP_ECOMMERCE_API || 'http://localhost/api/ecommerce';
@@ -1082,7 +1082,7 @@ const Reportes = () => {
                                 disabled={processingShift}
                                 style={{
                                     backgroundColor: 'var(--color-cinna)', color: 'white', border: 'none', padding: '10px 20px', borderRadius: '2px', fontWeight: 'bold', cursor: 'pointer',
-                                    display: 'flex', alignItems: 'center', gap: '8px', boxShadow: '0 4px 10px rgba(0,0,0,0.1)', fontFamily: 'var(--font-sans)', textTransform: 'uppercase', letterSpacing: '1px'
+                                    display: 'flex', alignItems: 'center', gap: '8px', boxShadow: 'none', fontFamily: 'var(--font-sans)', textTransform: 'uppercase', letterSpacing: '1px'
                                 }}
                             >
                                 <span className="material-icons">access_time</span>
@@ -1539,21 +1539,21 @@ const Reportes = () => {
                 @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Lato:wght@300;400;700&display=swap');
                 
                 :root {
-                    /* Boutique Palette */
-                    --color-cinna: #CFB3A9;
-                    --color-creme: #F5F5F0;
-                    --color-latte: #A09086;
-                    --color-chai: #E4D8CB;
-                    --color-dark: #2C2C2C;
-                    --color-white: #FFFFFF;
-                    --color-froth: #F1EEEB;
+                    /* Grayscale Palette */
+                    --color-cinna: #404040; /* Primary Dark Grey */
+                    --color-creme: #ffffff; /* White */
+                    --color-latte: #595956; /* Secondary Grey */
+                    --color-chai: #d1d5db;  /* Light Grey Border */
+                    --color-dark: #111827;  /* Almost Black */
+                    --color-white: #ffffff;
+                    --color-froth: #f9fafb; /* Background Light Grey */
                     
                     /* Theme Mapping */
                     --primary: var(--color-cinna);
                     --secondary: var(--color-latte);
-                    --success: #6c8c50; /* Muted olive */
-                    --danger: #d97b7b; /* Muted red */
-                    --warning: #e0b084;
+                    --success: #15803d; /* Green */
+                    --danger: #dc2626;  /* Red */
+                    --warning: #f59e0b; /* Amber */
                     --background-light: var(--color-froth);
                     --card-bg: var(--color-white);
                     --text-dark: var(--color-dark);
@@ -1576,9 +1576,9 @@ const Reportes = () => {
                     background-color: var(--card-bg);
                     padding: 30px;
                     border-radius: 4px; /* Sharper corners */
-                    box-shadow: 0 10px 30px rgba(160, 144, 134, 0.1);
+                    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
                     margin-bottom: 25px;
-                    border: 1px solid rgba(228, 216, 203, 0.5);
+                    border: 1px solid var(--border-color);
                 }
                 
                 .alert-card {
@@ -1617,7 +1617,7 @@ const Reportes = () => {
                     border-radius: 4px;
                     display: flex;
                     flex-direction: column;
-                    box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+                    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
                     border-top: 5px solid var(--color-cinna);
                 }
                 .modal-header {
@@ -1732,7 +1732,7 @@ const Reportes = () => {
                 .action-button.primary {
                     background-color: var(--color-cinna);
                     color: white;
-                    box-shadow: 0 4px 10px rgba(207, 179, 169, 0.4);
+                    box-shadow: none;
                 }
                 .action-button.primary:hover {
                     background-color: var(--color-dark);
@@ -1740,7 +1740,7 @@ const Reportes = () => {
                 }
                 .action-button.secondary {
                     background-color: transparent;
-                    border: 1px solid var(--color-latte);
+                    border: 1px solid var(--color-chai);
                     color: var(--color-latte);
                 }
                 .action-button.secondary:hover {

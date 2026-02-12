@@ -113,12 +113,12 @@ const Categorias = () => {
     return (
         <div>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem', marginTop: '1rem' }}>
-                <h3 style={{ fontFamily: 'var(--font-serif)', margin: 0, fontSize: '1.5rem' }}>Gestión de Categorías</h3>
-                <button className="ff-button ff-button-primary" onClick={() => {
+                <h3 style={{ fontFamily: 'var(--font-serif)', margin: 0, fontSize: '1.5rem', color: '#404040' }}>Gestión de Categorías</h3>
+                <button className="ff-button" onClick={() => {
                     setEditingCategory(null);
                     setNewCategory({ name: '', description: '', image: null, is_active: true });
                     setIsModalOpen(true);
-                }}>
+                }} style={{ backgroundColor: '#404040', color: 'white', border: 'none', padding: '0.6rem 1.2rem', borderRadius: '6px', cursor: 'pointer' }}>
                     + Nueva Categoría
                 </button>
             </div>
@@ -126,21 +126,21 @@ const Categorias = () => {
             <div className="ff-table-container">
                 <table className="ff-table">
                     <thead>
-                        <tr>
-                            <th>Imagen</th>
-                            <th>Nombre</th>
-                            <th>Descripción</th>
-                            <th>Estado</th>
-                            <th>Productos Activos</th>
-                            <th>Acciones</th>
+                        <tr style={{ backgroundColor: '#E5E5E5', color: '#404040' }}>
+                            <th style={{ backgroundColor: '#E5E5E5', color: '#404040' }}>Imagen</th>
+                            <th style={{ backgroundColor: '#E5E5E5', color: '#404040' }}>Nombre</th>
+                            <th style={{ backgroundColor: '#E5E5E5', color: '#404040' }}>Descripción</th>
+                            <th style={{ backgroundColor: '#E5E5E5', color: '#404040' }}>Estado</th>
+                            <th style={{ backgroundColor: '#E5E5E5', color: '#404040' }}>Productos Activos</th>
+                            <th style={{ backgroundColor: '#E5E5E5', color: '#404040' }}>Acciones</th>
                         </tr>
                     </thead>
                     <tbody>
                         {categories.length === 0 ? (
                             <tr><td colSpan="5" style={{ textAlign: 'center', padding: '2rem' }}>No hay categorías registradas</td></tr>
                         ) : (
-                            categories.map(cat => (
-                                <tr key={cat.id}>
+                            categories.map((cat, index) => (
+                                <tr key={cat.id} style={{ backgroundColor: index % 2 === 0 ? '#ffffff' : '#f9fafb', color: '#404040' }}>
                                     <td>
                                         {cat.image ? (
                                             <img
@@ -162,16 +162,16 @@ const Categorias = () => {
                                     <td>{cat.products_count || 0}</td>
                                     <td>
                                         <button
-                                            className="ff-button ff-button-secondary"
+                                            className="ff-button"
                                             onClick={() => handleEditCategory(cat)}
-                                            style={{ marginRight: '8px', padding: '0.4rem 0.6rem', fontSize: '1rem' }}
+                                            style={{ marginRight: '8px', padding: '0.4rem 0.6rem', fontSize: '1rem', backgroundColor: 'transparent', border: '1px solid #d1d5db', color: '#4b5563', borderRadius: '4px', cursor: 'pointer' }}
                                         >
                                             <i className="bi bi-pencil"></i>
                                         </button>
                                         <button
-                                            className="ff-button ff-button-danger"
+                                            className="ff-button"
                                             onClick={() => handleDeleteCategory(cat.id)}
-                                            style={{ padding: '0.4rem 0.6rem', fontSize: '1rem' }}
+                                            style={{ padding: '0.4rem 0.6rem', fontSize: '1rem', backgroundColor: 'transparent', border: '1px solid #fecaca', color: '#dc2626', borderRadius: '4px', cursor: 'pointer' }}
                                         >
                                             <i className="bi bi-trash"></i>
                                         </button>
@@ -229,8 +229,8 @@ const Categorias = () => {
                         </label>
                     </div>
                     <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '1rem', marginTop: '1rem' }}>
-                        <button type="button" className="ff-button ff-button-secondary" onClick={() => setIsModalOpen(false)}>Cancelar</button>
-                        <button type="submit" className="ff-button ff-button-primary">Guardar</button>
+                        <button type="button" className="ff-button" style={{ backgroundColor: 'white', border: '1px solid #d1d5db', color: '#374151', padding: '0.5rem 1rem', borderRadius: '6px', cursor: 'pointer' }} onClick={() => setIsModalOpen(false)}>Cancelar</button>
+                        <button type="submit" className="ff-button" style={{ backgroundColor: '#404040', color: 'white', border: 'none', padding: '0.5rem 1rem', borderRadius: '6px', cursor: 'pointer' }}>Guardar</button>
                     </div>
                 </form>
             </Modal>

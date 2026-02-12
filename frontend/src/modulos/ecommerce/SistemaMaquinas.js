@@ -221,32 +221,42 @@ const SistemaMaquinas = () => {
         : 'Configura tus impresoras de tickets y recibos.';
 
     return (
-        <div className="luxe-layout" style={{ padding: '2rem', backgroundColor: 'var(--color-froth)', minHeight: '100vh' }}>
+        <div className="luxe-layout" style={{ padding: '2rem', backgroundColor: '#f9fafb', minHeight: '100vh' }}>
             {/* Header */}
-            <div className="ff-welcome-header" style={{ marginBottom: '2rem', padding: '2rem', textAlign: 'left', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <div className="ff-welcome-header" style={{ marginBottom: '2rem', padding: '2rem', textAlign: 'left', display: 'flex', justifyContent: 'space-between', alignItems: 'center', backgroundColor: '#ffffff', borderRadius: '8px', border: '1px solid #e5e7eb', borderTop: '4px solid #404040' }}>
                 <div>
-                    <h1 style={{ fontFamily: 'var(--font-serif)', fontSize: '2rem', color: 'var(--color-dark)', marginBottom: '0.5rem', display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                        <i className="bi bi-gear" style={{ color: 'var(--color-cinna)' }}></i>
+                    <h1 style={{ fontFamily: 'var(--font-serif)', fontSize: '2rem', color: '#404040', marginBottom: '0.5rem', display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+                        <i className="bi bi-gear" style={{ color: '#404040' }}></i>
                         Sistema de Máquinas
                     </h1>
-                    <p style={{ color: 'var(--color-latte)', fontSize: '1rem' }}>
+                    <p style={{ color: '#595956', fontSize: '1rem' }}>
                         Configura y administra tus impresoras de etiquetas y térmica
                     </p>
                 </div>
                 <button
                     onClick={fetchJobs}
-                    className="ff-button ff-button-secondary"
-                    style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}
+                    className="ff-button"
+                    style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', backgroundColor: 'white', color: '#404040', border: '1px solid #d1d5db', padding: '0.5rem 1rem', borderRadius: '4px', cursor: 'pointer' }}
                 >
                     <i className="bi bi-clock-history"></i> Historial
                 </button>
             </div>
 
             {/* Tabs */}
-            <div className="ff-tabs-container" style={{ marginBottom: '1.5rem' }}>
+            <div className="ff-tabs-container" style={{ marginBottom: '1.5rem', borderBottom: '2px solid #e5e7eb' }}>
                 <button
                     onClick={() => { setActiveTab('label'); setTestResult(null); }}
                     className={`ff-tab ${activeTab === 'label' ? 'active' : ''}`}
+                    style={{
+                        padding: '0.75rem 1.5rem',
+                        border: 'none',
+                        background: 'transparent',
+                        borderBottom: activeTab === 'label' ? '2px solid #404040' : '2px solid transparent',
+                        color: activeTab === 'label' ? '#404040' : '#9ca3af',
+                        fontWeight: '600',
+                        cursor: 'pointer',
+                        marginBottom: '-2px'
+                    }}
                 >
                     <i className="bi bi-tags" style={{ marginRight: '0.5rem' }}></i>
                     Etiquetadoras
@@ -254,6 +264,16 @@ const SistemaMaquinas = () => {
                 <button
                     onClick={() => { setActiveTab('thermal'); setTestResult(null); }}
                     className={`ff-tab ${activeTab === 'thermal' ? 'active' : ''}`}
+                    style={{
+                        padding: '0.75rem 1.5rem',
+                        border: 'none',
+                        background: 'transparent',
+                        borderBottom: activeTab === 'thermal' ? '2px solid #404040' : '2px solid transparent',
+                        color: activeTab === 'thermal' ? '#404040' : '#9ca3af',
+                        fontWeight: '600',
+                        cursor: 'pointer',
+                        marginBottom: '-2px'
+                    }}
                 >
                     <i className="bi bi-printer" style={{ marginRight: '0.5rem' }}></i>
                     Impresoras
@@ -262,29 +282,37 @@ const SistemaMaquinas = () => {
 
             {/* Add Button */}
             <div style={{ marginBottom: '1.5rem' }}>
-                <button onClick={() => openModal()} className="ff-button ff-button-primary" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                <button
+                    onClick={() => openModal()}
+                    className="ff-button"
+                    style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', backgroundColor: '#404040', color: 'white', border: 'none', padding: '0.5rem 1rem', borderRadius: '4px', cursor: 'pointer' }}
+                >
                     <i className="bi bi-plus-lg"></i> Nueva {isLabelTab ? 'Etiquetadora' : 'Impresora'}
                 </button>
             </div>
 
             {/* Content */}
             {loading ? (
-                <div style={{ textAlign: 'center', padding: '4rem', color: 'var(--color-latte)' }}>
-                    <i className="bi bi-arrow-repeat" style={{ fontSize: '2rem', animation: 'spin 1s linear infinite' }}></i>
+                <div style={{ textAlign: 'center', padding: '4rem', color: '#595956' }}>
+                    <i className="bi bi-arrow-repeat" style={{ fontSize: '2rem', animation: 'spin 1s linear infinite', color: '#404040' }}></i>
                     <p style={{ marginTop: '1rem' }}>Cargando...</p>
                 </div>
             ) : printers.length === 0 ? (
-                <div className="ff-card" style={{ textAlign: 'center', padding: '4rem' }}>
-                    <div className="ff-card-icon-wrapper" style={{ margin: '0 auto 1.5rem', width: '80px', height: '80px' }}>
-                        <i className={`bi ${icono}`} style={{ fontSize: '2.5rem', color: 'var(--color-cinna)' }}></i>
+                <div className="ff-card" style={{ textAlign: 'center', padding: '4rem', backgroundColor: 'white', borderRadius: '8px', border: '1px solid #e5e7eb' }}>
+                    <div className="ff-card-icon-wrapper" style={{ margin: '0 auto 1.5rem', width: '80px', height: '80px', display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: '50%', backgroundColor: '#f3f4f6' }}>
+                        <i className={`bi ${icono}`} style={{ fontSize: '2.5rem', color: '#9ca3af' }}></i>
                     </div>
-                    <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.5rem', color: 'var(--color-dark)', marginBottom: '0.75rem' }}>
+                    <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.5rem', color: '#404040', marginBottom: '0.75rem' }}>
                         No hay {titulo.toLowerCase()} configuradas
                     </h3>
-                    <p style={{ color: 'var(--color-latte)', marginBottom: '1.5rem' }}>
+                    <p style={{ color: '#595956', marginBottom: '1.5rem' }}>
                         {descripcionVacia}
                     </p>
-                    <button onClick={() => openModal()} className="ff-button ff-button-primary">
+                    <button
+                        onClick={() => openModal()}
+                        className="ff-button"
+                        style={{ backgroundColor: '#404040', color: 'white', border: 'none', padding: '0.5rem 1rem', borderRadius: '4px', cursor: 'pointer' }}
+                    >
                         <i className="bi bi-plus-lg" style={{ marginRight: '0.5rem' }}></i>
                         Agregar {isLabelTab ? 'Etiquetadora' : 'Impresora'}
                     </button>
@@ -296,32 +324,32 @@ const SistemaMaquinas = () => {
                         const result = testResult?.id === printer.id ? testResult : null;
 
                         return (
-                            <div key={printer.id} className="ff-card" style={{ padding: 0, overflow: 'hidden' }}>
+                            <div key={printer.id} className="ff-card" style={{ padding: 0, overflow: 'hidden', backgroundColor: 'white', border: '1px solid #e5e7eb', borderRadius: '8px' }}>
                                 {/* Card Header */}
                                 <div style={{
                                     padding: '1.25rem 1.5rem',
-                                    backgroundColor: 'var(--color-froth)',
-                                    borderBottom: '1px solid var(--color-chai)',
+                                    backgroundColor: '#f9fafb',
+                                    borderBottom: '1px solid #e5e7eb',
                                     display: 'flex',
                                     justifyContent: 'space-between',
                                     alignItems: 'flex-start'
                                 }}>
                                     <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-                                        <div className="ff-card-icon-wrapper" style={{ margin: 0, width: '50px', height: '50px' }}>
-                                            <i className={`bi ${icono}`} style={{ fontSize: '1.5rem', color: 'var(--color-cinna)' }}></i>
+                                        <div className="ff-card-icon-wrapper" style={{ margin: 0, width: '50px', height: '50px', display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: '8px', backgroundColor: '#e5e7eb' }}>
+                                            <i className={`bi ${icono}`} style={{ fontSize: '1.5rem', color: '#404040' }}></i>
                                         </div>
                                         <div>
-                                            <h4 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.1rem', color: 'var(--color-dark)', marginBottom: '0.25rem' }}>
+                                            <h4 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.1rem', color: '#404040', marginBottom: '0.25rem' }}>
                                                 {printer.name}
                                             </h4>
-                                            <span style={{ fontSize: '0.8rem', color: 'var(--color-latte)', textTransform: 'uppercase', letterSpacing: '1px' }}>
+                                            <span style={{ fontSize: '0.8rem', color: '#595956', textTransform: 'uppercase', letterSpacing: '1px' }}>
                                                 {isLabelTab ? 'TSPL' : 'ESC/POS'}
                                             </span>
                                         </div>
                                     </div>
                                     {printer.is_default && (
                                         <span style={{
-                                            backgroundColor: 'var(--color-cinna)',
+                                            backgroundColor: '#404040',
                                             color: 'white',
                                             fontSize: '0.7rem',
                                             padding: '0.25rem 0.75rem',
@@ -339,41 +367,42 @@ const SistemaMaquinas = () => {
                                 <div style={{ padding: '1.25rem 1.5rem' }}>
                                     <div style={{ display: 'grid', gap: '0.75rem' }}>
                                         <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.9rem' }}>
-                                            <span style={{ color: 'var(--color-latte)', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                                            <span style={{ color: '#595956', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                                                 <i className={`bi ${connInfo?.icon || 'bi-plug'}`}></i> Conexión:
                                             </span>
-                                            <span style={{ fontWeight: '600', color: 'var(--color-dark)' }}>{connInfo?.label}</span>
+                                            <span style={{ fontWeight: '600', color: '#404040' }}>{connInfo?.label}</span>
                                         </div>
                                         <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.9rem' }}>
-                                            <span style={{ color: 'var(--color-latte)' }}>Puerto/Dir:</span>
+                                            <span style={{ color: '#595956' }}>Puerto/Dir:</span>
                                             <span style={{
                                                 fontFamily: 'monospace',
                                                 fontSize: '0.8rem',
-                                                backgroundColor: 'var(--color-froth)',
+                                                backgroundColor: '#f3f4f6',
                                                 padding: '0.25rem 0.5rem',
-                                                borderRadius: '2px'
+                                                borderRadius: '2px',
+                                                color: '#404040'
                                             }}>
                                                 {printer.connection_string}
                                                 {printer.connection_type === 'network' && printer.port && `:${printer.port}`}
                                             </span>
                                         </div>
                                         <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.9rem' }}>
-                                            <span style={{ color: 'var(--color-latte)' }}>
+                                            <span style={{ color: '#595956' }}>
                                                 {isLabelTab ? 'Tamaño Etiqueta:' : 'Ancho Papel:'}
                                             </span>
-                                            <span style={{ fontWeight: '600', color: 'var(--color-dark)' }}>{printer.paper_width}mm</span>
+                                            <span style={{ fontWeight: '600', color: '#404040' }}>{printer.paper_width}mm</span>
                                         </div>
                                         {!isLabelTab && (
                                             <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.9rem' }}>
-                                                <span style={{ color: 'var(--color-latte)' }}>Caja Registradora:</span>
-                                                <span style={{ color: printer.has_cash_drawer ? '#2E7D32' : 'var(--color-latte)' }}>
+                                                <span style={{ color: '#595956' }}>Caja Registradora:</span>
+                                                <span style={{ color: printer.has_cash_drawer ? '#15803d' : '#9ca3af' }}>
                                                     {printer.has_cash_drawer ? '● Sí' : '○ No'}
                                                 </span>
                                             </div>
                                         )}
                                         <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.9rem' }}>
-                                            <span style={{ color: 'var(--color-latte)' }}>Estado:</span>
-                                            <span style={{ color: printer.is_active ? '#2E7D32' : '#D32F2F' }}>
+                                            <span style={{ color: '#595956' }}>Estado:</span>
+                                            <span style={{ color: printer.is_active ? '#15803d' : '#dc2626' }}>
                                                 {printer.is_active ? '● Activa' : '○ Inactiva'}
                                             </span>
                                         </div>
@@ -385,8 +414,8 @@ const SistemaMaquinas = () => {
                                             marginTop: '1rem',
                                             padding: '0.75rem',
                                             borderRadius: '4px',
-                                            backgroundColor: result.success ? 'rgba(46, 125, 50, 0.1)' : 'rgba(211, 47, 47, 0.1)',
-                                            color: result.success ? '#2E7D32' : '#D32F2F',
+                                            backgroundColor: result.success ? '#dcfce7' : '#fee2e2',
+                                            color: result.success ? '#15803d' : '#dc2626',
                                             fontSize: '0.85rem',
                                             fontWeight: '500'
                                         }}>
@@ -397,17 +426,17 @@ const SistemaMaquinas = () => {
 
                                 {/* Card Footer */}
                                 <div style={{
-                                    borderTop: '1px solid var(--color-froth)',
+                                    borderTop: '1px solid #e5e7eb',
                                     padding: '1rem 1.5rem',
                                     display: 'flex',
                                     gap: '0.5rem',
-                                    backgroundColor: '#FAFAFA'
+                                    backgroundColor: '#f9fafb'
                                 }}>
                                     <button
                                         onClick={() => handleTest(printer)}
                                         disabled={testing === printer.id}
-                                        className="ff-button ff-button-primary"
-                                        style={{ flex: 1, padding: '0.6rem', fontSize: '0.8rem' }}
+                                        className="ff-button"
+                                        style={{ flex: 1, padding: '0.6rem', fontSize: '0.8rem', backgroundColor: '#e5e7eb', color: '#404040', border: '1px solid #d1d5db', borderRadius: '4px', fontWeight: '500' }}
                                     >
                                         {testing === printer.id ? (
                                             <><i className="bi bi-arrow-repeat" style={{ animation: 'spin 1s linear infinite' }}></i> Probando...</>
@@ -417,15 +446,15 @@ const SistemaMaquinas = () => {
                                     </button>
                                     <button
                                         onClick={() => openModal(printer)}
-                                        className="ff-button ff-button-secondary"
-                                        style={{ padding: '0.6rem 1rem', fontSize: '0.8rem' }}
+                                        className="ff-button"
+                                        style={{ padding: '0.6rem 1rem', fontSize: '0.8rem', backgroundColor: 'white', color: '#404040', border: '1px solid #d1d5db', borderRadius: '4px' }}
                                     >
                                         <i className="bi bi-pencil"></i>
                                     </button>
                                     <button
                                         onClick={() => handleDelete(printer)}
-                                        className="ff-button ff-button-danger"
-                                        style={{ padding: '0.6rem 1rem', fontSize: '0.8rem' }}
+                                        className="ff-button"
+                                        style={{ padding: '0.6rem 1rem', fontSize: '0.8rem', backgroundColor: '#fee2e2', color: '#dc2626', border: '1px solid #fecaca', borderRadius: '4px' }}
                                     >
                                         <i className="bi bi-trash"></i>
                                     </button>
@@ -464,8 +493,8 @@ const SistemaMaquinas = () => {
                                     style={{
                                         padding: '0.75rem',
                                         borderRadius: '4px',
-                                        border: `2px solid ${formData.connection_type === conn.value ? 'var(--color-cinna)' : 'var(--color-chai)'}`,
-                                        backgroundColor: formData.connection_type === conn.value ? 'rgba(207, 179, 169, 0.1)' : 'transparent',
+                                        border: `2px solid ${formData.connection_type === conn.value ? '#404040' : '#d1d5db'}`,
+                                        backgroundColor: formData.connection_type === conn.value ? '#f3f4f6' : 'transparent',
                                         cursor: 'pointer',
                                         display: 'flex',
                                         flexDirection: 'column',
@@ -474,8 +503,8 @@ const SistemaMaquinas = () => {
                                         transition: 'all 0.2s'
                                     }}
                                 >
-                                    <i className={`bi ${conn.icon}`} style={{ fontSize: '1.25rem', color: formData.connection_type === conn.value ? 'var(--color-cinna)' : 'var(--color-latte)' }}></i>
-                                    <span style={{ fontSize: '0.75rem', color: 'var(--color-dark)' }}>{conn.label}</span>
+                                    <i className={`bi ${conn.icon}`} style={{ fontSize: '1.25rem', color: formData.connection_type === conn.value ? '#404040' : '#9ca3af' }}></i>
+                                    <span style={{ fontSize: '0.75rem', color: '#404040' }}>{conn.label}</span>
                                 </button>
                             ))}
                         </div>
@@ -495,7 +524,7 @@ const SistemaMaquinas = () => {
                             className="ff-search-input"
                             style={{ fontFamily: 'monospace' }}
                         />
-                        <p style={{ fontSize: '0.75rem', color: 'var(--color-latte)', marginTop: '0.5rem' }}>
+                        <p style={{ fontSize: '0.75rem', color: '#595956', marginTop: '0.5rem' }}>
                             💡 Tu Bot de Windows se encargará de conectar a este puerto.
                         </p>
                     </div>
@@ -550,9 +579,9 @@ const SistemaMaquinas = () => {
                                 id="hasCashDrawer"
                                 checked={formData.has_cash_drawer}
                                 onChange={e => setFormData({ ...formData, has_cash_drawer: e.target.checked })}
-                                style={{ width: '18px', height: '18px', accentColor: 'var(--color-cinna)' }}
+                                style={{ width: '18px', height: '18px', accentColor: '#404040' }}
                             />
-                            <label htmlFor="hasCashDrawer" style={{ color: 'var(--color-dark)', cursor: 'pointer' }}>
+                            <label htmlFor="hasCashDrawer" style={{ color: '#404040', cursor: 'pointer' }}>
                                 Tiene Caja Registradora conectada
                             </label>
                         </div>
@@ -566,9 +595,9 @@ const SistemaMaquinas = () => {
                                 id="isActive"
                                 checked={formData.is_active}
                                 onChange={e => setFormData({ ...formData, is_active: e.target.checked })}
-                                style={{ width: '18px', height: '18px', accentColor: 'var(--color-cinna)' }}
+                                style={{ width: '18px', height: '18px', accentColor: '#404040' }}
                             />
-                            <label htmlFor="isActive" style={{ color: 'var(--color-dark)', cursor: 'pointer' }}>Activa</label>
+                            <label htmlFor="isActive" style={{ color: '#404040', cursor: 'pointer' }}>Activa</label>
                         </div>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                             <input
@@ -576,18 +605,18 @@ const SistemaMaquinas = () => {
                                 id="isDefault"
                                 checked={formData.is_default}
                                 onChange={e => setFormData({ ...formData, is_default: e.target.checked })}
-                                style={{ width: '18px', height: '18px', accentColor: 'var(--color-cinna)' }}
+                                style={{ width: '18px', height: '18px', accentColor: '#404040' }}
                             />
-                            <label htmlFor="isDefault" style={{ color: 'var(--color-dark)', cursor: 'pointer' }}>Principal</label>
+                            <label htmlFor="isDefault" style={{ color: '#404040', cursor: 'pointer' }}>Principal</label>
                         </div>
                     </div>
 
                     {/* Actions */}
-                    <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.75rem', paddingTop: '1rem', borderTop: '1px solid var(--color-froth)' }}>
-                        <button type="button" onClick={closeModal} className="ff-button ff-button-secondary">
+                    <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.75rem', paddingTop: '1rem', borderTop: '1px solid #e5e7eb' }}>
+                        <button type="button" onClick={closeModal} className="ff-button" style={{ backgroundColor: 'white', color: '#404040', border: '1px solid #d1d5db' }}>
                             Cancelar
                         </button>
-                        <button type="submit" className="ff-button ff-button-primary">
+                        <button type="submit" className="ff-button" style={{ backgroundColor: '#404040', color: 'white', border: 'none' }}>
                             {editingPrinter ? 'Guardar Cambios' : 'Crear'}
                         </button>
                     </div>

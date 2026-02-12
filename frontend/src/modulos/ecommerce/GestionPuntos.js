@@ -85,8 +85,8 @@ const GestionPuntos = () => {
     if (loading) return (
         <div className="loyalty-container">
             <div className="boutique-spinner-container">
-                <div className="boutique-spinner"></div>
-                <p>Cargando balances...</p>
+                <i className="bi bi-arrow-repeat" style={{ fontSize: '2rem', animation: 'spin 1s linear infinite', color: '#404040' }}></i>
+                <p style={{ marginTop: '1rem', color: '#595956' }}>Cargando balances...</p>
             </div>
         </div>
     );
@@ -95,14 +95,14 @@ const GestionPuntos = () => {
         <div className="loyalty-container">
             <div className="compact-header-row">
                 <div className="title-group">
-                    <i className="bi bi-people-fill"></i>
+                    <i className="bi bi-people-fill" style={{ backgroundColor: '#f3f4f6', color: '#404040' }}></i>
                     <div>
                         <h1>Gestión de Puntos</h1>
                         <p className="subtitle">Saldos, canjes e historial de clientes</p>
                     </div>
                 </div>
                 <div className="header-actions" style={{ display: 'flex', gap: '10px' }}>
-                    <button className="btn-boutique outline" onClick={handleReprocess}>⚡ Sincronizar</button>
+                    <button className="btn-boutique outline" style={{ color: '#404040', borderColor: '#d1d5db' }} onClick={handleReprocess}>⚡ Sincronizar</button>
                     <button className="btn-boutique primary" onClick={loadData}><i className="bi bi-arrow-clockwise"></i></button>
                 </div>
             </div>
@@ -123,10 +123,10 @@ const GestionPuntos = () => {
                                 <tr key={acc.id}>
                                     <td>
                                         <strong>{acc.customer_name}</strong>
-                                        <div style={{ fontSize: '11px', color: '#A09086' }}>C.I: {acc.customer_cedula || 'N/A'}</div>
+                                        <div style={{ fontSize: '11px', color: '#595956' }}>C.I: {acc.customer_cedula || 'N/A'}</div>
                                     </td>
-                                    <td><span className="points-badge positive" style={{ fontSize: '1.1rem' }}>{acc.points_balance} <small>pts</small></span></td>
-                                    <td><span style={{ opacity: 0.7 }}>{acc.total_points_earned} pts acumulados</span></td>
+                                    <td><span className="points-badge positive" style={{ fontSize: '1.1rem', color: '#15803d', backgroundColor: '#f0fdf4', border: '1px solid #bbf7d0' }}>{acc.points_balance} <small>pts</small></span></td>
+                                    <td><span style={{ color: '#595956' }}>{acc.total_points_earned} pts acumulados</span></td>
                                     <td>
                                         <button className="btn-boutique primary" onClick={() => handleViewDetail(acc.id)}>
                                             <i className="bi bi-eye"></i> Gestionar
@@ -135,7 +135,7 @@ const GestionPuntos = () => {
                                 </tr>
                             ))}
                             {loyaltyAccounts.length === 0 && (
-                                <tr><td colSpan="4" style={{ textAlign: 'center', padding: '3rem', opacity: 0.5 }}>No hay cuentas de puntos registradas aún.</td></tr>
+                                <tr style={{ backgroundColor: 'white' }}><td colSpan="4" style={{ textAlign: 'center', padding: '3rem', color: '#9ca3af' }}>No hay cuentas de puntos registradas aún.</td></tr>
                             )}
                         </tbody>
                     </table>
@@ -149,9 +149,9 @@ const GestionPuntos = () => {
                         <div className="modal-header-boutique">
                             <div>
                                 <h3>{selectedAccount.customer_name}</h3>
-                                <p style={{ margin: 0, opacity: 0.6, fontSize: '0.9rem' }}>Saldo actual: <strong>{selectedAccount.points_balance} pts</strong></p>
+                                <p style={{ margin: 0, color: '#595956', fontSize: '0.9rem' }}>Saldo actual: <strong>{selectedAccount.points_balance} pts</strong></p>
                             </div>
-                            <button className="close-btn" onClick={() => setSelectedAccount(null)}>&times;</button>
+                            <button className="close-btn" style={{ fontSize: '1.5rem', color: '#9ca3af', border: 'none', background: 'none', cursor: 'pointer' }} onClick={() => setSelectedAccount(null)}>&times;</button>
                         </div>
 
                         <div className="gestion-detail-grid">
@@ -164,14 +164,14 @@ const GestionPuntos = () => {
                                                 <div className="reward-title">{reward.name}</div>
                                                 <div className="reward-cost">
                                                     {reward.is_birthday_reward || reward.points_cost === 0
-                                                        ? <span className="points-badge positive">GRATIS</span>
+                                                        ? <span className="points-badge positive" style={{ color: '#15803d', backgroundColor: '#f0fdf4', border: '1px solid #bbf7d0' }}>GRATIS</span>
                                                         : `${reward.points_cost} pts`
                                                     }
                                                 </div>
                                             </div>
                                             <button
                                                 className="btn-boutique primary"
-                                                style={{ marginTop: '10px', padding: '4px 8px', fontSize: '0.8rem' }}
+                                                style={{ marginTop: '10px', padding: '6px 12px', fontSize: '0.8rem', width: '100%' }}
                                                 disabled={isRedeeming}
                                                 onClick={() => handleRedeem(reward.id)}
                                             >
@@ -220,7 +220,7 @@ const GestionPuntos = () => {
                                                     <td>{new Date(tx.created_at).toLocaleDateString()}</td>
                                                     <td>
                                                         <strong>{tx.description}</strong>
-                                                        <div style={{ fontSize: '10px', opacity: 0.5 }}>{tx.transaction_type}</div>
+                                                        <div style={{ fontSize: '10px', color: '#9ca3af' }}>{tx.transaction_type}</div>
                                                     </td>
                                                     <td className={tx.points > 0 ? 'text-success' : 'text-danger'} style={{ fontWeight: 700 }}>
                                                         {tx.points > 0 ? `+${tx.points}` : tx.points}
@@ -233,7 +233,7 @@ const GestionPuntos = () => {
                             </div>
                         </div>
 
-                        <div style={{ marginTop: '2rem', textAlign: 'right', borderTop: '1px solid #eee', paddingTop: '1rem' }}>
+                        <div style={{ marginTop: '2rem', textAlign: 'right', borderTop: '1px solid #e5e7eb', paddingTop: '1rem' }}>
                             <button className="btn-boutique dark" onClick={() => setSelectedAccount(null)}>Cerrar Panel</button>
                         </div>
                     </div>

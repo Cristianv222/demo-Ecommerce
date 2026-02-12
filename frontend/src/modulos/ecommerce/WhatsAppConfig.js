@@ -329,7 +329,7 @@ const WhatsAppConfig = () => {
                             <div className="boutique-grid">
                                 <div className="grid-main">
                                     <div className="info-card">
-                                        <h3><i className="bi bi-gift-fill" style={{ color: '#d63384' }}></i> Cumpleaños</h3>
+                                        <h3><i className="bi bi-gift-fill" style={{ color: '#404040' }}></i> Cumpleaños</h3>
                                         <p className="section-desc">
                                             Personaliza el mensaje y envía felicitaciones manualmente.
                                         </p>
@@ -377,8 +377,8 @@ const WhatsAppConfig = () => {
 
                                                 <button
                                                     type="button"
-                                                    className="btn-boutique accent"
-                                                    style={{ backgroundColor: '#6c757d' }}
+                                                    className="btn-boutique secondary"
+                                                    style={{ backgroundColor: '#e5e7eb', color: '#374151', border: '1px solid #d1d5db' }}
                                                     onClick={() => setConfirmModal({
                                                         show: true,
                                                         onConfirm: async () => {
